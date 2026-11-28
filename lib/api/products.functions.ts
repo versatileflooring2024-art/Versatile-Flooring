@@ -329,6 +329,22 @@ function matchesSearch(product: ProductDetail, search: string) {
   );
 }
 
+async function safeRows<T>(query: () => Promise<T[]>) {
+  try {
+    return await query();
+  } catch {
+    return [] as T[];
+  }
+}
+
+async function safeRow<T>(query: () => Promise<T | undefined>) {
+  try {
+    return await query();
+  } catch {
+    return undefined;
+  }
+}
+
 const productSchema = z.object({
   slug: z.string().min(1).max(300),
   name: z.string().min(1).max(300),
@@ -357,11 +373,9 @@ const productSchema = z.object({
 export type ProductFormData = z.infer<typeof productSchema>;
 
 export async function listProducts() {
-  const rows = await db
-    .select()
-    .from(schema.products)
-    .orderBy(schema.products.createdAt)
-    .all();
+  const rows = await safeRows(() =>
+    db.select().from(schema.products).orderBy(schema.products.createdAt).all(),
+  );
   return rows.length > 0
     ? rows.map(deserialize)
     : (staticProducts as unknown as ReturnType<typeof deserialize>[]);
@@ -369,11 +383,13 @@ export async function listProducts() {
 
 export async function getProduct(args: { data: { slug: string } }) {
   const { slug } = z.object({ slug: z.string() }).parse(args.data);
-  const row = await db
-    .select()
-    .from(schema.products)
-    .where(eq(schema.products.slug, slug))
-    .get();
+  const row = await safeRow(() =>
+    db
+      .select()
+      .from(schema.products)
+      .where(eq(schema.products.slug, slug))
+      .get(),
+  );
   if (!row) {
     const fallback = staticProductsBySlug.get(slug);
     if (fallback) return fallback as unknown as ReturnType<typeof deserialize>;
@@ -387,11 +403,13 @@ export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
     .object({ slugs: z.array(z.string().max(300)).max(100) })
     .parse(args.data);
   if (slugs.length === 0) return [];
-  const rows = await db
-    .select()
-    .from(schema.products)
-    .where(inArray(schema.products.slug, slugs))
-    .all();
+  const rows = await safeRows(() =>
+    db
+      .select()
+      .from(schema.products)
+      .where(inArray(schema.products.slug, slugs))
+      .all(),
+  );
   const bySlug = new Map<string, ProductDetail>(
     rows.map(deserialize).map((p) => [p.slug, p as ProductDetail]),
   );
@@ -477,17 +495,19 @@ export async function deleteProduct(args: { data: { slug: string } }) {
 export async function searchProducts(args: { data: { q: string } }) {
   const { q } = z.object({ q: z.string().min(1) }).parse(args.data);
   const term = `%${q}%`;
-  const rows = await db
-    .select()
-    .from(schema.products)
-    .where(
-      or(
-        like(schema.products.name, term),
-        like(schema.products.collection, term),
-      ),
-    )
-    .limit(10)
-    .all();
+  const rows = await safeRows(() =>
+    db
+      .select()
+      .from(schema.products)
+      .where(
+        or(
+          like(schema.products.name, term),
+          like(schema.products.collection, term),
+        ),
+      )
+      .limit(10)
+      .all(),
+  );
   if (rows.length > 0) return rows.map(deserialize);
   return staticProducts
     .filter((product) => matchesSearch(product, q))
@@ -498,11 +518,13 @@ export async function getProductsByCategory(args: {
   data: { category: string };
 }) {
   const { category } = z.object({ category: z.string() }).parse(args.data);
-  const rows = await db
-    .select()
-    .from(schema.products)
-    .where(eq(schema.products.category, category))
-    .all();
+  const rows = await safeRows(() =>
+    db
+      .select()
+      .from(schema.products)
+      .where(eq(schema.products.category, category))
+      .all(),
+  );
   if (rows.length > 0) return rows.map(deserialize);
   return staticProducts.filter((product) => product.category === category);
 }
@@ -517,11 +539,13 @@ export async function getProductsByCollection(args: {
       limit: z.number().int().min(1).max(20).optional(),
     })
     .parse(args.data);
-  const rows = await db
-    .select()
-    .from(schema.products)
-    .where(eq(schema.products.collection, collection))
-    .all();
+  const rows = await safeRows(() =>
+    db
+      .select()
+      .from(schema.products)
+      .where(eq(schema.products.collection, collection))
+      .all(),
+  );
   let items: ProductDetail[] =
     rows.length > 0
       ? (rows.map(deserialize) as ProductDetail[])
