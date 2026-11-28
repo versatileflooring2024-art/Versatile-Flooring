@@ -1,0 +1,98 @@
+"use client";
+
+import { useState } from "react";
+
+type EstimateFormProps = {
+  idPrefix: string;
+};
+
+export default function EstimateForm({ idPrefix }: EstimateFormProps) {
+  const [submitted, setSubmitted] = useState(false);
+
+  return (
+    <form
+      className="estimate-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(true);
+      }}
+    >
+      <div className="estimate-field">
+        <label htmlFor={`${idPrefix}-first-name`}>
+          First Name <span>*</span>
+        </label>
+        <input
+          id={`${idPrefix}-first-name`}
+          name="firstName"
+          required
+          type="text"
+          placeholder="First name"
+          autoComplete="given-name"
+        />
+      </div>
+      <div className="estimate-field">
+        <label htmlFor={`${idPrefix}-last-name`}>
+          Last Name <span>*</span>
+        </label>
+        <input
+          id={`${idPrefix}-last-name`}
+          name="lastName"
+          required
+          type="text"
+          placeholder="Last name"
+          autoComplete="family-name"
+        />
+      </div>
+      <div className="estimate-field">
+        <label htmlFor={`${idPrefix}-email`}>
+          Email Address <span>*</span>
+        </label>
+        <input
+          id={`${idPrefix}-email`}
+          name="email"
+          required
+          type="email"
+          placeholder="you@email.com"
+          autoComplete="email"
+        />
+      </div>
+      <div className="estimate-field">
+        <label htmlFor={`${idPrefix}-phone`}>
+          Phone Number <span>*</span>
+        </label>
+        <input
+          id={`${idPrefix}-phone`}
+          name="phone"
+          required
+          type="tel"
+          placeholder="(289) 000-0000"
+          autoComplete="tel"
+        />
+      </div>
+      <div className="estimate-field">
+        <label htmlFor={`${idPrefix}-date`}>
+          Date <span>*</span>
+        </label>
+        <input id={`${idPrefix}-date`} name="date" required type="date" />
+      </div>
+      <div className="estimate-field estimate-field--wide">
+        <label htmlFor={`${idPrefix}-enquiry`}>
+          Enquiry <span>*</span>
+        </label>
+        <textarea
+          id={`${idPrefix}-enquiry`}
+          name="enquiry"
+          required
+          rows={4}
+          placeholder="Tell us about your flooring enquiry"
+        />
+      </div>
+      <button type="submit">Send Enquiry</button>
+      {submitted && (
+        <p className="estimate-form-success" role="status">
+          Thank you. We will contact you shortly.
+        </p>
+      )}
+    </form>
+  );
+}

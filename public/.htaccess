@@ -1,0 +1,19 @@
+# Block image hotlinking
+RewriteEngine On
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?lovableflo\.local [NC]
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?localhost [NC]
+RewriteRule \.(jpg|jpeg|png|gif|webp|svg|ico)$ - [NC,F,L]
+
+# Disable directory listing
+Options -Indexes
+
+# Deny access to hidden files
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "\.(env|json|lock|md)$">
+  Require all denied
+</FilesMatch>
