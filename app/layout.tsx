@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { getDefaultSeoForPath, getSeoMetadata, siteName } from "@/lib/seo";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = await headers();
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SeoJsonLd />
         <Providers>{children}</Providers>
+        <SpeedInsights />
         <script
           dangerouslySetInnerHTML={{
             __html: `
