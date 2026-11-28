@@ -39,7 +39,10 @@ const filters: FilterGroup[] = [
   },
   { label: "Features", options: ["Waterproof", "Water Resistant"] },
   { label: "Thickness", options: ["8mm", "10mm", "12mm"] },
-  { label: "Room Suitability", options: ["Kitchen", "Bathroom", "Living Room", "Hallway"] },
+  {
+    label: "Room Suitability",
+    options: ["Kitchen", "Bathroom", "Living Room", "Hallway"],
+  },
 ];
 
 export default function Page() {
@@ -55,6 +58,7 @@ export default function Page() {
       bannerCompact
       hideEyebrow
       promoBanner
+      showAllProducts
       products={[
         {
           slug: "versatile-grizzly",
