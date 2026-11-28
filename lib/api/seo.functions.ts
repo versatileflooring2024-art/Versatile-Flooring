@@ -67,18 +67,27 @@ export async function listSeoSettings(): Promise<SeoSetting[]> {
     .all()) as SeoSetting[];
 }
 
-export async function getSeoSetting(args: { data: { path: string } }): Promise<SeoSetting | null> {
+export async function getSeoSetting(args: {
+  data: { path: string };
+}): Promise<SeoSetting | null> {
   const { path } = z.object({ path: z.string() }).parse(args.data);
-  await ensureSeoTable();
-  const row = await db
-    .select()
-    .from(schema.seoSettings)
-    .where(eq(schema.seoSettings.path, normalizePath(path)))
-    .get();
-  return (row as SeoSetting | undefined) ?? null;
+
+  try {
+    await ensureSeoTable();
+    const row = await db
+      .select()
+      .from(schema.seoSettings)
+      .where(eq(schema.seoSettings.path, normalizePath(path)))
+      .get();
+    return (row as SeoSetting | undefined) ?? null;
+  } catch {
+    return null;
+  }
 }
 
-export async function upsertSeoSetting(args: { data: z.infer<typeof seoSchema> }) {
+export async function upsertSeoSetting(args: {
+  data: z.infer<typeof seoSchema>;
+}) {
   await requireAdmin();
   const data = seoSchema.parse(args.data);
   const path = normalizePath(data.path);

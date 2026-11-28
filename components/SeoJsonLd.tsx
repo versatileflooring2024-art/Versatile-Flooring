@@ -5,7 +5,13 @@ import { defaultStructuredData, serializeJsonLd } from "@/lib/seo-schema";
 export async function SeoJsonLd() {
   const headerList = await headers();
   const pathname = headerList.get("x-pathname") ?? "/";
-  const setting = await getSeoSetting({ data: { path: pathname } });
+
+  let setting: Awaited<ReturnType<typeof getSeoSetting>> = null;
+  try {
+    setting = await getSeoSetting({ data: { path: pathname } });
+  } catch {
+    setting = null;
+  }
 
   let customSchemas: unknown[] = [];
   if (setting?.schemaJson?.trim()) {
