@@ -813,7 +813,7 @@ export function Header() {
                 )}
                 {dynamicMenus[item.label] && (
                   <div className="invisible absolute left-0 right-0 top-full z-40 border-t border-border bg-[#f9f2e4] opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100">
-                    <div className="mx-auto flex max-w-[1600px] gap-8 px-4 py-10">
+                    <div className="mx-auto flex max-w-[1600px] gap-8 px-6 py-10">
                       {dynamicMenus[item.label].cols.map((col) => (
                         <div key={col.title} className="min-w-0 flex-1">
                           <div
