@@ -761,7 +761,7 @@ export function ProductPage({
                 </div>
                 <div className="del_info">
                   <p>
-                    Delivery available from <b>Tuesday, 9 June</b>
+                    Delivery available from <b>Tuesday, 15 December</b>
                   </p>
                 </div>
               </div>
