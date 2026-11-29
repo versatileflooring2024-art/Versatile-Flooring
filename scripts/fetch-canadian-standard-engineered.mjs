@@ -1,4 +1,4 @@
-﻿import fs from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 
 const BASE_URL = "https://bbsflooring.ca";
@@ -341,7 +341,6 @@ async function main() {
     return {
       slug,
       name,
-      sourceUrl: url,
       family,
       collection,
       category: "Engineered Wood",

@@ -8,6 +8,8 @@ import { getAllProducts, type ProductDetail } from "@/lib/products";
 import { requireAdmin } from "@/lib/api/auth.functions";
 import { tescobsProducts } from "@/scripts/tescobs-canadian-standard-products";
 import canadianStandardEngineered from "@/scripts/canadian-standard-engineered.json";
+import { greentouchEngineeredProducts } from "@/scripts/greentouch-engineered-products";
+import { falconRedOakEngineeredProducts } from "@/scripts/falcon-red-oak-engineered-products";
 import northernestEngineered from "@/scripts/northernest-engineered.json";
 import oakelCityEngineered from "@/scripts/oakel-city-engineered.json";
 import oakelCitySixInch from "@/scripts/oakel-city-6-inch.json";
@@ -302,6 +304,8 @@ const tileProducts = tileSources.map((tile, index) => {
 const staticProductSources: StaticProductInput[] = [
   ...getAllProducts(),
   ...(canadianStandardEngineered as unknown as StaticProductInput[]),
+  ...(greentouchEngineeredProducts as unknown as StaticProductInput[]),
+  ...(falconRedOakEngineeredProducts as unknown as StaticProductInput[]),
   ...(northernestEngineered as unknown as StaticProductInput[]),
   ...(oakelCityEngineered as unknown as StaticProductInput[]),
   ...(oakelCitySixInch as unknown as StaticProductInput[]),

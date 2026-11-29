@@ -47,8 +47,6 @@ const SHARED_SPECS = [
   ["Installation Method", "Floating, Uniclick"],
   ["Joining Method", "Uniclick"],
   ["Built-in Underlayment", '0.06" / 1.5 mm'],
-  ["Website", "www.greentouchflooring.com"],
-  ["Specification Sheet", SPEC_SHEET],
 ];
 
 const FEATURES = [
@@ -84,7 +82,6 @@ async function main() {
     return {
       slug: `greentouch-mountain-premium-${slugify(model)}-${slugify(color)}`,
       name: `${model} ${color}`,
-      sourceUrl: PAGE_URL,
       collection: "GreenTouch - Mountain Premium",
       category: "Luxury Vinyl (LVT)",
       price: 0,

@@ -54,7 +54,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-arizona", "versatile-oak-natural-plus", "versatile-black-walnut"],
+    relatedSlugs: [
+      "versatile-arizona",
+      "versatile-oak-natural-plus",
+      "versatile-black-walnut",
+    ],
   },
   {
     slug: "versatile-arizona",
@@ -81,7 +85,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-belize", "versatile-oak-natural-plus", "versatile-airy-concrete"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+      "versatile-airy-concrete",
+    ],
   },
   {
     slug: "versatile-oak-natural-plus",
@@ -103,12 +111,31 @@ const products: ProductDetail[] = [
       "Canada-wide shipping",
     ],
     specs: [
-      { label: "Thickness", value: "15mm" },
-      { label: "Wear Layer", value: "4mm" },
-      { label: "Width", value: "190mm" },
-      { label: "Length", value: "Random lengths" },
+      { label: "Brand", value: "Northernest" },
+      { label: "Collection", value: "300 Series (if applicable)" },
+      { label: "Flooring type", value: "Rigid-core luxury vinyl plank" },
+      { label: "Core", value: "Rigid core" },
+      { label: "Total thickness", value: "Not confirmed for Oak Natural+" },
+      { label: "Attached underpad", value: "1.5 mm IXPE" },
+      { label: "Wear layer", value: "20 mil (0.5 mm)" },
+      { label: "Plank length", value: '60"' },
+      { label: "Plank width", value: "Not confirmed for Oak Natural+" },
+      { label: "Surface texture", value: "Embossed-in-Register (EIR)" },
+      { label: "Edge detail", value: "Painted micro-bevel" },
+      { label: "Locking system", value: "5G Drop-Lock" },
+      { label: "AC rating", value: "AC5" },
+      { label: "Waterproof", value: "Waterproof vinyl range" },
+      { label: "Sound certification", value: "FloorScore" },
+      { label: "Radiant heat", value: "Hydronic radiant heat compatible" },
+      { label: "Installation", value: "Floating click-lock" },
+      { label: "Residential warranty", value: "35 years" },
+      { label: "Commercial warranty", value: "10 years" },
     ],
-    relatedSlugs: ["versatile-belize", "versatile-black-walnut", "versatile-oak-mocha"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-black-walnut",
+      "versatile-oak-mocha",
+    ],
   },
   {
     slug: "versatile-black-walnut",
@@ -135,7 +162,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-belize", "versatile-oak-natural-plus", "versatile-oak-mocha"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+      "versatile-oak-mocha",
+    ],
   },
   {
     slug: "versatile-oak-mocha",
@@ -161,7 +192,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-oak-natural-plus", "versatile-belize", "versatile-black-walnut"],
+    relatedSlugs: [
+      "versatile-oak-natural-plus",
+      "versatile-belize",
+      "versatile-black-walnut",
+    ],
   },
   {
     slug: "versatile-airy-concrete",
@@ -188,7 +223,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-arizona", "versatile-belize", "versatile-oak-natural-plus"],
+    relatedSlugs: [
+      "versatile-arizona",
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+    ],
   },
   {
     slug: "versatile-birch-frost",
@@ -215,7 +254,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-birch-classic", "versatile-birch-charcoal", "versatile-ash-natural"],
+    relatedSlugs: [
+      "versatile-birch-classic",
+      "versatile-birch-charcoal",
+      "versatile-ash-natural",
+    ],
   },
   {
     slug: "versatile-birch-classic",
@@ -242,7 +285,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-birch-frost", "versatile-birch-charcoal", "versatile-ash-honey-gold"],
+    relatedSlugs: [
+      "versatile-birch-frost",
+      "versatile-birch-charcoal",
+      "versatile-ash-honey-gold",
+    ],
   },
   {
     slug: "versatile-birch-charcoal",
@@ -268,7 +315,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-birch-frost", "versatile-birch-classic", "versatile-ash-graphite"],
+    relatedSlugs: [
+      "versatile-birch-frost",
+      "versatile-birch-classic",
+      "versatile-ash-graphite",
+    ],
   },
   {
     slug: "versatile-ash-natural",
@@ -295,7 +346,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-ash-honey-gold", "versatile-ash-graphite", "versatile-birch-frost"],
+    relatedSlugs: [
+      "versatile-ash-honey-gold",
+      "versatile-ash-graphite",
+      "versatile-birch-frost",
+    ],
   },
   {
     slug: "versatile-ash-honey-gold",
@@ -321,7 +376,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-ash-natural", "versatile-ash-graphite", "versatile-birch-classic"],
+    relatedSlugs: [
+      "versatile-ash-natural",
+      "versatile-ash-graphite",
+      "versatile-birch-classic",
+    ],
   },
   {
     slug: "versatile-ash-graphite",
@@ -348,7 +407,11 @@ const products: ProductDetail[] = [
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
-    relatedSlugs: ["versatile-ash-natural", "versatile-ash-honey-gold", "versatile-birch-charcoal"],
+    relatedSlugs: [
+      "versatile-ash-natural",
+      "versatile-ash-honey-gold",
+      "versatile-birch-charcoal",
+    ],
   },
   {
     slug: "versatile-french-grey",
@@ -375,7 +438,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-golden-hour", "versatile-vintage-cream", "versatile-601-vinyl"],
+    relatedSlugs: [
+      "versatile-golden-hour",
+      "versatile-vintage-cream",
+      "versatile-601-vinyl",
+    ],
   },
   {
     slug: "versatile-golden-hour",
@@ -401,7 +468,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-french-grey", "versatile-vintage-cream", "versatile-h01-prestige"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-vintage-cream",
+      "versatile-h01-prestige",
+    ],
   },
   {
     slug: "versatile-601-vinyl",
@@ -428,7 +499,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-french-grey", "versatile-golden-hour", "versatile-705-misty-island"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-golden-hour",
+      "versatile-705-misty-island",
+    ],
   },
   {
     slug: "versatile-vintage-cream",
@@ -455,7 +530,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-french-grey", "versatile-golden-hour", "versatile-h01-prestige"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-golden-hour",
+      "versatile-h01-prestige",
+    ],
   },
   {
     slug: "versatile-705-misty-island",
@@ -482,7 +561,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-h01-prestige", "versatile-601-vinyl", "versatile-french-grey"],
+    relatedSlugs: [
+      "versatile-h01-prestige",
+      "versatile-601-vinyl",
+      "versatile-french-grey",
+    ],
   },
   {
     slug: "versatile-h01-prestige",
@@ -539,7 +622,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-glacier", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-glacier",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-mulga-oak",
@@ -566,7 +653,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-grizzly", "versatile-merida-laminate", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-merida-laminate",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-merida-laminate",
@@ -592,7 +683,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-grizzly", "versatile-glacier"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-grizzly",
+      "versatile-glacier",
+    ],
   },
   {
     slug: "versatile-lunaflora",
@@ -619,7 +714,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-grizzly", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-grizzly",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-glacier",
@@ -645,7 +744,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-grizzly", "versatile-meteor", "versatile-merida-laminate"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-meteor",
+      "versatile-merida-laminate",
+    ],
   },
   {
     slug: "versatile-meteor",
@@ -672,7 +775,11 @@ const products: ProductDetail[] = [
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
     ],
-    relatedSlugs: ["versatile-grizzly", "versatile-glacier", "versatile-mulga-oak"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-glacier",
+      "versatile-mulga-oak",
+    ],
   },
   {
     slug: "montreal-birch-iron",
@@ -680,9 +787,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 74.99,
-    images: [
-      "/images/products/remote/0d0c40a75a7f620d.jpg",
-    ],
+    images: ["/images/products/remote/0d0c40a75a7f620d.jpg"],
     rating: 4.5,
     reviewCount: 86,
     description:
@@ -715,9 +820,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 84.99,
-    images: [
-      "/images/products/remote/9fe137d74547ff95.jpg",
-    ],
+    images: ["/images/products/remote/9fe137d74547ff95.jpg"],
     rating: 4.3,
     reviewCount: 72,
     description:
@@ -750,9 +853,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 79.99,
-    images: [
-      "/images/products/remote/4c5ac75a9a3a29ff.jpg",
-    ],
+    images: ["/images/products/remote/4c5ac75a9a3a29ff.jpg"],
     rating: 4.6,
     reviewCount: 94,
     description:
@@ -773,7 +874,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-iron", "montreal-red-oak-pioneer", "montreal-red-oak-classic"],
+    relatedSlugs: [
+      "montreal-red-oak-iron",
+      "montreal-red-oak-pioneer",
+      "montreal-red-oak-classic",
+    ],
   },
   {
     slug: "montreal-red-oak-black-pepper",
@@ -781,9 +886,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 89.99,
-    images: [
-      "/images/products/remote/2d935d7a98ba6135.jpg",
-    ],
+    images: ["/images/products/remote/2d935d7a98ba6135.jpg"],
     rating: 4.4,
     reviewCount: 108,
     description:
@@ -804,7 +907,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-iron", "montreal-red-oak-titanium", "montreal-red-oak-opal"],
+    relatedSlugs: [
+      "montreal-red-oak-iron",
+      "montreal-red-oak-titanium",
+      "montreal-red-oak-opal",
+    ],
   },
   {
     slug: "montreal-red-oak-walnut",
@@ -812,9 +919,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 85.99,
-    images: [
-      "/images/products/remote/3fb3a74816432cb9.jpg",
-    ],
+    images: ["/images/products/remote/3fb3a74816432cb9.jpg"],
     rating: 4.7,
     reviewCount: 156,
     description:
@@ -835,7 +940,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-sable", "montreal-red-oak-brule", "montreal-red-oak-belize"],
+    relatedSlugs: [
+      "montreal-red-oak-sable",
+      "montreal-red-oak-brule",
+      "montreal-red-oak-belize",
+    ],
   },
   {
     slug: "montreal-red-oak-brule",
@@ -876,9 +985,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 87.99,
-    images: [
-      "/images/products/remote/13665e21953d3257.jpg",
-    ],
+    images: ["/images/products/remote/13665e21953d3257.jpg"],
     rating: 4.3,
     reviewCount: 41,
     description:
@@ -911,9 +1018,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 82.99,
-    images: [
-      "/images/products/remote/38cb53134f8dd655.jpg",
-    ],
+    images: ["/images/products/remote/38cb53134f8dd655.jpg"],
     rating: 4.6,
     reviewCount: 128,
     description:
@@ -934,7 +1039,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-classic", "montreal-red-oak-brule", "montreal-red-oak-bronze"],
+    relatedSlugs: [
+      "montreal-red-oak-classic",
+      "montreal-red-oak-brule",
+      "montreal-red-oak-bronze",
+    ],
   },
   {
     slug: "montreal-red-oak-pistachio",
@@ -942,9 +1051,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 84.99,
-    images: [
-      "/images/products/remote/15b67610b95047b3.jpg",
-    ],
+    images: ["/images/products/remote/15b67610b95047b3.jpg"],
     rating: 4.2,
     reviewCount: 55,
     description:
@@ -977,9 +1084,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 86.99,
-    images: [
-      "/images/products/remote/560887b3876f1289.jpg",
-    ],
+    images: ["/images/products/remote/560887b3876f1289.jpg"],
     rating: 4.4,
     reviewCount: 89,
     description:
@@ -1012,9 +1117,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 82.99,
-    images: [
-      "/images/products/remote/1e444da0f03d789b.jpg",
-    ],
+    images: ["/images/products/remote/1e444da0f03d789b.jpg"],
     rating: 4.1,
     reviewCount: 34,
     description:
@@ -1047,9 +1150,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 69.99,
-    images: [
-      "/images/products/remote/fa71e076114d6109.jpg",
-    ],
+    images: ["/images/products/remote/fa71e076114d6109.jpg"],
     rating: 4.8,
     reviewCount: 175,
     description:
@@ -1082,9 +1183,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 74.99,
-    images: [
-      "/images/products/remote/38f363c1618b235b.jpg",
-    ],
+    images: ["/images/products/remote/38f363c1618b235b.jpg"],
     rating: 4.7,
     reviewCount: 142,
     description:
@@ -1117,9 +1216,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 79.99,
-    images: [
-      "/images/products/remote/b62e540dbdf70441.jpg",
-    ],
+    images: ["/images/products/remote/b62e540dbdf70441.jpg"],
     rating: 4.6,
     reviewCount: 97,
     description:
@@ -1152,9 +1249,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 88.99,
-    images: [
-      "/images/products/remote/51c46ce9dc6311a8.jpg",
-    ],
+    images: ["/images/products/remote/51c46ce9dc6311a8.jpg"],
     rating: 4.3,
     reviewCount: 68,
     description:
@@ -1187,9 +1282,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 84.99,
-    images: [
-      "/images/products/remote/8d8293d9b0a14c9b.jpg",
-    ],
+    images: ["/images/products/remote/8d8293d9b0a14c9b.jpg"],
     rating: 4.5,
     reviewCount: 112,
     description:
@@ -1210,7 +1303,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-barcelona", "montreal-red-oak-rio", "montreal-red-oak-monaco"],
+    relatedSlugs: [
+      "montreal-red-oak-barcelona",
+      "montreal-red-oak-rio",
+      "montreal-red-oak-monaco",
+    ],
   },
   {
     slug: "montreal-red-oak-rio",
@@ -1218,9 +1315,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 82.99,
-    images: [
-      "/images/products/remote/c22b9c99de3940f7.jpg",
-    ],
+    images: ["/images/products/remote/c22b9c99de3940f7.jpg"],
     rating: 4.4,
     reviewCount: 76,
     description:
@@ -1241,7 +1336,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-tuscany", "montreal-red-oak-maui", "montreal-red-oak-monaco"],
+    relatedSlugs: [
+      "montreal-red-oak-tuscany",
+      "montreal-red-oak-maui",
+      "montreal-red-oak-monaco",
+    ],
   },
   {
     slug: "montreal-red-oak-monaco",
@@ -1249,9 +1348,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 86.99,
-    images: [
-      "/images/products/remote/21f5b72ca3074ba2.jpg",
-    ],
+    images: ["/images/products/remote/21f5b72ca3074ba2.jpg"],
     rating: 4.2,
     reviewCount: 45,
     description:
@@ -1272,7 +1369,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-titanium", "montreal-red-oak-opal", "montreal-red-oak-rio"],
+    relatedSlugs: [
+      "montreal-red-oak-titanium",
+      "montreal-red-oak-opal",
+      "montreal-red-oak-rio",
+    ],
   },
   {
     slug: "montreal-red-oak-maui",
@@ -1280,9 +1381,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 79.99,
-    images: [
-      "/images/products/remote/a9da7ede63a640ab.jpg",
-    ],
+    images: ["/images/products/remote/a9da7ede63a640ab.jpg"],
     rating: 4.6,
     reviewCount: 83,
     description:
@@ -1303,7 +1402,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-rio", "montreal-red-oak-tuscany", "montreal-red-oak-natural"],
+    relatedSlugs: [
+      "montreal-red-oak-rio",
+      "montreal-red-oak-tuscany",
+      "montreal-red-oak-natural",
+    ],
   },
   {
     slug: "montreal-red-oak-madagascar",
@@ -1311,9 +1414,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 89.99,
-    images: [
-      "/images/products/remote/decc508507d9500c.jpg",
-    ],
+    images: ["/images/products/remote/decc508507d9500c.jpg"],
     rating: 4.3,
     reviewCount: 59,
     description:
@@ -1334,7 +1435,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-belize", "montreal-red-oak-sable", "montreal-red-oak-walnut"],
+    relatedSlugs: [
+      "montreal-red-oak-belize",
+      "montreal-red-oak-sable",
+      "montreal-red-oak-walnut",
+    ],
   },
   {
     slug: "montreal-red-oak-barcelona",
@@ -1342,9 +1447,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 84.99,
-    images: [
-      "/images/products/remote/4dc40f604bc88b71.jpg",
-    ],
+    images: ["/images/products/remote/4dc40f604bc88b71.jpg"],
     rating: 4.5,
     reviewCount: 134,
     description:
@@ -1365,7 +1468,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-red-oak-tuscany", "montreal-red-oak-belize", "montreal-red-oak-maui"],
+    relatedSlugs: [
+      "montreal-red-oak-tuscany",
+      "montreal-red-oak-belize",
+      "montreal-red-oak-maui",
+    ],
   },
   {
     slug: "montreal-birch-pistachio",
@@ -1373,9 +1480,7 @@ const products: ProductDetail[] = [
     collection: "Mont-Royal",
     category: "Solid Wood",
     price: 72.99,
-    images: [
-      "/images/products/remote/3db5a756b30aa784.jpg",
-    ],
+    images: ["/images/products/remote/3db5a756b30aa784.jpg"],
     rating: 4.4,
     reviewCount: 71,
     description:
@@ -1396,7 +1501,11 @@ const products: ProductDetail[] = [
       { label: "Installation", value: "Nail down" },
       { label: "Warranty", value: "25 years residential" },
     ],
-    relatedSlugs: ["montreal-birch-iron", "montreal-red-oak-pistachio", "montreal-red-oak-natural"],
+    relatedSlugs: [
+      "montreal-birch-iron",
+      "montreal-red-oak-pistachio",
+      "montreal-red-oak-natural",
+    ],
   },
   ...pureluxProducts,
   ...msiAcclimaProducts,
@@ -1425,7 +1534,9 @@ export function getAllProducts(): ProductDetail[] {
 }
 
 export function getRelatedProducts(slugs: string[]): ProductDetail[] {
-  return slugs.map((s) => productMap.get(s)).filter((p): p is ProductDetail => p !== undefined);
+  return slugs
+    .map((s) => productMap.get(s))
+    .filter((p): p is ProductDetail => p !== undefined);
 }
 
 export function productToCard(p: ProductDetail): Product {

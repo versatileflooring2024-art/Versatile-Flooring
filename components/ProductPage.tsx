@@ -1467,20 +1467,28 @@ export function ProductPage({
             break-inside: avoid;
             min-width: 0;
           }
+          .product-detail-col > h5 {
+            color: #000;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+          }
           .product-detail-col td {
             padding: 8px 0;
             border-bottom: 1px solid #e5e7eb;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
           }
           .product-detail-col td:first-child {
             font-weight: 600;
-            color: rgba(0,0,0,0.55);
+            color: #000;
             width: auto;
             min-width: 90px;
             padding-right: 12px;
             white-space: nowrap;
           }
           .product-detail-col td:last-child {
-            color: rgba(0,0,0,0.75);
+            color: #000;
             word-break: break-word;
           }
           @media (min-width: 1024px) {
@@ -1496,7 +1504,7 @@ export function ProductPage({
             }
           }
         `}</style>
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="w-full px-6 lg:px-10">
           <div className="product-details">
             <div className="product-details-grid">
               <div className="space-y-8">
@@ -1562,7 +1570,7 @@ export function ProductPage({
                                     title={c}
                                   />
                                 ))}
-                                <span className="ml-1 text-muted-foreground">
+                                <span className="ml-1 text-black">
                                   {colours.join(", ")}
                                 </span>
                               </div>

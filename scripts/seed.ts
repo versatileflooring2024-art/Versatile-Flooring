@@ -11,7 +11,8 @@ const versatileProducts = [
     badge: "Canada",
     rating: 4.6,
     reviewCount: 42,
-    description: "Premium engineered wood flooring from Versatile Flooring Canada.",
+    description:
+      "Premium engineered wood flooring from Versatile Flooring Canada.",
     features: [
       "Multi-ply engineered core",
       "Premium wear layer",
@@ -26,7 +27,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-arizona", "versatile-oak-natural-plus", "versatile-black-walnut"],
+    relatedSlugs: [
+      "versatile-arizona",
+      "versatile-oak-natural-plus",
+      "versatile-black-walnut",
+    ],
   },
   {
     slug: "versatile-arizona",
@@ -53,7 +58,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-belize", "versatile-oak-natural-plus", "versatile-airy-concrete"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+      "versatile-airy-concrete",
+    ],
   },
   {
     slug: "versatile-oak-natural-plus",
@@ -65,7 +74,8 @@ const versatileProducts = [
     badge: "Bestseller",
     rating: 4.7,
     reviewCount: 89,
-    description: "Our best-selling engineered wood from Versatile Flooring Canada.",
+    description:
+      "Our best-selling engineered wood from Versatile Flooring Canada.",
     features: [
       "Multi-ply engineered core",
       "Premium oak wear layer",
@@ -74,13 +84,32 @@ const versatileProducts = [
       "Canada-wide shipping",
     ],
     specs: [
-      { label: "Thickness", value: "15mm" },
-      { label: "Wear Layer", value: "4mm" },
-      { label: "Width", value: "190mm" },
-      { label: "Length", value: "Random lengths" },
+      { label: "Brand", value: "Northernest" },
+      { label: "Collection", value: "300 Series (if applicable)" },
+      { label: "Flooring type", value: "Rigid-core luxury vinyl plank" },
+      { label: "Core", value: "Rigid core" },
+      { label: "Total thickness", value: "Not confirmed for Oak Natural+" },
+      { label: "Attached underpad", value: "1.5 mm IXPE" },
+      { label: "Wear layer", value: "20 mil (0.5 mm)" },
+      { label: "Plank length", value: '60"' },
+      { label: "Plank width", value: "Not confirmed for Oak Natural+" },
+      { label: "Surface texture", value: "Embossed-in-Register (EIR)" },
+      { label: "Edge detail", value: "Painted micro-bevel" },
+      { label: "Locking system", value: "5G Drop-Lock" },
+      { label: "AC rating", value: "AC5" },
+      { label: "Waterproof", value: "Waterproof vinyl range" },
+      { label: "Sound certification", value: "FloorScore" },
+      { label: "Radiant heat", value: "Hydronic radiant heat compatible" },
+      { label: "Installation", value: "Floating click-lock" },
+      { label: "Residential warranty", value: "35 years" },
+      { label: "Commercial warranty", value: "10 years" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-belize", "versatile-black-walnut", "versatile-oak-mocha"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-black-walnut",
+      "versatile-oak-mocha",
+    ],
   },
   {
     slug: "versatile-black-walnut",
@@ -92,7 +121,8 @@ const versatileProducts = [
     badge: "Premium",
     rating: 4.8,
     reviewCount: 56,
-    description: "Premium black walnut engineered wood from Versatile Flooring Canada.",
+    description:
+      "Premium black walnut engineered wood from Versatile Flooring Canada.",
     features: [
       "Premium black walnut veneer",
       "Multi-ply engineered core",
@@ -107,7 +137,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-belize", "versatile-oak-natural-plus", "versatile-oak-mocha"],
+    relatedSlugs: [
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+      "versatile-oak-mocha",
+    ],
   },
   {
     slug: "versatile-oak-mocha",
@@ -133,7 +167,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-oak-natural-plus", "versatile-belize", "versatile-black-walnut"],
+    relatedSlugs: [
+      "versatile-oak-natural-plus",
+      "versatile-belize",
+      "versatile-black-walnut",
+    ],
   },
   {
     slug: "versatile-airy-concrete",
@@ -145,7 +183,8 @@ const versatileProducts = [
     badge: "Trending",
     rating: 4.3,
     reviewCount: 31,
-    description: "Airy Concrete engineered wood from Versatile Flooring Canada.",
+    description:
+      "Airy Concrete engineered wood from Versatile Flooring Canada.",
     features: [
       "Multi-ply engineered core",
       "Premium wear layer",
@@ -160,7 +199,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-arizona", "versatile-belize", "versatile-oak-natural-plus"],
+    relatedSlugs: [
+      "versatile-arizona",
+      "versatile-belize",
+      "versatile-oak-natural-plus",
+    ],
   },
   {
     slug: "versatile-birch-frost",
@@ -187,7 +230,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-birch-classic", "versatile-birch-charcoal", "versatile-ash-natural"],
+    relatedSlugs: [
+      "versatile-birch-classic",
+      "versatile-birch-charcoal",
+      "versatile-ash-natural",
+    ],
   },
   {
     slug: "versatile-birch-classic",
@@ -214,7 +261,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-birch-frost", "versatile-birch-charcoal", "versatile-ash-honey-gold"],
+    relatedSlugs: [
+      "versatile-birch-frost",
+      "versatile-birch-charcoal",
+      "versatile-ash-honey-gold",
+    ],
   },
   {
     slug: "versatile-birch-charcoal",
@@ -240,7 +291,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-birch-frost", "versatile-birch-classic", "versatile-ash-graphite"],
+    relatedSlugs: [
+      "versatile-birch-frost",
+      "versatile-birch-classic",
+      "versatile-ash-graphite",
+    ],
   },
   {
     slug: "versatile-ash-natural",
@@ -267,7 +322,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-ash-honey-gold", "versatile-ash-graphite", "versatile-birch-frost"],
+    relatedSlugs: [
+      "versatile-ash-honey-gold",
+      "versatile-ash-graphite",
+      "versatile-birch-frost",
+    ],
   },
   {
     slug: "versatile-ash-honey-gold",
@@ -293,7 +352,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-ash-natural", "versatile-ash-graphite", "versatile-birch-classic"],
+    relatedSlugs: [
+      "versatile-ash-natural",
+      "versatile-ash-graphite",
+      "versatile-birch-classic",
+    ],
   },
   {
     slug: "versatile-ash-graphite",
@@ -320,7 +383,11 @@ const versatileProducts = [
       { label: "Finish", value: "UV Matt Lacquer" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-ash-natural", "versatile-ash-honey-gold", "versatile-birch-charcoal"],
+    relatedSlugs: [
+      "versatile-ash-natural",
+      "versatile-ash-honey-gold",
+      "versatile-birch-charcoal",
+    ],
   },
   {
     slug: "versatile-french-grey",
@@ -347,7 +414,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-golden-hour", "versatile-vintage-cream", "versatile-601-vinyl"],
+    relatedSlugs: [
+      "versatile-golden-hour",
+      "versatile-vintage-cream",
+      "versatile-601-vinyl",
+    ],
   },
   {
     slug: "versatile-golden-hour",
@@ -373,7 +444,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-french-grey", "versatile-vintage-cream", "versatile-h01-prestige"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-vintage-cream",
+      "versatile-h01-prestige",
+    ],
   },
   {
     slug: "versatile-601-vinyl",
@@ -400,7 +475,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-french-grey", "versatile-golden-hour", "versatile-705-misty-island"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-golden-hour",
+      "versatile-705-misty-island",
+    ],
   },
   {
     slug: "versatile-vintage-cream",
@@ -427,7 +506,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-french-grey", "versatile-golden-hour", "versatile-h01-prestige"],
+    relatedSlugs: [
+      "versatile-french-grey",
+      "versatile-golden-hour",
+      "versatile-h01-prestige",
+    ],
   },
   {
     slug: "versatile-705-misty-island",
@@ -454,7 +537,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-h01-prestige", "versatile-601-vinyl", "versatile-french-grey"],
+    relatedSlugs: [
+      "versatile-h01-prestige",
+      "versatile-601-vinyl",
+      "versatile-french-grey",
+    ],
   },
   {
     slug: "versatile-h01-prestige",
@@ -465,7 +552,8 @@ const versatileProducts = [
     images: ["/images/h01-prestige-natural.webp"],
     rating: 4.6,
     reviewCount: 19,
-    description: "H01 Prestige Natural luxury vinyl from Versatile Flooring Canada.",
+    description:
+      "H01 Prestige Natural luxury vinyl from Versatile Flooring Canada.",
     features: [
       "100% waterproof",
       "Premium wear layer",
@@ -511,7 +599,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-glacier", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-glacier",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-mulga-oak",
@@ -538,7 +630,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-grizzly", "versatile-merida-laminate", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-merida-laminate",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-merida-laminate",
@@ -564,7 +660,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-grizzly", "versatile-glacier"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-grizzly",
+      "versatile-glacier",
+    ],
   },
   {
     slug: "versatile-lunaflora",
@@ -591,7 +691,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-mulga-oak", "versatile-grizzly", "versatile-meteor"],
+    relatedSlugs: [
+      "versatile-mulga-oak",
+      "versatile-grizzly",
+      "versatile-meteor",
+    ],
   },
   {
     slug: "versatile-glacier",
@@ -617,7 +721,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-grizzly", "versatile-meteor", "versatile-merida-laminate"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-meteor",
+      "versatile-merida-laminate",
+    ],
   },
   {
     slug: "versatile-meteor",
@@ -644,7 +752,11 @@ const versatileProducts = [
       { label: "Length", value: "Random lengths" },
     ],
     variants: [],
-    relatedSlugs: ["versatile-grizzly", "versatile-glacier", "versatile-mulga-oak"],
+    relatedSlugs: [
+      "versatile-grizzly",
+      "versatile-glacier",
+      "versatile-mulga-oak",
+    ],
   },
 ];
 

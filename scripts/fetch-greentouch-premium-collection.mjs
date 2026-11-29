@@ -49,8 +49,6 @@ const SHARED_SPECS = [
   ["Installation Method", "Floating, VALINGE"],
   ["Joining Method", "VALINGE"],
   ["Built-in Underlayment", '0.06" / 1.5 mm'],
-  ["Website", "www.greentouchflooring.com"],
-  ["Specification Sheet", SPEC_SHEET],
 ];
 
 const FEATURES = [
@@ -86,7 +84,6 @@ async function main() {
     return {
       slug: `greentouch-premium-collection-${slugify(model)}-${slugify(color)}`,
       name: `${model} ${color}`,
-      sourceUrl: PAGE_URL,
       collection: "GreenTouch - Premium Collection",
       category: "Luxury Vinyl (LVT)",
       price: 0,

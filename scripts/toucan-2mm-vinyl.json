@@ -2,13 +2,12 @@
   {
     "slug": "toucan-tfgd201",
     "name": "TFGD201",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd201",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD201\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD201\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD201\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD201\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/d9798baa5d0fe899.webp",
       "/images/products/remote/e5b86363d27c88e5.webp"
@@ -205,10 +204,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -220,7 +215,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd202", "toucan-tfgd203", "toucan-tfgd204"],
+    "relatedSlugs": [
+      "toucan-tfgd202",
+      "toucan-tfgd203",
+      "toucan-tfgd204"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -233,13 +232,12 @@
   {
     "slug": "toucan-tfgd202",
     "name": "TFGD202",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd202",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD202\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD202\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD202\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD202\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/2194ec7793628d72.webp",
       "/images/products/remote/2894bddf9c1561c4.webp"
@@ -436,10 +434,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -451,7 +445,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd203", "toucan-tfgd204"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd203",
+      "toucan-tfgd204"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -464,13 +462,12 @@
   {
     "slug": "toucan-tfgd203",
     "name": "TFGD203",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd203",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD203\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD203\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD203\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD203\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/33f32f08f215118f.webp",
       "/images/products/remote/0580b3d051777be1.webp"
@@ -667,10 +664,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -682,7 +675,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd204"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd204"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -695,13 +692,12 @@
   {
     "slug": "toucan-tfgd204",
     "name": "TFGD204",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd204",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD204\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD204\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD204\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD204\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/7c56343f5a4dab10.webp",
       "/images/products/remote/1b2535e726774ec0.jpg"
@@ -898,10 +894,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -913,7 +905,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -926,13 +922,12 @@
   {
     "slug": "toucan-tfgd205",
     "name": "TFGD205",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd205",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD205\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD205\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD205\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD205\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/d3ce39fe2dbc8644.webp",
       "/images/products/remote/5e33cc2410e5c67f.webp"
@@ -1129,10 +1124,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -1144,7 +1135,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -1157,13 +1152,12 @@
   {
     "slug": "toucan-tfgd206",
     "name": "TFGD206",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd206",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD206\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD206\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD206\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD206\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/fea14d5aa1e5b023.webp",
       "/images/products/remote/b86ae1fb7e06c884.webp"
@@ -1360,10 +1354,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -1375,7 +1365,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -1388,13 +1382,12 @@
   {
     "slug": "toucan-tfgd207",
     "name": "TFGD207",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd207",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD207\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD207\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD207\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD207\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/6edd6ba6d918325e.webp",
       "/images/products/remote/46cb607db5d6ef17.webp"
@@ -1591,10 +1584,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -1606,7 +1595,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -1619,13 +1612,12 @@
   {
     "slug": "toucan-tfgd208",
     "name": "TFGD208",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd208",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD208\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD208\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD208\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD208\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/f6c89e0adce6dd77.webp",
       "/images/products/remote/add633427cee243f.webp"
@@ -1822,10 +1814,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -1837,7 +1825,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -1850,13 +1842,12 @@
   {
     "slug": "toucan-tfgd209",
     "name": "TFGD209",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd209",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD209\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD209\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD209\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD209\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/4e622b945f77bb7a.webp",
       "/images/products/remote/bdbbfe122cebc7e6.webp"
@@ -2053,10 +2044,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -2068,7 +2055,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",
@@ -2081,13 +2072,12 @@
   {
     "slug": "toucan-tfgd210",
     "name": "TFGD210",
-    "sourceUrl": "https://www.toucanflooring.com/products/tfgd210",
     "collection": "Toucan GD2 2.5mm Glue-Down Vinyl",
     "category": "Luxury Vinyl (LVT)",
     "price": 5,
     "badge": null,
     "description": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.",
-    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD210\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD210\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00\n- Source: https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191",
+    "longDescription": "Our GD2 2.5mm glue-down(dry-back) vinyl flooring is designed for ultimate stability, durability, and long-term performance, making it an ideal choice for both residential and commercial spaces. Featuring a strong, adhesive installation, this flooring provides seamless stability and resistance to shifting, even in high-traffic areas. With waterproof properties, an extreme scratch-resistant wear layer, and realistic woodgrain textures, it delivers the perfect combination of style and resilience.\n\nSpecifications:\n- Shade: Medium\n- Color: TFGD210\n- Tone: Warm\n- Length(mm): 1224\n- Width(mm): 190\n- Thickness(mm): 2.5\n- Size(mm): 1224*190*2.5mm\n- Length(in.): 48.2\n- Width(in.): 7.5\n- Thickness(in.): 0.1\n- Size(in.): 48.2 x 7.5 x 0.1in\n- Surface: Antique Wood Texture\n- Wear Layer: 20mil\n- Water Resistance Level: 100% Waterproof\n- Locking System: None, glue down\n- Underpad attached: no\n- Warranty(Residential): 15yrs\n- Warranty(Commercial): 10yrs\n- Recommended room type: LBKD\n- PCs/box: 16\n- m2/box: 3.72\n- sqft/box: 40.05\n- Box/Skid: 60\n- Weight(kg/box): 17.7\n- Weight(lb/box): 38.9\n- Brand: Toucan\n- Manufacturer: Toucan\n- Category: Luxury Vinyl (LVT)\n- Collection: Toucan GD2 2.5mm Glue-Down Vinyl\n- Series: TFGD2\n- Menu Thickness: 2 mm\n- Colour: TFGD210\n- Shade: Medium\n- Tone: Warm\n- Appearance: Antique Wood Texture\n- Finish: Antique Wood Texture\n- Texture: Antique Wood Texture\n- Surface Finish: Antique Wood Texture\n- Length: 1224 mm\n- Width: 190 mm\n- Thickness: 2.5 mm\n- Wear Layer Thickness: 20mil\n- Installation Method: Glue-down\n- Water Resistance: Waterproof\n- Warranty: 15yrs residential / 10yrs commercial\n- Pack Size: 40.05 sq ft / box\n- Pack Weight: 38.9 lb / box\n- Price per box: $5.00",
     "images": [
       "/images/products/remote/b78278aa014e8a39.webp",
       "/images/products/remote/ebed567dbdff76a4.webp"
@@ -2284,10 +2274,6 @@
       {
         "label": "Price per box",
         "value": "$5.00"
-      },
-      {
-        "label": "Source",
-        "value": "https://www.toucanflooring.com/collections/vinyl?filter.p.m.custom._vinyl_thickness=gid%3A%2F%2Fshopify%2FMetaobject%2F89485607191"
       }
     ],
     "features": [
@@ -2299,7 +2285,11 @@
       "FloorScore® Certified – Low VOC emissions for a healthier indoor environment.",
       "Commercial-Grade Durability – Ideal for retail stores, offices, restaurants, and other high-traffic spaces."
     ],
-    "relatedSlugs": ["toucan-tfgd201", "toucan-tfgd202", "toucan-tfgd203"],
+    "relatedSlugs": [
+      "toucan-tfgd201",
+      "toucan-tfgd202",
+      "toucan-tfgd203"
+    ],
     "dimensions": {
       "lengthMm": "1224",
       "widthMm": "190",

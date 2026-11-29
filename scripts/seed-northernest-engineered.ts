@@ -8,7 +8,6 @@ type Spec = { label: string; value: string };
 type NorthernestProduct = {
   slug: string;
   name: string;
-  sourceUrl: string;
   family: string;
   collection: string;
   category: string;

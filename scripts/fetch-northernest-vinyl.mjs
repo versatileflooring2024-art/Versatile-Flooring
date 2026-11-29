@@ -126,13 +126,11 @@ async function main() {
     const description = stripHtml(product.content?.rendered || product.excerpt?.rendered);
     const specs = SHARED_SPECS.map(([label, value]) => ({ label, value }));
     specs.push({ label: "Collection", value: collection });
-    specs.push({ label: "Source", value: product.link });
     const images = await getImages(product.id, product.featured_media);
 
     records.push({
       slug: `northernest-vinyl-${product.slug}`,
       name: decodeEntities(product.title?.rendered || product.slug),
-      sourceUrl: product.link,
       collection,
       category: "Luxury Vinyl (LVT)",
       price: 0,

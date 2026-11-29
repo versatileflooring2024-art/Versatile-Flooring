@@ -407,7 +407,6 @@ async function main() {
     return {
       slug: slugFromUrl(url),
       name,
-      sourceUrl: url,
       family,
       collection,
       category: "Engineered Wood",

@@ -813,13 +813,10 @@ export function Header() {
                 )}
                 {dynamicMenus[item.label] && (
                   <div className="invisible absolute left-0 right-0 top-full z-40 border-t border-border bg-[#f9f2e4] opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100">
-                    <div className="mx-auto flex max-w-[1600px] gap-8 px-6 py-10">
+                    <div className="mx-auto flex max-w-[1600px] gap-8 px-6 py-10 lg:px-10">
                       {dynamicMenus[item.label].cols.map((col) => (
                         <div key={col.title} className="min-w-0 flex-1">
-                          <div
-                            className="mb-2 font-serif text-base font-bold uppercase tracking-[0.12em] text-brand"
-                            style={{ WebkitTextStroke: "0.6px currentColor" }}
-                          >
+                          <div className="mb-4 font-sans text-[16px] font-semibold uppercase leading-[24px] tracking-normal text-[#202020]">
                             {col.title}
                           </div>
                           <Link
@@ -930,10 +927,7 @@ export function Header() {
                               )}
                               {dynamicMenus[item.label].cols.map((col) => (
                                 <div key={col.title}>
-                                  <div
-                                    className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-brand"
-                                    style={{ WebkitTextStroke: "0.5px currentColor" }}
-                                  >
+                                  <div className="mb-4 font-sans text-[16px] font-semibold uppercase leading-[24px] tracking-normal text-[#202020]">
                                     {col.title}
                                   </div>
                                   <ul className="space-y-1">

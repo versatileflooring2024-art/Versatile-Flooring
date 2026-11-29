@@ -8,7 +8,6 @@ type Spec = { label: string; value: string };
 type GreenTouchMountainPremiumProduct = {
   slug: string;
   name: string;
-  sourceUrl: string;
   collection: string;
   category: string;
   price: number;

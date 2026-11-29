@@ -73,7 +73,6 @@ function parseCollection(html) {
       ),
     ].slice(0, 2);
     rows.push({
-      sourceUrl,
       sourceSlug: sourceUrl.split("/").filter(Boolean).pop(),
       name: decode(h3 ?? aria ?? ""),
       sku,

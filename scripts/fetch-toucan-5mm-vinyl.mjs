@@ -168,7 +168,6 @@ async function main() {
       { label: "Pack Size", value: `${packSize} sq ft / box` },
       { label: "Pack Weight", value: `${packWeight} lb / box` },
       { label: "Price per box", value: `$${(product.price / 100).toFixed(2)}` },
-      { label: "Source", value: SOURCE_URL },
     ].filter((spec) => spec.value && spec.value !== "undefined");
 
     const longDescription = `${description}\n\nSpecifications:\n${enrichedSpecs
@@ -178,7 +177,6 @@ async function main() {
     records.push({
       slug: `toucan-${handle}`,
       name,
-      sourceUrl: `${BASE_URL}${product.url}`,
       collection,
       category: "Luxury Vinyl (LVT)",
       price: product.price / 100,

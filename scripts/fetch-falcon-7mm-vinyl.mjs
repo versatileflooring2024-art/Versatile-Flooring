@@ -147,7 +147,6 @@ async function main() {
       { label: "Colour Group", value: "Brown" },
       { label: "Pack Price", value: `$${card.price.toFixed(2)} / box` },
       { label: "Price per sq ft", value: `$${card.pricePerSqFt.toFixed(2)}/sq ft` },
-      { label: "Source", value: `https://www.renovault.ca${card.href}` },
     ];
     const description = `${card.title} by Falcon Floors features a 7 mm SPC rigid core, 12 mil wear layer, click-together installation, matte wood grain finish, and foam backing. Waterproof, pet proof, UV/fade resistant, and suitable for busy residential spaces.`;
     const longDescription = `${description}\n\nSpecifications:\n${specs
@@ -157,7 +156,6 @@ async function main() {
     return {
       slug: slugify(card.href.replace("/p/", "")),
       name: card.title,
-      sourceUrl: `https://www.renovault.ca${card.href}`,
       collection,
       category: "Luxury Vinyl (LVT)",
       price: card.price,
