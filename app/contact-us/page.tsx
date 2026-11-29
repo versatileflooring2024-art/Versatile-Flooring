@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { getSeoMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
@@ -181,80 +182,7 @@ export default function ContactUsPage() {
               .
             </p>
 
-            <form
-              action="mailto:sales@versatileflooring.ca"
-              method="post"
-              encType="text/plain"
-              className="mt-6 space-y-4"
-            >
-              <div>
-                <label htmlFor="name" className="mb-1 block text-sm font-semibold">
-                  Your Name
-                </label>
-                <input
-                  id="name"
-                  name="Name"
-                  type="text"
-                  required
-                  className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="email" className="mb-1 block text-sm font-semibold">
-                    Your Email
-                  </label>
-                  <input
-                    id="email"
-                    name="Email"
-                    type="email"
-                    required
-                    className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="phone" className="mb-1 block text-sm font-semibold">
-                    Your Phone Number
-                  </label>
-                  <input
-                    id="phone"
-                    name="Phone"
-                    type="tel"
-                    className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-                  />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="preferredDate" className="mb-1 block text-sm font-semibold">
-                  Preferred Date
-                </label>
-                <input
-                  id="preferredDate"
-                  name="Preferred Date"
-                  type="text"
-                  placeholder="e.g. Weekdays after 2pm"
-                  className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-1 block text-sm font-semibold">
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  name="Message"
-                  rows={5}
-                  required
-                  className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-[#c8a461] px-8 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#b89552]"
-              >
-                Send Enquiry
-              </button>
-            </form>
+            <ContactEnquiryForm />
 
             <p className="mt-5 text-center text-sm text-muted-foreground">
               Prefer to call?{" "}

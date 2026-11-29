@@ -14,19 +14,25 @@ export function AdminLoginForm() {
     e.preventDefault();
     setError("");
     setLoading(true);
-    const result = await login({ data: { password } });
-    setLoading(false);
-    if (result.success) {
-      router.refresh();
-      return;
+    try {
+      const result = await login({ data: { password } });
+      if (result.success) {
+        router.refresh();
+        return;
+      }
+      setError("Invalid password");
+    } catch {
+      setError("Invalid password");
+    } finally {
+      setLoading(false);
     }
-    setError("Invalid password");
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <input
         type="password"
+        required
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         placeholder="Password"

@@ -4,7 +4,7 @@ import { z } from "zod";
 import crypto from "node:crypto";
 import { db } from "@/lib/db";
 import { orders } from "@/lib/db/schema";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, sql } from "drizzle-orm";
 import { requireAdmin } from "@/lib/api/auth.functions";
 
 function generateOrderNumber(): string {
@@ -14,6 +14,44 @@ function generateOrderNumber(): string {
   const d = date.getDate().toString().padStart(2, "0");
   const rand = crypto.randomBytes(12).toString("hex").toUpperCase();
   return `HF-${y}${m}${d}-${rand}`;
+}
+
+let ordersTableReady: Promise<void> | null = null;
+
+function ensureOrdersTable() {
+  if (!ordersTableReady) {
+    ordersTableReady = Promise.resolve(
+      db.run(sql`
+        CREATE TABLE IF NOT EXISTS orders (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          orderNumber TEXT NOT NULL UNIQUE,
+          customerName TEXT NOT NULL,
+          customerEmail TEXT NOT NULL,
+          customerPhone TEXT,
+          shippingAddress TEXT NOT NULL,
+          shippingCity TEXT NOT NULL,
+          shippingPostcode TEXT NOT NULL,
+          shippingCountry TEXT NOT NULL DEFAULT 'Canada',
+          items TEXT NOT NULL DEFAULT '[]',
+          subtotal REAL NOT NULL,
+          shippingCost REAL NOT NULL DEFAULT 0,
+          total REAL NOT NULL,
+          status TEXT NOT NULL DEFAULT 'pending',
+          paymentStatus TEXT NOT NULL DEFAULT 'unpaid',
+          paymentIntentId TEXT,
+          notes TEXT,
+          createdAt TEXT NOT NULL DEFAULT (datetime('now')),
+          updatedAt TEXT NOT NULL DEFAULT (datetime('now'))
+        )
+      `),
+    )
+      .then(() => undefined)
+      .catch((error) => {
+        ordersTableReady = null;
+        throw error;
+      });
+  }
+  return ordersTableReady;
 }
 
 const createOrderSchema = z.object({
@@ -33,6 +71,7 @@ const createOrderSchema = z.object({
 export async function createOrder(args: { data: z.input<typeof createOrderSchema> }) {
   await requireAdmin();
   const data = createOrderSchema.parse(args.data);
+  await ensureOrdersTable();
   const orderNumber = generateOrderNumber();
   const result = await db
     .insert(orders)
@@ -57,11 +96,39 @@ export async function createOrder(args: { data: z.input<typeof createOrderSchema
   return result[0];
 }
 
+export async function submitOrderRequest(args: { data: z.input<typeof createOrderSchema> }) {
+  const data = createOrderSchema.parse(args.data);
+  await ensureOrdersTable();
+  const orderNumber = generateOrderNumber();
+  const result = await db
+    .insert(orders)
+    .values({
+      orderNumber,
+      customerName: data.customerName,
+      customerEmail: data.customerEmail,
+      customerPhone: data.customerPhone ?? null,
+      shippingAddress: data.shippingAddress,
+      shippingCity: data.shippingCity,
+      shippingPostcode: data.shippingPostcode,
+      shippingCountry: data.shippingCountry ?? "Canada",
+      items: data.items,
+      subtotal: data.subtotal,
+      shippingCost: data.shippingCost,
+      total: data.total,
+      paymentIntentId: null,
+      status: "pending",
+      paymentStatus: "unpaid",
+    })
+    .returning();
+  return { success: true, orderNumber: result[0]?.orderNumber };
+}
+
 const orderNumberSchema = z.object({ orderNumber: z.string().min(1).max(100) });
 
 export async function getOrder(args: { data: z.infer<typeof orderNumberSchema> }) {
   await requireAdmin();
   const data = orderNumberSchema.parse(args.data);
+  await ensureOrdersTable();
   const result = await db
     .select()
     .from(orders)
@@ -83,6 +150,7 @@ const listSchema = z
 export async function listOrders(args?: { data?: z.infer<typeof listSchema> }) {
   await requireAdmin();
   const data = listSchema.parse(args?.data);
+  await ensureOrdersTable();
   const results = await db.select().from(orders).orderBy(desc(orders.createdAt)).all();
   let filtered = results;
   if (data?.status) {
@@ -115,6 +183,7 @@ const updateOrderSchema = z.object({
 export async function updateOrderStatus(args: { data: z.infer<typeof updateOrderSchema> }) {
   await requireAdmin();
   const data = updateOrderSchema.parse(args.data);
+  await ensureOrdersTable();
   const updateData: Partial<typeof orders.$inferInsert> = {
     status: data.status,
     updatedAt: new Date().toISOString(),
@@ -130,6 +199,7 @@ const emailSchema = z.object({ email: z.string().email().max(320) });
 export async function getOrdersByEmail(args: { data: z.infer<typeof emailSchema> }) {
   await requireAdmin();
   const data = emailSchema.parse(args.data);
+  await ensureOrdersTable();
   return await db
     .select()
     .from(orders)

@@ -35,6 +35,19 @@ export const callbackRequests = sqliteTable("callback_requests", {
   createdAt: text().notNull().default("(datetime('now'))"),
 });
 
+export const enquiries = sqliteTable("enquiries", {
+  id: integer().primaryKey({ autoIncrement: true }),
+  source: text().notNull(),
+  name: text().notNull(),
+  email: text().notNull(),
+  phone: text(),
+  message: text(),
+  metadata: text(),
+  newsletterOptIn: integer().notNull().default(0),
+  status: text().notNull().default("new"),
+  createdAt: text().notNull().default("(datetime('now'))"),
+});
+
 export const orders = sqliteTable("orders", {
   id: integer().primaryKey({ autoIncrement: true }),
   orderNumber: text().unique().notNull(),

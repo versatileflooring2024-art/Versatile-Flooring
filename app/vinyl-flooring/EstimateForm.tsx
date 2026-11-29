@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createEnquiry } from "@/lib/api/enquiries.functions";
 
 type EstimateFormProps = {
   idPrefix: string;
@@ -8,13 +9,37 @@ type EstimateFormProps = {
 
 export default function EstimateForm({ idPrefix }: EstimateFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   return (
     <form
       className="estimate-form"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
-        setSubmitted(true);
+        const form = event.currentTarget;
+        const data = new FormData(form);
+        setSubmitting(true);
+        setError("");
+        try {
+          const date = String(data.get("date") ?? "");
+          await createEnquiry({
+            data: {
+              source: "vinyl-estimate",
+              name: `${String(data.get("firstName") ?? "")} ${String(data.get("lastName") ?? "")}`.trim(),
+              email: String(data.get("email") ?? ""),
+              phone: String(data.get("phone") ?? ""),
+              message: String(data.get("enquiry") ?? ""),
+              metadata: JSON.stringify({ idPrefix, date }),
+            },
+          });
+          form.reset();
+          setSubmitted(true);
+        } catch {
+          setError("Sorry, we couldn't send your enquiry. Please try again.");
+        } finally {
+          setSubmitting(false);
+        }
       }}
     >
       <div className="estimate-field">
@@ -87,7 +112,10 @@ export default function EstimateForm({ idPrefix }: EstimateFormProps) {
           placeholder="Tell us about your flooring enquiry"
         />
       </div>
-      <button type="submit">Send Enquiry</button>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      <button type="submit" disabled={submitting}>
+        {submitting ? "Sending..." : "Send Enquiry"}
+      </button>
       {submitted && (
         <p className="estimate-form-success" role="status">
           Thank you. We will contact you shortly.

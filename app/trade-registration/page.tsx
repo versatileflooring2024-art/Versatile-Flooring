@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { createEnquiry } from "@/lib/api/enquiries.functions";
 
 const tradeTypes = [
   "Flooring installer",
@@ -16,6 +17,8 @@ const tradeTypes = [
 
 export default function TradeRegistrationPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   return (
     <main className="bg-[#F5F5F0] text-foreground">
@@ -68,9 +71,32 @@ export default function TradeRegistrationPage() {
           </div>
         ) : (
           <form
-            onSubmit={(event) => {
+            onSubmit={async (event) => {
               event.preventDefault();
-              setSubmitted(true);
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              setSubmitting(true);
+              setError("");
+              try {
+                const businessName = String(data.get("businessName") ?? "");
+                const tradeType = String(data.get("tradeType") ?? "");
+                await createEnquiry({
+                  data: {
+                    source: "trade-registration",
+                    name: `${String(data.get("firstName") ?? "")} ${String(data.get("lastName") ?? "")}`.trim(),
+                    email: String(data.get("email") ?? ""),
+                    phone: String(data.get("phone") ?? ""),
+                    message: String(data.get("message") ?? ""),
+                    metadata: JSON.stringify({ businessName, tradeType }),
+                  },
+                });
+                form.reset();
+                setSubmitted(true);
+              } catch {
+                setError("Sorry, we couldn't send your application. Please try again.");
+              } finally {
+                setSubmitting(false);
+              }
             }}
             className="space-y-6 border border-border bg-white p-6 md:p-10"
           >
@@ -157,11 +183,14 @@ export default function TradeRegistrationPage() {
                 I confirm that I&apos;m applying for a trade account for business purposes.
               </span>
             </label>
+            {error && <p className="text-sm text-red-600">{error}</p>}
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 bg-foreground px-8 py-4 text-xs font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand sm:w-auto"
+              disabled={submitting}
+              className="inline-flex w-full items-center justify-center gap-2 bg-foreground px-8 py-4 text-xs font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand disabled:opacity-60 sm:w-auto"
             >
-              Submit application <ArrowRight className="size-4" aria-hidden="true" />
+              {submitting ? "Sending..." : "Submit application"}{" "}
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </form>
         )}

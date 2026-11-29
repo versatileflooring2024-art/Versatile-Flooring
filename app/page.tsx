@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { HomeFlooringGuide } from "@/components/HomeFlooringGuide";
 import { BlackFridayBadge } from "@/components/BlackFridayBadge";
+import { createEnquiry } from "@/lib/api/enquiries.functions";
 
 const categories = [
   {
@@ -47,6 +48,11 @@ const googleReviewsUrl =
 
 function Index() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
+  const [newsletterError, setNewsletterError] = useState("");
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -839,9 +845,32 @@ function Index() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  const form = event.currentTarget;
+                  const data = new FormData(form);
+                  setSubmitting(true);
+                  setSubmitError("");
+                  try {
+                    const location = String(data.get("location") ?? "");
+                    const preferredDate = String(data.get("date") ?? "");
+                    await createEnquiry({
+                      data: {
+                        source: "homepage-consultation",
+                        name: String(data.get("name") ?? ""),
+                        email: String(data.get("email") ?? ""),
+                        phone: String(data.get("phone") ?? ""),
+                        message: `Location: ${location}\nPreferred date: ${preferredDate}`,
+                        metadata: JSON.stringify({ location, preferredDate }),
+                      },
+                    });
+                    form.reset();
+                    setSubmitted(true);
+                  } catch {
+                    setSubmitError("Sorry, we couldn't send your request. Please call us on (289) 242-0798.");
+                  } finally {
+                    setSubmitting(false);
+                  }
                 }}
                 className="grid gap-4 sm:grid-cols-2"
               >
@@ -907,10 +936,12 @@ function Index() {
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="w-full bg-[#c8a461] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-[#b28f45]"
+                    disabled={submitting}
+                    className="w-full bg-[#c8a461] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-[#b28f45] disabled:opacity-60"
                   >
-                    Submit
+                    {submitting ? "Sending..." : "Submit"}
                   </button>
+                  {submitError && <p className="mt-3 text-sm text-red-600">{submitError}</p>}
                   <p className="mt-3 text-center text-[11px] text-muted-foreground">
                     We’ll only use these details to respond to your consultation request.
                   </p>
@@ -942,8 +973,8 @@ function Index() {
             </div>
           </div>
           <a
-            href="#"
-            className="border border-black bg-black px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-black/80 hover:border-black max-md:w-full max-md:text-center"
+            href="/delivery"
+            className="inline-flex shrink-0 items-center justify-center bg-foreground px-8 py-3 text-xs font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand max-md:w-full"
           >
             Learn More
           </a>
@@ -964,17 +995,50 @@ function Index() {
           </div>
           <form
             className="flex flex-col gap-3 sm:flex-row sm:gap-2"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              setNewsletterSubmitting(true);
+              setNewsletterError("");
+              try {
+                await createEnquiry({
+                  data: {
+                    source: "newsletter",
+                    name: "Newsletter subscriber",
+                    email: String(data.get("email") ?? ""),
+                    newsletterOptIn: true,
+                  },
+                });
+                form.reset();
+                setNewsletterSubmitted(true);
+              } catch {
+                setNewsletterError("Sorry, we couldn't subscribe you. Please try again.");
+              } finally {
+                setNewsletterSubmitting(false);
+              }
+            }}
           >
             <input
               type="email"
+              name="email"
               required
               placeholder="your@email.com"
               className="flex-1 bg-background/10 px-4 py-3 text-sm text-brand-foreground placeholder:text-brand-foreground/60 outline-none ring-1 ring-background/30 focus:ring-background"
             />
-            <button className="bg-background px-6 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:bg-cream sm:w-auto">
-              Subscribe
+            <button
+              type="submit"
+              disabled={newsletterSubmitting}
+              className="bg-background px-6 py-3 text-sm font-semibold uppercase tracking-wider text-foreground hover:bg-cream disabled:opacity-60 sm:w-auto"
+            >
+              {newsletterSubmitting ? "Subscribing..." : "Subscribe"}
             </button>
+            {newsletterSubmitted && (
+              <p className="text-sm text-brand-foreground" role="status">
+                Thanks for subscribing.
+              </p>
+            )}
+            {newsletterError && <p className="text-sm text-red-200">{newsletterError}</p>}
           </form>
         </div>
       </section>

@@ -20,7 +20,12 @@
       "grade": "ABC",
       "colour": "Modern Grey",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -44,7 +49,12 @@
       "grade": "ABC",
       "colour": "Hudson",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -68,7 +78,12 @@
       "grade": "ABC",
       "colour": "Charcoal",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -92,7 +107,12 @@
       "grade": "ABC",
       "colour": "Woodland",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -116,7 +136,12 @@
       "grade": "ABC",
       "colour": "Rock Cliffs",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -140,7 +165,12 @@
       "grade": "ABC",
       "colour": "Cloudy Grey",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -164,7 +194,12 @@
       "grade": "ABC",
       "colour": "Fog",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -188,7 +223,12 @@
       "grade": "ABC",
       "colour": "Vivid White",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -212,7 +252,12 @@
       "grade": "ABC",
       "colour": "Blizzard",
       "coverage": "22.75 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -238,7 +283,12 @@
       "species": "Oak",
       "colour": "Gold Coast",
       "coverage": "20.50 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -264,7 +314,12 @@
       "species": "Oak",
       "colour": "Timberwolf",
       "coverage": "20.50 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -290,7 +345,12 @@
       "species": "Oak",
       "colour": "Cashmere",
       "coverage": "20.50 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -316,7 +376,12 @@
       "species": "Oak",
       "colour": "Irish Tea",
       "coverage": "20.50 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -342,7 +407,12 @@
       "species": "Oak",
       "colour": "Monaco",
       "coverage": "20.50 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -368,7 +438,12 @@
       "colour": "Noble",
       "coverage": "20.50 sq.ft per box",
       "material": "Engineered Hardwood",
-      "species": "Oak"
+      "species": "Oak",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -393,7 +468,12 @@
       "species": "Oak",
       "colour": "Raven",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -418,7 +498,12 @@
       "species": "Oak",
       "colour": "Skye",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -443,7 +528,12 @@
       "species": "Oak",
       "colour": "Rocky",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -468,7 +558,12 @@
       "species": "Oak",
       "colour": "Coyote",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -493,7 +588,12 @@
       "species": "Oak",
       "colour": "Chelsea",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -518,7 +618,12 @@
       "species": "Oak",
       "colour": "Romance",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -543,7 +648,12 @@
       "species": "Oak",
       "colour": "Drift Wood",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -568,7 +678,12 @@
       "species": "Oak",
       "colour": "Natural",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   },
   {
@@ -593,7 +708,12 @@
       "species": "Oak",
       "colour": "Townsend",
       "coverage": "23.93 sq.ft per box",
-      "material": "Engineered Hardwood"
+      "material": "Engineered Hardwood",
+      "installation_method": "Nail-down or glue-down (3/4 in. tongue-and-groove)",
+      "joining_method": "Tongue & Groove",
+      "installation_grade": "On / above or below grade",
+      "radiant_heat": "Compatible",
+      "warranty": "30-Year Limited Residential Warranty"
     }
   }
 ]

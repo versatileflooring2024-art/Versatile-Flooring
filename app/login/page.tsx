@@ -1,16 +1,40 @@
 "use client";
 
 import Link from "next/link";
-
 import { useState } from "react";
+import { createEnquiry } from "@/lib/api/enquiries.functions";
 
 function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSubmitting(true);
+    setError("");
+    try {
+      await createEnquiry({
+        data: {
+          source: "account-access",
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+        },
+      });
+      form.reset();
+      setSubmitted(true);
+    } catch {
+      setError("Sorry, we couldn't send your request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="bg-background text-foreground">
-      {/* Breadcrumb */}
       <div className="border-b border-border bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-3 text-xs text-muted-foreground">
           <Link href="/" className="hover:text-brand">Home</Link>
@@ -21,57 +45,76 @@ function LoginPage() {
 
       <section className="mx-auto max-w-md px-4 py-20">
         <div className="text-center">
-          <h1 className="font-serif text-4xl font-semibold">Customer Login</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Sign in to your account or create a new one.</p>
+          <h1 className="font-serif text-4xl font-semibold">Account Support</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Need help with an order or account? Send us your details and our team will help.
+          </p>
         </div>
 
-        <form
-          className="mt-10 space-y-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-          }}
-        >
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-semibold">Email Address</label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-              placeholder="your@email.com"
-            />
+        {submitted ? (
+          <div className="mt-10 border border-border bg-cream p-6 text-center">
+            <h2 className="font-serif text-xl font-semibold">Request received</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Our team will contact you shortly.
+            </p>
+            <button
+              onClick={() => setSubmitted(false)}
+              className="mt-4 text-sm font-semibold text-brand hover:underline"
+            >
+              Send another request
+            </button>
           </div>
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-semibold">Password</label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
-              placeholder="Enter your password"
-            />
-          </div>
-
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 text-muted-foreground">
-              <input type="checkbox" className="border-border" />
-              Remember me
-            </label>
-            <a href="#" className="text-brand hover:underline">Forgot password?</a>
-          </div>
-
-          <button className="w-full bg-foreground px-8 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand">
-            Sign In
-          </button>
-        </form>
+        ) : (
+          <form className="mt-10 space-y-5" onSubmit={handleSubmit}>
+            <div>
+              <label htmlFor="name" className="mb-1 block text-sm font-semibold">Your Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
+                placeholder="Your full name"
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-1 block text-sm font-semibold">Email Address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
+                placeholder="your@email.com"
+              />
+            </div>
+            <div>
+              <label htmlFor="message" className="mb-1 block text-sm font-semibold">How can we help?</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                className="w-full border border-border bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-foreground"
+                placeholder="Tell us about your order or account"
+              />
+            </div>
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full bg-foreground px-8 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand disabled:opacity-60"
+            >
+              {submitting ? "Sending..." : "Send Request"}
+            </button>
+          </form>
+        )}
 
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          <span>Don't have an account? </span>
-          <a href="#" className="text-brand hover:underline">Create one here</a>
+          <span>Need a quicker response? </span>
+          <Link href="/request-call-back" className="text-brand hover:underline">
+            Request a callback
+          </Link>
         </div>
       </section>
     </div>

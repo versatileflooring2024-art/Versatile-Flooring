@@ -20,32 +20,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Aura Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Aura Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Gold Coast",
+        label: "Wear Layer",
+        value: "3 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -84,32 +120,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Aura Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Aura Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Buttercup Shine",
+        label: "Wear Layer",
+        value: "3 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -148,32 +220,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Aura Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Aura Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Misty Slate",
+        label: "Wear Layer",
+        value: "3 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -212,32 +320,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Aura Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Aura Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Frosted Ivory",
+        label: "Wear Layer",
+        value: "3 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -276,32 +420,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Aura Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Aura Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Pearlescent Dawn",
+        label: "Wear Layer",
+        value: "3 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -340,32 +520,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Superior Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Superior Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "After Light",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -402,32 +618,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Superior Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Superior Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Beach Sand",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -464,32 +716,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Superior Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Superior Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Cappadocia",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -526,32 +814,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Butter",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -590,32 +914,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Latte",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -654,32 +1014,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Snowstorm",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -718,32 +1114,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Yale",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -782,32 +1214,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Jasmine",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -846,32 +1314,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Whipping Cream",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -910,32 +1414,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Ivory",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -974,32 +1514,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Invisible Oak",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1038,32 +1614,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Buckingham Palace",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1102,32 +1714,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Wheat",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1166,32 +1814,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Lite Latte",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1230,32 +1914,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Smoked Oak",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1294,32 +2014,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Oak Charm",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1358,32 +2114,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Sydney",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1422,32 +2214,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "London",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1486,32 +2314,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Tokyo",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1550,32 +2414,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "New York",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1614,32 +2514,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "San Francisco",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1678,32 +2614,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Deluxe Collection Bespoke Series",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Cognac",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "AB (Select & Better)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1742,32 +2714,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 6-1/2 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Renaissance Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Renaissance Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Dawn",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 20.25 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "ABCD (Character)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1805,32 +2813,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Renaissance Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Renaissance Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Florence",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "ABCD (Character)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1868,32 +2912,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Renaissance Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Renaissance Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Moonstone",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "ABCD (Character)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [
@@ -1931,32 +3011,68 @@ export const toscaEngineeredProducts: ProductDetail[] = [
     ],
     specs: [
       {
-        label: "Product Type",
-        value: "Engineered Hardwood",
+        label: "Brand",
+        value: "Tosca Floors",
       },
       {
-        label: "Category",
-        value: "Engineered Wood",
+        label: "Size",
+        value: "3/4 in. x 6 in. / 6-1/2 in. / 7-1/2 in. x RL",
       },
       {
-        label: "Collection",
-        value: "Renaissance Collection",
+        label: "Thickness",
+        value: "3/4 in.",
       },
       {
-        label: "Series",
-        value: "Renaissance Collection",
+        label: "Length",
+        value: "Random lengths up to 75 in.",
       },
       {
-        label: "Colour",
-        value: "Roma",
+        label: "Wear Layer",
+        value: "2 mm",
       },
       {
-        label: "Look",
-        value: "Wood",
+        label: "Pack Coverage",
+        value: "18.41 / 20.25 / 23.32 sq ft per box",
+      },
+      {
+        label: "Species",
+        value: "European White Oak",
+      },
+      {
+        label: "Grade",
+        value: "ABCD (Character)",
+      },
+      {
+        label: "Finish",
+        value: "W.B. Low Sheen",
+      },
+      {
+        label: "Surface",
+        value: "Lightly wire brushed",
+      },
+      {
+        label: "Edge Detail",
+        value: "4-sided micro bevel",
+      },
+      {
+        label: "Warranty",
+        value: "Limited 35-Year Finish Warranty",
+      },
+      {
+        label: "Joining Method",
+        value: "Tongue & Groove",
       },
       {
         label: "Installation Method",
-        value: "Nail Down / Glue Down / Floating",
+        value: "Tongue & Groove, nail-down (glue assist recommended)",
+      },
+      {
+        label: "Installation Grade",
+        value: "On / above or below grade",
+      },
+      {
+        label: "Radiant Heat",
+        value: "Compatible",
       },
     ],
     features: [

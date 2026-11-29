@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { callbackRequests } from "@/lib/db/schema";
 
@@ -14,10 +15,40 @@ const callbackRequestSchema = z.object({
   productName: z.string().trim().max(300).optional(),
 });
 
+let callbackTableReady: Promise<void> | null = null;
+
+function ensureCallbackTable() {
+  if (!callbackTableReady) {
+    callbackTableReady = Promise.resolve(
+      db.run(sql`
+        CREATE TABLE IF NOT EXISTS callback_requests (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          firstName TEXT NOT NULL,
+          lastName TEXT NOT NULL,
+          phone TEXT NOT NULL,
+          email TEXT NOT NULL,
+          newsletterOptIn INTEGER NOT NULL DEFAULT 0,
+          productSlug TEXT,
+          productName TEXT,
+          status TEXT NOT NULL DEFAULT 'new',
+          createdAt TEXT NOT NULL DEFAULT (datetime('now'))
+        )
+      `),
+    )
+      .then(() => undefined)
+      .catch((error) => {
+        callbackTableReady = null;
+        throw error;
+      });
+  }
+  return callbackTableReady;
+}
+
 export async function createCallbackRequest(args: {
   data: z.infer<typeof callbackRequestSchema>;
 }) {
   const data = callbackRequestSchema.parse(args.data);
+  await ensureCallbackTable();
   const result = await db
     .insert(callbackRequests)
     .values({

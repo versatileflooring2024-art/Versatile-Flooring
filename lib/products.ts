@@ -53,6 +53,10 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "4mm" },
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down, glue down, or floating",
+      },
     ],
     relatedSlugs: [
       "versatile-arizona",
@@ -84,6 +88,10 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "4mm" },
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down, glue down, or floating",
+      },
     ],
     relatedSlugs: [
       "versatile-belize",
@@ -161,6 +169,10 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "4mm" },
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down, glue down, or floating",
+      },
     ],
     relatedSlugs: [
       "versatile-belize",
@@ -191,6 +203,10 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "4mm" },
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down, glue down, or floating",
+      },
     ],
     relatedSlugs: [
       "versatile-oak-natural-plus",
@@ -222,6 +238,10 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "4mm" },
       { label: "Width", value: "190mm" },
       { label: "Length", value: "Random lengths" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down, glue down, or floating",
+      },
     ],
     relatedSlugs: [
       "versatile-arizona",
@@ -253,6 +273,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-birch-classic",
@@ -284,6 +308,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-birch-frost",
@@ -314,6 +342,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-birch-frost",
@@ -345,6 +377,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-ash-honey-gold",
@@ -375,6 +411,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-ash-natural",
@@ -406,6 +446,10 @@ const products: ProductDetail[] = [
       { label: "Width", value: "130mm" },
       { label: "Length", value: "Random lengths" },
       { label: "Finish", value: "UV Matt Lacquer" },
+      {
+        label: "Installation Method",
+        value: "Tongue & groove; nail down or staple down",
+      },
     ],
     relatedSlugs: [
       "versatile-ash-natural",
@@ -437,6 +481,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.3mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-golden-hour",
@@ -467,6 +512,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.3mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-french-grey",
@@ -498,6 +544,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.2mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-french-grey",
@@ -529,6 +576,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.3mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-french-grey",
@@ -560,6 +608,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.5mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-h01-prestige",
@@ -590,6 +639,7 @@ const products: ProductDetail[] = [
       { label: "Wear Layer", value: "0.5mm" },
       { label: "Width", value: "180mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-705-misty-island",
@@ -621,6 +671,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC4" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-mulga-oak",
@@ -652,6 +703,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC4" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-grizzly",
@@ -682,6 +734,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC3" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-mulga-oak",
@@ -713,6 +766,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC4" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-mulga-oak",
@@ -743,6 +797,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC3" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-grizzly",
@@ -774,6 +829,7 @@ const products: ProductDetail[] = [
       { label: "Wear Rating", value: "AC4" },
       { label: "Width", value: "192mm" },
       { label: "Length", value: "Random lengths" },
+      { label: "Installation Method", value: "Click-lock floating installation" },
     ],
     relatedSlugs: [
       "versatile-grizzly",

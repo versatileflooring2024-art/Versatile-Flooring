@@ -4858,6 +4858,22 @@
       {
         "label": "Category",
         "value": "Engineered Wood"
+      },
+      {
+        "label": "Installation Method",
+        "value": "Nail down with glue assist (3/4 in. tongue-and-groove)"
+      },
+      {
+        "label": "Joining Method",
+        "value": "Tongue & Groove"
+      },
+      {
+        "label": "Installation Grade",
+        "value": "On / above or below grade"
+      },
+      {
+        "label": "Radiant Heat",
+        "value": "Compatible"
       }
     ],
     "features": [
