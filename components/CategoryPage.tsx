@@ -907,7 +907,7 @@ function CategoryPageContent(props: CategoryPageProps) {
                     <button
                       className="w-full whitespace-normal border border-[#435d41] bg-[#435d41] px-6 py-3.5 text-center text-sm font-normal uppercase tracking-wider text-white transition hover:bg-[#364a34] hover:border-[#364a34] sm:w-auto sm:whitespace-nowrap"
                       style={{
-                        fontFamily: "'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+                        fontFamily: "'poppins-local', 'Helvetica Neue', Helvetica, Arial, sans-serif",
                       }}
                     >
                       Get Your Flooring Sample

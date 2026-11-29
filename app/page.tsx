@@ -23,19 +23,19 @@ const categories = [
 
 const polaroids = [
   {
-    img: "/images/lifestyle-1.webp",
+    img: "/images/lifestyle-1-sm.webp",
     handle: "@thelofthovee",
     rotate: "-6deg",
     offset: "translate-y-2",
   },
   {
-    img: "/images/lifestyle-2.webp",
+    img: "/images/lifestyle-2-sm.webp",
     handle: "@lucyschapters",
     rotate: "3deg",
     offset: "-translate-y-2",
   },
   {
-    img: "/images/lifestyle-3.webp",
+    img: "/images/lifestyle-3-sm.webp",
     handle: "@plum_stone_renovation",
     rotate: "-2deg",
     offset: "translate-y-4",
@@ -60,7 +60,7 @@ function Index() {
       <section
         className="relative overflow-hidden border-b border-border"
         style={{
-          backgroundImage: `url("/images/floor-bg.webp")`,
+          backgroundImage: `url("/images/floor-bg-perf.webp")`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -593,7 +593,7 @@ function Index() {
       <section className="relative grid gap-0 lg:grid-cols-2">
         <div
           className="min-h-[260px] min-w-0 bg-cover bg-center lg:min-h-[420px]"
-          style={{ backgroundImage: `url("/images/floor-bg.webp")` }}
+          style={{ backgroundImage: `url("/images/floor-bg-perf.webp")` }}
           aria-hidden
         />
         <div className="flex min-w-0 flex-col justify-center bg-foreground px-6 py-16 text-background sm:px-8 sm:py-20 lg:px-20">

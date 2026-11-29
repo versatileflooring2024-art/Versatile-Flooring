@@ -42,23 +42,32 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const headerList = await headers();
+  const pathname = headerList.get("x-pathname") ?? "/";
+  const preloadHomeHero = pathname === "/";
+
   return (
     <html lang="en">
+      <head>
+        {preloadHomeHero ? (
+          <link rel="preload" as="image" href="/images/floor-bg-perf.webp" fetchPriority="high" />
+        ) : null}
+      </head>
       <body>
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-16959193961"
-          strategy="afterInteractive"
-        />
-        <Script
           id="google-ads-conversion-tracking"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
 window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'AW-16959193961');
+var gtagScript=document.createElement('script');
+gtagScript.async=true;
+gtagScript.src='https://www.googletagmanager.com/gtag/js?id=AW-16959193961';
+document.head.appendChild(gtagScript);
             `,
           }}
         />
