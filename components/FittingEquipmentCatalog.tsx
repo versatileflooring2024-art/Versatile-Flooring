@@ -159,7 +159,7 @@ export function FittingEquipmentCatalog() {
 
               <div className="mt-auto pt-3">
                 <span className="text-2xl font-semibold text-sale">
-                  £{product.price.toFixed(2)}
+                  ${product.price.toFixed(2)}
                 </span>
               </div>
             </article>

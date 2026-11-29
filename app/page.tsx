@@ -935,8 +935,9 @@ function Index() {
             <div>
               <h5 className="font-serif text-xl font-semibold">Fast, Flexible Delivery</h5>
               <p className="mt-1 text-sm text-foreground/70">
-                We deliver across the UK, including Northern Ireland, with next-day and standard
-                delivery options (up to 4 working days).
+                We deliver across Toronto and the Greater Toronto Area, including Oakville, Burlington,
+                Mississauga, Guelph, and Kitchener, with next-day and standard delivery options (up to 4
+                working days).
               </p>
             </div>
           </div>

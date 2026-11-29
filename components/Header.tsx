@@ -167,7 +167,7 @@ const megaMenus: Record<string, MegaMenu> = {
     feature: {
       img: lifestyle2,
       eyebrow: "Built to last",
-      title: "Solid oak, milled in the UK",
+      title: "Solid oak, milled for Canadian homes",
       cta: "Shop solid wood",
     },
   },

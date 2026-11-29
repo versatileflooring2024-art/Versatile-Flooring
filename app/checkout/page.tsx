@@ -37,7 +37,7 @@ export default function CheckoutPage() {
                     <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
                   </div>
                   <p className="whitespace-nowrap text-sm font-semibold text-foreground">
-                    £{(item.price * item.quantity).toFixed(2)}
+                    ${(item.price * item.quantity).toFixed(2)}
                   </p>
                 </li>
               ))}
@@ -45,7 +45,7 @@ export default function CheckoutPage() {
           )}
           <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
             <span className="text-sm font-semibold text-foreground">Estimated total</span>
-            <span className="text-lg font-semibold text-foreground">£{total.toFixed(2)}</span>
+            <span className="text-lg font-semibold text-foreground">${total.toFixed(2)}</span>
           </div>
         </div>
 

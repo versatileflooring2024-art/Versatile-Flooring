@@ -44,7 +44,7 @@ export const orders = sqliteTable("orders", {
   shippingAddress: text().notNull(),
   shippingCity: text().notNull(),
   shippingPostcode: text().notNull(),
-  shippingCountry: text().notNull().default("United Kingdom"),
+  shippingCountry: text().notNull().default("Canada"),
   items: text().notNull().default("[]"),
   subtotal: real().notNull(),
   shippingCost: real().notNull().default(0),

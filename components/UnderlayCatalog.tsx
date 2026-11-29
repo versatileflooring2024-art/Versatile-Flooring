@@ -464,11 +464,11 @@ export function UnderlayCatalog() {
                 )}
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="text-2xl font-semibold text-sale">
-                    £{product.price.toFixed(2)}
+                    ${product.price.toFixed(2)}
                   </span>
                   {product.was && (
                     <span className="text-sm text-foreground/60">
-                      <span className="font-semibold">Was:</span> <s>£{product.was.toFixed(2)}</s>
+                      <span className="font-semibold">Was:</span> <s>${product.was.toFixed(2)}</s>
                     </span>
                   )}
                 </div>
