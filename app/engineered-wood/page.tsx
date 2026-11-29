@@ -119,6 +119,7 @@ export default async function Page() {
       img: product.images?.[0] || catEngineered,
       badge: product.badge,
       colourGroups: product.colourGroups,
+      description: (product.longDescription || product.description || "").trim(),
       specs: product.specs ?? [],
       keywords: [
         ...(product.specs ?? []).map((spec) => `${spec.label} ${spec.value}`),
@@ -175,6 +176,7 @@ export default async function Page() {
         "FloorScore Certified",
       ]}
       showAllProducts
+      prioritizeDescription
       pageSize={48}
       products={products}
       faq={[

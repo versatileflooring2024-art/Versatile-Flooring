@@ -102,6 +102,7 @@ export type Product = {
   img: string;
   badge?: string;
   keywords?: string;
+  description?: string;
   specs?: { label: string; value: string }[];
   colourGroups?: string[];
 };
@@ -141,6 +142,8 @@ export type CategoryPageProps = {
   showAllProducts?: boolean;
   /** Number of products shown before the View more button (default: 12) */
   pageSize?: number;
+  /** Moves products with longer descriptions to the front of the grid */
+  prioritizeDescription?: boolean;
 };
 
 type ProductDetailLike = {
@@ -151,6 +154,8 @@ type ProductDetailLike = {
   was?: number | null;
   images?: string[];
   badge?: string | null;
+  description?: string;
+  longDescription?: string;
   specs?: { label: string; value: string }[];
   colourGroups?: string[];
 };
@@ -165,6 +170,7 @@ function productToCard(p: ProductDetailLike): Product {
     img: (p.images ?? [])[0] || "",
     badge: p.badge ?? undefined,
     keywords: (p.specs ?? []).map((spec) => `${spec.label} ${spec.value}`).join(" "),
+    description: (p.longDescription || p.description || "").trim(),
     specs: p.specs ?? [],
     colourGroups:
       p.colourGroups ??
@@ -476,6 +482,7 @@ function CategoryPageContent(props: CategoryPageProps) {
     promoBanner,
     showAllProducts,
     pageSize,
+    prioritizeDescription,
   } = props;
   const containerClass = wide ? "mx-auto max-w-[1600px] px-4" : "mx-auto max-w-7xl px-4";
   const pathname = usePathname();
@@ -494,14 +501,21 @@ function CategoryPageContent(props: CategoryPageProps) {
   }, [category]);
 
   const staticSlugs = new Set(staticProducts.map((p) => p.slug));
-  const merged = [...staticProducts, ...dbProducts.filter((p) => !staticSlugs.has(p.slug))].map(
-    (product) => ({
-      ...product,
-      colourGroups:
-        product.colourGroups ??
-        detectColourGroups({ name: product.name, collection: product.collection }),
+  const dbBySlug = new Map(dbProducts.map((p) => [p.slug, p]));
+  const merged = [
+    ...staticProducts.map((product) => {
+      const dbProduct = dbBySlug.get(product.slug);
+      return dbProduct && (dbProduct.description?.length ?? 0) > (product.description?.length ?? 0)
+        ? { ...product, description: dbProduct.description }
+        : product;
     }),
-  );
+    ...dbProducts.filter((p) => !staticSlugs.has(p.slug)),
+  ].map((product) => ({
+    ...product,
+    colourGroups:
+      product.colourGroups ??
+      detectColourGroups({ name: product.name, collection: product.collection }),
+  }));
   const products = showAllProducts
     ? merged
     : merged.filter((p) => SHOWCASE_COLLECTIONS.has(p.collection));
@@ -662,7 +676,16 @@ function CategoryPageContent(props: CategoryPageProps) {
       ? filtered.filter((p) => activeTags.some((tag) => productMatchesTag(p, tag)))
       : filtered;
 
-  const sorted = [...tagged];
+  const sorted = prioritizeDescription
+    ? tagged
+        .map((product, index) => ({ product, index }))
+        .sort((a, b) => {
+          const descriptionSort =
+            (b.product.description?.length ?? 0) - (a.product.description?.length ?? 0);
+          return descriptionSort !== 0 ? descriptionSort : a.index - b.index;
+        })
+        .map(({ product }) => product)
+    : [...tagged];
   // Price sorting disabled
 
   const visibleProducts = sorted.slice(0, visibleCount);

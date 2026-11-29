@@ -27,6 +27,7 @@ function toCard(product: ProductDetail): Product {
     img: product.images?.[0] || FALLBACK_IMAGE,
     badge: product.badge,
     colourGroups: product.colourGroups,
+    description: (product.longDescription || product.description || "").trim(),
     specs: product.specs ?? [],
     keywords: [
       ...(product.specs ?? []).map((spec) => `${spec.label} ${spec.value}`),
@@ -75,6 +76,7 @@ export default async function Page() {
       promoBanner
       products={products}
       showAllProducts
+      prioritizeDescription
       pageSize={48}
       tags={[
         "Mont Royal",

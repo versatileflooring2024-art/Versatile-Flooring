@@ -59,6 +59,7 @@ export default function Page() {
       hideEyebrow
       promoBanner
       showAllProducts
+      prioritizeDescription
       products={[
         {
           slug: "versatile-grizzly",

@@ -109,6 +109,7 @@ function toCard(product: ProductDetail, name: string): Product {
     img: product.images?.[0] || FALLBACK_IMAGE,
     badge: product.badge,
     colourGroups: product.colourGroups,
+    description: (product.longDescription || product.description || "").trim(),
     specs: product.specs ?? [],
     keywords: [
       ...(product.specs ?? []).map((spec) => `${spec.label} ${spec.value}`),
@@ -222,6 +223,7 @@ export default async function Page() {
       ]}
       products={products}
       showAllProducts
+      prioritizeDescription
       pageSize={48}
       faq={[
         {
