@@ -381,110 +381,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Engineered Wood products */}
-      <section className="block_products border-b border-border bg-background py-12">
-        <div className="px-4 md:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="flex flex-col justify-center border border-border bg-brand p-6 text-brand-foreground">
-              <h2 className="font-serif text-2xl font-semibold">Engineered Wood:</h2>
-              <p className="mt-1 text-sm opacity-80">Price on request</p>
-              <a
-                href="/engineered-wood"
-                className="mt-4 inline-block self-start border border-brand-foreground/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-brand-foreground hover:text-brand"
-              >
-                Shop Deals Now &gt;
-              </a>
-            </div>
-            {[
-              {
-                name: "Belize Engineered Oak",
-                href: "/product/versatile-belize",
-                img: "/images/belize.webp",
-                priceLabel: "Price on request",
-                width: "190mm",
-                thickness: "15mm",
-                length: "Random lengths",
-              },
-              {
-                name: "Arizona Engineered Oak",
-                href: "/product/versatile-arizona",
-                img: "/images/arizona.webp",
-                priceLabel: "Price on request",
-                width: "190mm",
-                thickness: "15mm",
-                length: "Random lengths",
-              },
-              {
-                name: "Oak Natural+ Engineered Oak",
-                href: "/product/versatile-oak-natural-plus",
-                img: "/images/oak-natural.webp",
-                priceLabel: "Price on request",
-                width: "190mm",
-                thickness: "15mm",
-                length: "Random lengths",
-              },
-              {
-                name: "Black Walnut Natural",
-                href: "/product/versatile-black-walnut",
-                img: "/images/black-walnut-natural.webp",
-                priceLabel: "Price on request",
-                width: "190mm",
-                thickness: "15mm",
-                length: "Random lengths",
-              },
-            ].map((p) => (
-              <div
-                key={p.name}
-                className="group border border-border bg-cream p-4 transition-shadow hover:shadow-lg"
-              >
-                <a href={p.href} className="block">
-                  <div className="relative aspect-[600/390] overflow-hidden bg-white">
-                    <img
-                      src={p.img}
-                      alt={p.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <BlackFridayBadge seed={p.name} />
-                  </div>
-                </a>
-                <div className="mt-2 flex gap-3 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <span className="inline-block size-3 rounded-full border border-border" />
-                    {p.width}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="inline-block size-3 rounded-full border border-border" />
-                    {p.thickness}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="inline-block size-3 rounded-full border border-border" />
-                    {p.length}
-                  </span>
-                </div>
-                <a
-                  href={p.href}
-                  className="mt-2 block font-serif text-base font-semibold leading-tight tracking-[0.02em] hover:text-brand"
-                >
-                  {p.name}
-                </a>
-                <div className="mt-2">
-                  <span className="text-base font-medium text-muted-foreground">
-                    {p.priceLabel}
-                  </span>
-                </div>
-                <a
-                  href={p.href}
-                  className="mt-3 block w-full border border-brand bg-brand px-5 py-3 text-center text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-foreground hover:border-foreground"
-                >
-                  Shop now
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Vinyl Flooring products */}
       <section className="block_products border-b border-border bg-background py-12">
         <div className="px-4 md:px-8">
@@ -733,14 +629,14 @@ function Index() {
                   Best Living Room Flooring 2025:
                 </h4>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
-                  Oak Natural+ Engineered Oak
+                  Engineered Oak
                 </h2>
                 <p className="mt-3 text-sm italic text-white">
                   "With its timeless, natural look, engineered oak is hardwearing, so is perfectly
                   suitable for busy family life."
                 </p>
                 <a
-                  href="/product/versatile-oak-natural-plus"
+                  href="/engineered-wood"
                   className="mt-6 inline-block bg-[#6c7c69] px-8 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand"
                 >
                   Shop now
