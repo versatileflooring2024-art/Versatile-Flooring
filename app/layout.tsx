@@ -28,6 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     authors: [{ name: siteName }],
     creator: siteName,
+    verification: {
+      google: "Hw7JNskW1TSxHduxHffAorBieOsr6qflAfiz8OwGGQY",
+    },
     icons: {
       icon: [
         { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
