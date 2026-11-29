@@ -173,22 +173,35 @@ function setupImageSwap() {
 }
 
 function setupEqualHeights() {
-  const equalize = () => {
-    [
-      ".latest_customers_inner_b",
-      ".our_services_info .img_entry_content:not(.products_title_hh)",
-      ".products_title_hh",
-    ].forEach((selector) => {
-      const items = Array.from(document.querySelectorAll<HTMLElement>(selector));
-      if (!items.length) return;
-      items.forEach((item) => {
-        item.style.height = "auto";
-      });
-      const tallest = Math.max(...items.map((item) => item.offsetHeight));
-      items.forEach((item) => {
-        item.style.height = `${tallest}px`;
-      });
+  const equalizeItems = (items: HTMLElement[]) => {
+    if (!items.length) return;
+    items.forEach((item) => {
+      item.style.height = "auto";
     });
+    const tallest = Math.max(...items.map((item) => item.offsetHeight));
+    items.forEach((item) => {
+      item.style.height = `${tallest}px`;
+    });
+  };
+
+  const equalize = () => {
+    equalizeItems(Array.from(document.querySelectorAll<HTMLElement>(".latest_customers_inner_b")));
+    equalizeItems(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(
+          ".our_services_info .img_entry_content:not(.products_title_hh)",
+        ),
+      ),
+    );
+
+    const productTitleGroups = new Map<Element | null, HTMLElement[]>();
+    document.querySelectorAll<HTMLElement>(".products_title_hh").forEach((item) => {
+      const group = item.closest(".product_swiper_container") ?? item.closest(".swiper-wrapper");
+      const items = productTitleGroups.get(group) ?? [];
+      items.push(item);
+      productTitleGroups.set(group, items);
+    });
+    productTitleGroups.forEach((items) => equalizeItems(items));
   };
 
   equalize();
