@@ -227,6 +227,29 @@ const eggerSource = [
   },
 ];
 
+const eggerSpecs = [
+  { label: "Brand", value: "EGGER" },
+  { label: "Collection", value: "EGGER PRO" },
+  { label: "Product category", value: "Laminate flooring" },
+  { label: "Country of manufacture", value: "Germany" },
+  { label: "Core material", value: "High-density fibreboard (HDF)" },
+  { label: "Coreboard", value: "Moisture-resistant HDF, depending on product" },
+  { label: "Thickness", value: '12 mm (½")' },
+  { label: "Plank width", value: '7-5/8" (194 mm)' },
+  { label: "Plank length", value: '50-7/8" (1292 mm)' },
+  { label: "Wear rating", value: "AC4" },
+  { label: "Usage class", value: "Class 32, depending on model" },
+  { label: "Surface finish", value: "Decorative laminate wear-resistant overlay" },
+  { label: "Surface appearance", value: "Wood-look embossed texture, depending on decor" },
+  { label: "Locking system", value: "Click installation" },
+  { label: "Installation method", value: "Floating installation" },
+  { label: "Underlay", value: "Separate underlayment, unless specified otherwise" },
+  { label: "Waterproof", value: "Not universally waterproof" },
+  { label: "Water resistance", value: "Available in designated water-resistant products" },
+  { label: "Residential use", value: "Yes" },
+  { label: "Commercial use", value: "Suitable for approved usage class" },
+];
+
 const eggerProducts = eggerSource.map((product, index) =>
   normalizeProduct(
     {
@@ -246,15 +269,7 @@ const eggerProducts = eggerSource.map((product, index) =>
         "12 mm boards",
         "Made in Germany",
       ],
-      specs: [
-        { label: "Thickness", value: "12 mm" },
-        { label: "Wear Layer", value: "AC4" },
-        { label: "Colour", value: product.color },
-        { label: "Species", value: product.species },
-        { label: "Collection", value: "Egger Pro" },
-        { label: "Category", value: "Laminate" },
-        { label: "Finish", value: "Water Resistant" },
-      ],
+      specs: eggerSpecs.map((spec) => ({ ...spec })),
       relatedSlugs: relatedSlugsFor(eggerSource, index),
     },
     { rating: 4.5 },

@@ -115,42 +115,31 @@ const eggerProducts: EggerProduct[] = [
   },
 ];
 
-const width = '7-5/8 in. (194 mm)';
-const length = '50-7/8 in. (1292 mm)';
-const size = '7-5/8 in. x 50-7/8 in. (194 x 1292 mm)';
-const thickness = "12 mm";
-const warranty =
-  "50 Year limited residential & 25 Year limited commercial structural wear";
+const eggerSpecs = [
+  { label: "Brand", value: "EGGER" },
+  { label: "Collection", value: "EGGER PRO" },
+  { label: "Product category", value: "Laminate flooring" },
+  { label: "Country of manufacture", value: "Germany" },
+  { label: "Core material", value: "High-density fibreboard (HDF)" },
+  { label: "Coreboard", value: "Moisture-resistant HDF, depending on product" },
+  { label: "Thickness", value: '12 mm (½")' },
+  { label: "Plank width", value: '7-5/8" (194 mm)' },
+  { label: "Plank length", value: '50-7/8" (1292 mm)' },
+  { label: "Wear rating", value: "AC4" },
+  { label: "Usage class", value: "Class 32, depending on model" },
+  { label: "Surface finish", value: "Decorative laminate wear-resistant overlay" },
+  { label: "Surface appearance", value: "Wood-look embossed texture, depending on decor" },
+  { label: "Locking system", value: "Click installation" },
+  { label: "Installation method", value: "Floating installation" },
+  { label: "Underlay", value: "Separate underlayment, unless specified otherwise" },
+  { label: "Waterproof", value: "Not universally waterproof" },
+  { label: "Water resistance", value: "Available in designated water-resistant products" },
+  { label: "Residential use", value: "Yes" },
+  { label: "Commercial use", value: "Suitable for approved usage class" },
+];
 
-function buildSpecs(p: EggerProduct) {
-  return [
-    { label: "Length", value: length },
-    { label: "Width", value: width },
-    { label: "Thickness", value: thickness },
-    { label: "Wear Layer", value: "AC4" },
-    { label: "Pack Size", value: "16.1039 sq.ft/box" },
-    { label: "Product Code", value: p.sku },
-    { label: "Warranty", value: warranty },
-    { label: "Finish", value: "Water Resistant" },
-    { label: "Surface", value: "Wood Grain" },
-    { label: "Species", value: p.species },
-    { label: "Grade", value: "AC4" },
-    { label: "Plank Style", value: "Plank" },
-    { label: "Colour", value: p.color },
-    { label: "Joining Method", value: "Click" },
-    { label: "Installation Method", value: "On, Above or Below Grade" },
-    { label: "Room Suitability", value: "Living areas, bedrooms, hallways and busy main floors" },
-    { label: "Size", value: size },
-    { label: "Brand", value: "Canadian Standard" },
-    { label: "Collection", value: "Egger Pro" },
-    { label: "Category", value: "Laminate" },
-    { label: "Sub-category", value: "Water Resistant Laminate" },
-    { label: "Type Of Laminate", value: "Water Resistant" },
-    { label: "Installation Grade", value: "AC4" },
-    { label: "Certifications", value: "M1, CARB II, GREENGUARD, PVC Free" },
-    { label: "Country Of Origin", value: "Germany" },
-    { label: "SQFT Per Box", value: "16.1039" },
-  ];
+function buildSpecs() {
+  return eggerSpecs.map((spec) => ({ ...spec }));
 }
 
 const features = [
@@ -188,7 +177,7 @@ async function seed() {
           description: p.description,
           longDescription: p.description,
           features: JSON.stringify(features),
-          specs: JSON.stringify(buildSpecs(p)),
+          specs: JSON.stringify(buildSpecs()),
           variants: JSON.stringify([]),
           relatedSlugs: JSON.stringify(relatedSlugs),
         })
