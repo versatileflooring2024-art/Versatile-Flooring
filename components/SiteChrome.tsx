@@ -9,7 +9,11 @@ import { CartDrawer } from "./CartDrawer";
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
-  if (pathname === "/vinyl-flooring" || pathname === "/engineered-flooring") {
+  if (
+    pathname === "/vinyl-flooring" ||
+    pathname === "/engineered-flooring" ||
+    pathname === "/hardwood-flooring"
+  ) {
     return <>{children}</>;
   }
 

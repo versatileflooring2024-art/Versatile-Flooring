@@ -49,6 +49,13 @@ const pageSeo: Record<string, Omit<SeoMetadataInput, "path">> = {
     image: "/images/Vinyl-img02.jpg",
     section: "Luxury Vinyl",
   },
+  "/hardwood-flooring": {
+    title: "Hardwood Flooring",
+    description:
+      "Explore premium hardwood flooring for Canadian homes with natural wood finishes, expert installation advice and free samples delivered.",
+    image: "/images/Engineered%20Hardwood-img01.jpg",
+    section: "Hardwood",
+  },
   "/laminate": {
     title: "Laminate Flooring",
     description:

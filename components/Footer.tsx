@@ -348,6 +348,7 @@ export function Footer() {
                 title: "Shop",
                 links: [
                   { label: "Engineered Wood", href: "/engineered-wood" },
+                  { label: "Hardwood Flooring", href: "/hardwood-flooring" },
                   { label: "Luxury Vinyl", href: "/vinyl" },
                   { label: "Laminate", href: "/laminate" },
                   { label: "Solid Wood", href: "/solid-wood" },

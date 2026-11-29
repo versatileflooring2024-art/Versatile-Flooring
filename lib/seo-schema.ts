@@ -16,6 +16,7 @@ const knownLabels: Record<string, string> = {
   "/engineered-wood": "Engineered Wood",
   "/vinyl": "Vinyl Flooring",
   "/vinyl-flooring": "Vinyl Flooring",
+  "/hardwood-flooring": "Hardwood Flooring",
   "/laminate": "Laminate Flooring",
   "/solid-wood": "Solid Wood",
   "/tile": "Tile Flooring",

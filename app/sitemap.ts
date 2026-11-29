@@ -12,9 +12,15 @@ function priorityFor(path: string) {
   if (path === "/") return 1;
   if (path.startsWith("/product/")) return 0.7;
   if (
-    ["/engineered-wood", "/vinyl", "/vinyl-flooring", "/laminate", "/solid-wood", "/tile"].includes(
-      path,
-    )
+    [
+      "/engineered-wood",
+      "/vinyl",
+      "/vinyl-flooring",
+      "/hardwood-flooring",
+      "/laminate",
+      "/solid-wood",
+      "/tile",
+    ].includes(path)
   ) {
     return 0.9;
   }

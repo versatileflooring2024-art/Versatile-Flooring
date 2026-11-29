@@ -19,6 +19,7 @@ export const SEO_PATH_OPTIONS = [
   "/engineered-wood",
   "/vinyl",
   "/vinyl-flooring",
+  "/hardwood-flooring",
   "/laminate",
   "/solid-wood",
   "/tile",
