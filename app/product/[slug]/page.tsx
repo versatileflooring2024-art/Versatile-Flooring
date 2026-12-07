@@ -55,7 +55,7 @@ export default async function Page({ params }: Props) {
   try {
     if (product.collection) {
       collectionProducts = await getProductsByCollection({
-        data: { collection: product.collection, limit: 5 },
+        data: { collection: product.collection, excludeSlug: slug, limit: 5 },
       });
     }
   } catch (error) {

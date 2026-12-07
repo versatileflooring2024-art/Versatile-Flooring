@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { eq, inArray, like, or } from "drizzle-orm";
+import { and, eq, inArray, like, ne, or } from "drizzle-orm";
 import { detectColourGroups } from "@/lib/colors";
 import { db, schema } from "@/lib/db";
 import { getAllProducts, type ProductDetail } from "@/lib/products";
@@ -539,18 +539,27 @@ export async function getProductsByCollection(args: {
       limit: z.number().int().min(1).max(20).optional(),
     })
     .parse(args.data);
-  const rows = await safeRows(() =>
-    db
+  const whereClause = excludeSlug
+    ? and(
+        eq(schema.products.collection, collection),
+        ne(schema.products.slug, excludeSlug),
+      )
+    : eq(schema.products.collection, collection);
+  const rows = await safeRows(() => {
+    const query = db
       .select()
       .from(schema.products)
-      .where(eq(schema.products.collection, collection))
-      .all(),
-  );
+      .where(whereClause);
+    return limit ? query.limit(limit).all() : query.all();
+  });
   let items: ProductDetail[] =
     rows.length > 0
       ? (rows.map(deserialize) as ProductDetail[])
-      : staticProducts.filter((product) => product.collection === collection);
-  if (excludeSlug) items = items.filter((p) => p.slug !== excludeSlug);
+      : staticProducts.filter(
+          (product) =>
+            product.collection === collection &&
+            (!excludeSlug || product.slug !== excludeSlug),
+        );
   if (limit) items = items.slice(0, limit);
   return items;
 }
