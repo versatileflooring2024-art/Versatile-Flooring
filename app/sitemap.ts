@@ -3,11 +3,6 @@ import { listProducts } from "@/lib/api/products.functions";
 import { siteUrl } from "@/lib/seo";
 import { SEO_PATH_OPTIONS } from "@/lib/seo-types";
 
-function lastModified(value?: string) {
-  const date = value ? new Date(value) : new Date();
-  return Number.isNaN(date.getTime()) ? new Date() : date;
-}
-
 function priorityFor(path: string) {
   if (path === "/") return 1;
   if (path.startsWith("/product/")) return 0.7;
@@ -42,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((product) => Boolean(product.slug))
     .map((product) => ({
       path: `/product/${product.slug}`,
-      modified: lastModified(product.updatedAt ?? product.createdAt),
+      modified: new Date(),
       images: product.images ?? [],
     }));
 
