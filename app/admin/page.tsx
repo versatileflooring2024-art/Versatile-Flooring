@@ -57,6 +57,7 @@ export default function AdminDashboard() {
         data: {
           ...product,
           longDescription: product.longDescription ?? product.description ?? "",
+          variants: product.variants ?? [],
           slug: newSlug,
           name: `Copy of ${product.name}`,
         },
