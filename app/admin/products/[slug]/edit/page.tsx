@@ -14,7 +14,18 @@ function EditProductPage({ params }: { params: Promise<{ slug: string }> }) {
 
   useEffect(() => {
     getProduct({ data: { slug } }).then((p) => {
-      setProduct(p);
+      setProduct({
+        ...p,
+        was: p.was ?? undefined,
+        images: p.images ?? [],
+        badge: p.badge ?? undefined,
+        description: p.description ?? "",
+        longDescription: p.longDescription ?? p.description ?? "",
+        features: p.features ?? [],
+        specs: p.specs ?? [],
+        variants: p.variants ?? [],
+        relatedSlugs: p.relatedSlugs ?? [],
+      });
       setLoading(false);
     });
   }, [slug]);
