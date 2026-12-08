@@ -321,6 +321,19 @@ for (const product of staticProductSources) {
 }
 const staticProducts = [...staticProductsBySlug.values()];
 
+function withVerifiedProductContent(product: ProductDetail): ProductDetail {
+  if (product.slug !== "versatile-belize") return product;
+  const verified = staticProductsBySlug.get(product.slug);
+  if (!verified) return product;
+  return {
+    ...product,
+    description: verified.description,
+    longDescription: verified.longDescription,
+    features: verified.features,
+    specs: verified.specs,
+  };
+}
+
 function matchesSearch(product: ProductDetail, search: string) {
   const term = search.toLowerCase();
   return (
@@ -376,9 +389,11 @@ export async function listProducts() {
   const rows = await safeRows(() =>
     db.select().from(schema.products).orderBy(schema.products.createdAt).all(),
   );
-  return rows.length > 0
-    ? rows.map(deserialize)
-    : (staticProducts as unknown as ReturnType<typeof deserialize>[]);
+  const products =
+    rows.length > 0
+      ? rows.map(deserialize)
+      : (staticProducts as unknown as ProductDetail[]);
+  return products.map(withVerifiedProductContent);
 }
 
 export async function getProduct(args: { data: { slug: string } }) {
@@ -392,10 +407,10 @@ export async function getProduct(args: { data: { slug: string } }) {
   );
   if (!row) {
     const fallback = staticProductsBySlug.get(slug);
-    if (fallback) return fallback as unknown as ReturnType<typeof deserialize>;
+    if (fallback) return withVerifiedProductContent(fallback);
     throw new Error("Product not found");
   }
-  return deserialize(row);
+  return withVerifiedProductContent(deserialize(row));
 }
 
 export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
