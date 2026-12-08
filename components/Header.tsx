@@ -239,6 +239,7 @@ const navItems: { label: string; to?: string }[] = [
   { label: "Free Samples", to: "/order-free-samples" },
   { label: "Accessories", to: "/accessories" },
   { label: "Inspiration", to: "/advice-hub" },
+  { label: "Get a Quote", to: "/get-quote" },
 ];
 
 const categoryPaths: Record<string, string> = {
