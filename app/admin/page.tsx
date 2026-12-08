@@ -76,6 +76,12 @@ export default function AdminDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
+              href="/admin/quotes"
+              className="rounded border border-gray-300 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-100"
+            >
+              Quote Requests
+            </Link>
+            <Link
               href="/admin/orders"
               className="rounded border border-gray-300 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-100"
             >
