@@ -17,7 +17,7 @@ const quoteSchema = z.object({
 
 export async function createQuoteRequest(args: { data: z.input<typeof quoteSchema> }) {
  const data = quoteSchema.parse(args.data);
- await db.run(sql.raw("CREATE TABLE IF NOT EXISTS quote_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, first_name TEXT NOT NULL, last_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, city TEXT NOT NULL, flooring_type TEXT NOT NULL, area TEXT NOT NULL, installation TEXT NOT NULL, project_details TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', email_sent INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')) )"));
+ await db.run(sql.raw("CREATE TABLE IF NOT EXISTS quote_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, firstName TEXT NOT NULL, lastName TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, city TEXT NOT NULL, flooringType TEXT NOT NULL, area TEXT NOT NULL, installation TEXT NOT NULL, projectDetails TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', emailSent INTEGER NOT NULL DEFAULT 0, createdAt TEXT NOT NULL DEFAULT (datetime('now')) )"));
  const inserted = await db.insert(quoteRequests).values({
   firstName:data.firstName,lastName:data.lastName,phone:data.phone,email:data.email,city:data.city,
   flooringType:data.flooringType,area:data.area,installation:data.installation,projectDetails:data.projectDetails
@@ -30,7 +30,7 @@ export async function createQuoteRequest(args: { data: z.input<typeof quoteSchem
   try {
    const response = await fetch("https://api.resend.com/emails", {
     method:"POST",headers:{Authorization:"Bearer "+apiKey,"Content-Type":"application/json"},
-    body:JSON.stringify({from:process.env.RESEND_FROM_EMAIL || "Versatile Flooring <onboarding@resend.dev>",to:["info@versatileflooring.ca"],subject:"New flooring quote request #"+id,text:lines.join("\n"),reply_to:data.email})
+    body:JSON.stringify({from:fromEmail,to:["info@versatileflooring.ca"],subject:"New flooring quote request #"+id,text:lines.join("\n"),reply_to:data.email})
    });
    emailSent = response.ok;
    if (!response.ok) console.error("Quote notification email failed:",await response.text());
