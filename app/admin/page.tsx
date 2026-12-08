@@ -56,6 +56,7 @@ export default function AdminDashboard() {
       await createProduct({
         data: {
           ...product,
+          longDescription: product.longDescription ?? product.description ?? "",
           slug: newSlug,
           name: `Copy of ${product.name}`,
         },
