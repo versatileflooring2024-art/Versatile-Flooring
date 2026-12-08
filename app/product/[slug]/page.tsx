@@ -1,4 +1,5 @@
-﻿import { notFound } from "next/navigation";
+﻿import { cache } from "react";
+import { notFound } from "next/navigation";
 import { getProductBySlug, type ProductDetail } from "@/lib/products";
 import {
   getProduct,
@@ -12,14 +13,14 @@ import ProductClientPage from "./ProductClientPage";
 
 type Props = { params: Promise<{ slug: string }> };
 
-async function resolveProduct(slug: string): Promise<ProductDetail | null> {
+const resolveProduct = cache(async (slug: string): Promise<ProductDetail | null> => {
   try {
     return await getProduct({ data: { slug } });
   } catch (error) {
     void error;
     return getProductBySlug(slug) ?? null;
   }
-}
+});
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
