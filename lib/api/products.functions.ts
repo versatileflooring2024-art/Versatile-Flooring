@@ -313,10 +313,21 @@ const staticProductSources: StaticProductInput[] = [
 ];
 
 const staticProductsBySlug = new Map<string, ProductDetail>();
+const staticProductsByCategory = new Map<string, ProductDetail[]>();
+const staticProductsByCollection = new Map<string, ProductDetail[]>();
+
 for (const product of staticProductSources) {
   const normalized = product as ProductDetail;
   if (!staticProductsBySlug.has(normalized.slug)) {
     staticProductsBySlug.set(normalized.slug, normalized);
+
+    const categoryProducts = staticProductsByCategory.get(normalized.category) ?? [];
+    categoryProducts.push(normalized);
+    staticProductsByCategory.set(normalized.category, categoryProducts);
+
+    const collectionProducts = staticProductsByCollection.get(normalized.collection) ?? [];
+    collectionProducts.push(normalized);
+    staticProductsByCollection.set(normalized.collection, collectionProducts);
   }
 }
 const staticProducts = [...staticProductsBySlug.values()];
@@ -526,7 +537,7 @@ export async function getProductsByCategory(args: {
       .all(),
   );
   if (rows.length > 0) return rows.map(deserialize);
-  return staticProducts.filter((product) => product.category === category);
+  return staticProductsByCategory.get(category) ?? [];
 }
 
 export async function getProductsByCollection(args: {
@@ -552,16 +563,13 @@ export async function getProductsByCollection(args: {
       .where(whereClause);
     return limit ? query.limit(limit).all() : query.all();
   });
-  let items: ProductDetail[] =
+  const items: ProductDetail[] =
     rows.length > 0
       ? (rows.map(deserialize) as ProductDetail[])
-      : staticProducts.filter(
-          (product) =>
-            product.collection === collection &&
-            (!excludeSlug || product.slug !== excludeSlug),
+      : (staticProductsByCollection.get(collection) ?? []).filter(
+          (product) => !excludeSlug || product.slug !== excludeSlug,
         );
-  if (limit) items = items.slice(0, limit);
-  return items;
+  return limit ? items.slice(0, limit) : items;
 }
 
 function deserialize(row: typeof schema.products.$inferSelect) {
