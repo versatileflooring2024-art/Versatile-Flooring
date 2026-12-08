@@ -1,74 +1,16 @@
 import { sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core";
-
 export const products = sqliteTable("products", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  slug: text().unique().notNull(),
-  name: text().notNull(),
-  collection: text().notNull(),
-  category: text().notNull(),
-  price: real().notNull(),
-  was: real(),
-  images: text().notNull().default("[]"),
-  badge: text(),
-  rating: real().notNull().default(4.5),
-  reviewCount: integer().notNull().default(0),
-  description: text().notNull().default(""),
-  longDescription: text().notNull().default(""),
-  features: text().notNull().default("[]"),
-  specs: text().notNull().default("[]"),
-  variants: text().notNull().default("[]"),
-  relatedSlugs: text().notNull().default("[]"),
-  createdAt: text().notNull().default("(datetime('now'))"),
-  updatedAt: text().notNull().default("(datetime('now'))"),
+ id: integer().primaryKey({ autoIncrement: true }), slug: text().unique().notNull(), name: text().notNull(), collection: text().notNull(), category: text().notNull(), price: real().notNull(), was: real(), images: text().notNull().default("[]"), badge: text(), rating: real().notNull().default(4.5), reviewCount: integer().notNull().default(0), description: text().notNull().default(""), longDescription: text().notNull().default(""), features: text().notNull().default("[]"), specs: text().notNull().default("[]"), variants: text().notNull().default("[]"), relatedSlugs: text().notNull().default("[]"), createdAt: text().notNull().default("(datetime('now'))"), updatedAt: text().notNull().default("(datetime('now'))")
 });
-
 export const callbackRequests = sqliteTable("callback_requests", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  firstName: text().notNull(),
-  lastName: text().notNull(),
-  phone: text().notNull(),
-  email: text().notNull(),
-  newsletterOptIn: integer().notNull().default(0),
-  productSlug: text(),
-  productName: text(),
-  status: text().notNull().default("new"),
-  createdAt: text().notNull().default("(datetime('now'))"),
+ id: integer().primaryKey({ autoIncrement: true }), firstName: text().notNull(), lastName: text().notNull(), phone: text().notNull(), email: text().notNull(), newsletterOptIn: integer().notNull().default(0), productSlug: text(), productName: text(), status: text().notNull().default("new"), createdAt: text().notNull().default("(datetime('now'))")
 });
-
+export const quoteRequests = sqliteTable("quote_requests", {
+ id: integer().primaryKey({ autoIncrement: true }), firstName: text().notNull(), lastName: text().notNull(), phone: text().notNull(), email: text().notNull(), city: text().notNull(), flooringType: text().notNull(), area: text().notNull(), installation: text().notNull(), projectDetails: text().notNull().default(""), status: text().notNull().default("new"), emailSent: integer().notNull().default(0), createdAt: text().notNull().default("(datetime('now'))")
+});
 export const orders = sqliteTable("orders", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  orderNumber: text().unique().notNull(),
-  customerName: text().notNull(),
-  customerEmail: text().notNull(),
-  customerPhone: text(),
-  shippingAddress: text().notNull(),
-  shippingCity: text().notNull(),
-  shippingPostcode: text().notNull(),
-  shippingCountry: text().notNull().default("United Kingdom"),
-  items: text().notNull().default("[]"),
-  subtotal: real().notNull(),
-  shippingCost: real().notNull().default(0),
-  total: real().notNull(),
-  status: text().notNull().default("pending"),
-  paymentStatus: text().notNull().default("unpaid"),
-  paymentIntentId: text(),
-  notes: text(),
-  createdAt: text().notNull().default("(datetime('now'))"),
-  updatedAt: text().notNull().default("(datetime('now'))"),
+ id: integer().primaryKey({ autoIncrement: true }), orderNumber: text().unique().notNull(), customerName: text().notNull(), customerEmail: text().notNull(), customerPhone: text(), shippingAddress: text().notNull(), shippingCity: text().notNull(), shippingPostcode: text().notNull(), shippingCountry: text().notNull().default("United Kingdom"), items: text().notNull().default("[]"), subtotal: real().notNull(), shippingCost: real().notNull().default(0), total: real().notNull(), status: text().notNull().default("pending"), paymentStatus: text().notNull().default("unpaid"), paymentIntentId: text(), notes: text(), createdAt: text().notNull().default("(datetime('now'))"), updatedAt: text().notNull().default("(datetime('now'))")
 });
-
 export const seoSettings = sqliteTable("seo_settings", {
-  id: integer().primaryKey({ autoIncrement: true }),
-  path: text().unique().notNull(),
-  title: text().notNull().default(""),
-  description: text().notNull().default(""),
-  keywords: text().notNull().default(""),
-  ogTitle: text().notNull().default(""),
-  ogDescription: text().notNull().default(""),
-  ogImage: text().notNull().default(""),
-  canonical: text().notNull().default(""),
-  robots: text().notNull().default("index,follow"),
-  schemaJson: text().notNull().default(""),
-  createdAt: text().notNull().default("(datetime('now'))"),
-  updatedAt: text().notNull().default("(datetime('now'))"),
+ id: integer().primaryKey({ autoIncrement: true }), path: text().unique().notNull(), title: text().notNull().default(""), description: text().notNull().default(""), keywords: text().notNull().default(""), ogTitle: text().notNull().default(""), ogDescription: text().notNull().default(""), ogImage: text().notNull().default(""), canonical: text().notNull().default(""), robots: text().notNull().default("index,follow"), schemaJson: text().notNull().default(""), createdAt: text().notNull().default("(datetime('now'))"), updatedAt: text().notNull().default("(datetime('now'))")
 });
