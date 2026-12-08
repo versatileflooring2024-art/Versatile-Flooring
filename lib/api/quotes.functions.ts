@@ -25,7 +25,8 @@ export async function createQuoteRequest(args: { data: z.input<typeof quoteSchem
  const id = inserted[0]?.id;
  let emailSent = false;
  const apiKey = process.env.RESEND_API_KEY;
- if (apiKey) {
+ const fromEmail = process.env.RESEND_FROM_EMAIL;
+ if (apiKey && fromEmail) {
   const lines = ["Name: "+data.firstName+" "+data.lastName,"Email: "+data.email,"Phone: "+data.phone,"City: "+data.city,"Flooring: "+data.flooringType,"Area: "+data.area,"Service: "+data.installation,"Project details: "+(data.projectDetails || "Not provided"),"Request ID: "+id];
   try {
    const response = await fetch("https://api.resend.com/emails", {
