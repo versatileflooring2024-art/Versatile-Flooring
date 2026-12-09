@@ -7,10 +7,10 @@ import { db } from "@/lib/db";
 
 const blockSchema = z.object({
   id: z.string().min(1).max(160),
-  type: z.enum(["hero", "text", "image", "cta", "features", "faq", "testimonial"]),
+  type: z.enum(["hero", "text", "image", "cta", "features", "faq", "testimonial", "spacer", "divider", "button", "gallery", "list"]),
   title: z.string().max(500),
   body: z.string().max(10000),
-  imageUrl: z.string().max(2000).optional(),
+  imageUrl: z.string().max(2000).optional(),\n  imageUrls: z.string().max(20000).optional(),
   buttonText: z.string().max(200).optional(),
   buttonUrl: z.string().max(2000).optional(),
   background: z.string().regex(/^#[0-9a-fA-F]{6}$/),
