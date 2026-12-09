@@ -22,7 +22,7 @@ import {
   Undo2,
 } from "lucide-react";
 
-type BlockType = "hero" | "text" | "image" | "cta" | "features" | "faq" | "testimonial" | "spacer" | "divider" | "button" | "gallery" | "list";
+type BlockType = "hero" | "text" | "image" | "cta" | "features" | "faq" | "testimonial" | "spacer" | "divider" | "button" | "gallery" | "list" | "video" | "stats" | "steps" | "icon-grid" | "logo-strip" | "promo-banner" | "contact-card" | "trust-bar" | "comparison" | "notice";
 type PageBlock = {
   id: string;
   type: BlockType;
@@ -127,6 +127,16 @@ const blockNames: Record<BlockType, string> = {
   button: "Button",
   gallery: "Image gallery",
   list: "Bullet list",
+  video: "Video",
+  stats: "Statistics",
+  steps: "Process steps",
+  "icon-grid": "Icon feature grid",
+  "logo-strip": "Brand logo strip",
+  "promo-banner": "Promotional banner",
+  "contact-card": "Contact card",
+  "trust-bar": "Trust bar",
+  comparison: "Flooring comparison",
+  notice: "Notice / callout",
 };
 
 function makeBlock(type: BlockType): PageBlock {
@@ -144,6 +154,16 @@ function makeBlock(type: BlockType): PageBlock {
     button: { title: "Call to action", body: "Speak with our flooring team.", buttonText: "Get a free estimate", buttonUrl: "/get-quote", background: "#ffffff", textColor: "#202723", align: "center", paddingY: 32, contentWidth: "normal", buttonBackground: "#263b32", buttonColor: "#ffffff" },
     gallery: { title: "Our flooring inspiration", body: "A selection of beautiful flooring ideas.", imageUrls: "", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
     list: { title: "Why homeowners choose us", body: ["Wide selection of flooring options", "Professional installation", "Helpful expert advice", "Free in-home estimates"].join("\n"), background: "#ffffff", textColor: "#202723", align: "left", paddingY: 48, contentWidth: "normal" },
+    video: { title: "See the Versatile Flooring difference", body: "https://www.youtube.com/embed/ScMzIvxBSi4", background: "#18221f", textColor: "#ffffff", align: "center", paddingY: 64, contentWidth: "wide" },
+    stats: { title: "Flooring expertise you can count on", body: "350+|Flooring options\nOakville|& Burlington\nFree|In-home estimates\nExpert|Installation team", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 56, contentWidth: "wide" },
+    steps: { title: "Your flooring project, made simple", body: "1|Choose your favourites\n2|Get expert advice\n3|Book your installation\n4|Enjoy your new floors", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "wide" },
+    "icon-grid": { title: "Everything you need for better floors", body: "01|Wide product selection\n02|Helpful flooring experts\n03|Professional installation\n04|Free in-home estimates", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
+    "logo-strip": { title: "Quality brands. Trusted flooring.", body: "TORLYS\nNAF\nEGGER\nTOUCAN\nWODEN", background: "#ffffff", textColor: "#202723", align: "center", paddingY: 40, contentWidth: "wide" },
+    "promo-banner": { title: "Ready for a flooring upgrade?", body: "Get expert advice and a free in-home estimate for your project.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote", background: "#263b32", textColor: "#ffffff", align: "left", paddingY: 32, contentWidth: "wide", buttonBackground: "#ffffff", buttonColor: "#263b32" },
+    "contact-card": { title: "Talk to a flooring expert", body: "Oakville & Burlington\nBook a free in-home estimate\nVisit our showroom or contact our team for help choosing your floor.", buttonText: "Contact Us", buttonUrl: "/contact-us", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 56, contentWidth: "normal", buttonBackground: "#263b32", buttonColor: "#ffffff" },
+    "trust-bar": { title: "The Versatile Flooring promise", body: "Expert guidance\nQuality flooring\nProfessional installation\nCustomer-first service", background: "#18221f", textColor: "#ffffff", align: "center", paddingY: 28, contentWidth: "wide" },
+    comparison: { title: "Find the right flooring for your space", body: "Vinyl|Water-resistant and easy care\nLaminate|Stylish and practical\nEngineered hardwood|Natural wood character\nSolid hardwood|Timeless real-wood beauty", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "wide" },
+    notice: { title: "A better flooring experience starts here", body: "Ask our team about samples, product options and installation.", buttonText: "Explore Flooring", buttonUrl: "/vinyl-flooring", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 24, contentWidth: "wide", buttonBackground: "#263b32", buttonColor: "#ffffff" },
   };
   return { id, type, ...defaults[type] };
 }
