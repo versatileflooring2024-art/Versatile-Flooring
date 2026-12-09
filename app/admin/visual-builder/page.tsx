@@ -208,6 +208,102 @@ function makeBlock(type: BlockType): PageBlock {
   return { id, type, ...defaults[type] };
 }
 
+
+function getPageStarterBlocks(path: string): PageBlock[] {
+  const make = (type: BlockType, values: Partial<PageBlock>): PageBlock => ({ ...makeBlock(type), ...values });
+  const pageLayouts: Record<string, PageBlock[]> = {
+    "/": [
+      make("hero", { title: "END OF SEASON SALE", body: "Save on selected flooring lines. Explore quality flooring for your home.", buttonText: "Shop now", buttonUrl: "/sale", background: "#f5f0e7", textColor: "#202723", align: "center", imageUrl: "/images/floor-bg.webp" }),
+      make("trust-bar", { title: "Affordable Floors, Luxury Experience", body: "Free XL samples\n250+ floors to choose from\nPrice match promise\nHappy homes", background: "#ffffff", textColor: "#202723" }),
+      make("product-grid", { title: "Find your Versatile Flooring", body: "Engineered Wood|Explore natural wood character\nSolid Wood|Timeless real hardwood\nVinyl (LVT)|Practical, easy-care flooring\nLaminate|Stylish everyday flooring", background: "#ffffff", textColor: "#202723" }),
+      make("quote-cta", { title: "Plan your flooring project", body: "Get expert advice and arrange a free in-home estimate.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote" }),
+    ],
+    "/vinyl-flooring": [
+      make("hero", { title: "Vinyl Flooring", body: "Explore quality vinyl flooring options with professional advice and installation from Versatile Flooring in Oakville and Burlington.", buttonText: "Book a Free Home Estimate", buttonUrl: "/get-quote" }),
+      make("trust-bar", { title: "Why choose Versatile Flooring?", body: "Expert flooring advice\nQuality flooring options\nProfessional installation\nOakville & Burlington service" }),
+      make("product-grid", { title: "Explore Vinyl Flooring", body: "Luxury vinyl flooring|Explore styles and finishes for your home\nWaterproof options|Ask our team about suitable products\nVinyl collections|Compare colours, textures and formats" }),
+      make("comparison", { title: "Find the right vinyl floor", body: "Style|Explore plank and tile looks\nPerformance|Compare wear and water-resistance details\nInstallation|Ask about professional installation" }),
+      make("faq-accordion", { title: "Vinyl Flooring FAQs", body: "Which vinyl floor is right for my home?|Our team can help compare styles, construction and room suitability.\nCan I get samples?|Ask us about available flooring samples.\nDo you offer installation?|Yes, contact our team to discuss your project." }),
+      make("quote-cta", { title: "Ready to transform your space?", body: "Talk with our flooring experts and arrange a free in-home estimate.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote" }),
+    ],
+    "/engineered-flooring": [
+      make("hero", { title: "Engineered Flooring", body: "Discover engineered flooring options and get expert advice from Versatile Flooring.", buttonText: "Enquire Now", buttonUrl: "/get-quote" }),
+      make("product-grid", { title: "Explore Engineered Flooring", body: "Engineered wood|Natural wood character with a stable multi-layer construction\nOak flooring|Explore white oak and European oak options\nFinishes|Compare wire-brushed, smooth and lacquered finishes" }),
+      make("comparison", { title: "Engineered Flooring Features", body: "Construction|Real wood veneer over a multi-layer core\nInstallation|Nail down, glue down and click options vary by product\nUnderfloor heating|Check product-specific compatibility" }),
+      make("faq-accordion", { title: "Engineered Flooring FAQs", body: "Can engineered wood be used with underfloor heating?|Most of our engineered floors are UFH-compatible; check the product details.\nHow thick is the real-wood top layer?|Wear layers vary by product.\nWhat is the difference between oiled and lacquered?|Oiled finishes soak into the grain; lacquered finishes sit on top." }),
+      make("quote-cta", { title: "Find your engineered wood floor", body: "Speak with our team about collections, finishes and installation.", buttonText: "Enquire Now", buttonUrl: "/get-quote" }),
+    ],
+    "/engineered-wood": [
+      make("hero", { title: "Engineered Wood Flooring", body: "Shop engineered hardwood flooring in white oak, European oak, hickory and maple. Explore wide planks, brushed finishes and different installation systems.", buttonText: "Enquire Now", buttonUrl: "/get-quote", imageUrl: "/images/cat-engineered.jpg" }),
+      make("product-grid", { title: "Explore Engineered Wood Collections", body: "Northernest|Explore the collection\nVermont|Explore the collection\nElite|Explore the collection\nGrand Chateau|Explore the collection\nAura Collection|Explore the collection" }),
+      make("comparison", { title: "Choose your engineered wood floor", body: "Wood species|White oak, European oak, hickory and maple\nFinish|Wire brushed, smooth and lacquered options\nInstallation|Nail down, glue down and click lock options\nWear layer|Compare product specifications" }),
+      make("faq-accordion", { title: "Engineered Wood FAQs", body: "Can engineered wood be used with underfloor heating?|Most of our engineered floors are UFH-compatible. Check the product details.\nHow thick is the real-wood top layer?|Wear layers vary by product.\nWhat is the difference between oiled and lacquered?|Oiled finishes soak into the grain; lacquered finishes sit on top." }),
+    ],
+    "/laminate": [
+      make("hero", { title: "Laminate Flooring", body: "Hard-wearing, easy to install, and incredible value. Modern laminate looks remarkably close to the real thing.", buttonText: "Explore Laminate", buttonUrl: "#products", imageUrl: "/images/cat-laminate.jpg" }),
+      make("comparison", { title: "Find the right laminate", body: "Colour|White, grey, light, medium and dark\nStyle|Wood effect, herringbone, chevron, parquet and tile\nFeatures|Waterproof and water-resistant options\nThickness|8mm, 10mm and 12mm options" }),
+      make("product-grid", { title: "Explore Laminate Flooring", body: "Grizzly|Versatile laminate\nMulga Oak|Versatile laminate\nMerida|Laminate flooring\nLunaflora|Plastic laminate\nGlacier|Laminate flooring\nMeteor|Laminate flooring" }),
+      make("faq-accordion", { title: "Laminate Flooring FAQs", body: "How long does laminate last?|A quality AC4–AC5 laminate can last 15–25 years in a domestic home with normal wear and suitable underlay.\nCan laminate go in a bathroom?|Only waterproof laminate ranges are suitable for bathrooms.\nDo I need underlay?|The right underlay improves acoustics, comfort and longevity." }),
+    ],
+    "/solid-wood": [
+      make("hero", { title: "Solid Wood Flooring", body: "A single piece of hardwood through and through. Sandable, refinishable, and designed to age beautifully.", buttonText: "Enquire Now", buttonUrl: "/get-quote", imageUrl: "/images/bn.png" }),
+      make("comparison", { title: "Explore Solid Wood Options", body: "Wood species|Red oak, maple and yellow birch\nStyle|Single plank and parquet\nFinish|Semi-gloss and smooth options\nInstallation|Nail-down installation" }),
+      make("product-grid", { title: "Solid Hardwood Collections", body: "Mont Royal|Solid hardwood flooring\nWickham Domestic|Canadian solid hardwood flooring" }),
+      make("faq-accordion", { title: "Solid Wood Flooring FAQs", body: "Can solid wood go over underfloor heating?|Generally no; engineered wood is usually a better choice for UFH.\nHow often will I need to refinish?|Depending on traffic, refinishing may be needed every 10–15 years.\nDoes solid wood need to acclimatise?|Yes, allow 7 to 14 days in the room before installation." }),
+    ],
+    "/about-us": [
+      make("hero", { title: "About Versatile Flooring", body: "At Versatile Flooring, we are passionate about transforming spaces with flooring solutions that combine timeless craftsmanship and modern innovation. Your vision is our priority.", background: "#f5f0e7", textColor: "#202723", imageUrl: "/images/green-flow-600.webp" }),
+      make("text", { title: "Our Mission", body: "To deliver exceptional flooring solutions that blend quality, style, sustainability, superior customer service and expert guidance." }),
+      make("text", { title: "Our Vision", body: "To be a leading flooring provider in Canada, recognized for innovation, quality and sustainability." }),
+      make("features", { title: "Our Values", body: "Natural Beauty|Flooring inspired by the beauty of wood and stone.\nQuality and Durability|Products selected for lasting performance.\nEasy Maintenance|Practical flooring designed for everyday life." }),
+      make("service-area", { title: "Areas We Serve", body: "Oakville\nBurlington\nMississauga\nKitchener\nNiagara Falls\nSt. Catharines\nHamilton\nMilton\nGeorgetown\nEtobicoke" }),
+      make("quote-cta", { title: "Talk with Versatile Flooring", body: "Contact our team for flooring advice and support.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/contact-us": [
+      make("hero", { title: "How can we help?", body: "Whether you need product advice, help choosing the right floor, or support with an order, our friendly team is here for you.", background: "#ffffff", textColor: "#202723", align: "center" }),
+      make("features", { title: "Contact Our Team", body: "Flooring Experts|Questions about products or choosing the right floor?\nCustomer Support|Need help with delivery, pricing or stock? Our team is here to help." }),
+      make("contact-card", { title: "Get in touch", body: "Phone| (289) 242-0798\nEmail|sales@versatileflooring.ca\nShowroom|1144 Speers Rd, Unit 2, Oakville, ON L6L 2X4\nHours|Monday–Friday 8am–7pm; Saturday 9am–5pm; Sunday closed", buttonText: "Request a Callback", buttonUrl: "/request-call-back" }),
+      make("text", { title: "Helpful Links", body: "Delivery Information|Learn about delivery dates and tracking.\nPrice Match Promise|Ask us about our price match promise.\nAdvice Hub|Explore flooring guides and tips." }),
+    ],
+    "/installation": [
+      make("hero", { title: "Professional Flooring Installation", body: "Get expert help planning and installing the right floor for your space.", buttonText: "Request an Estimate", buttonUrl: "/get-quote" }),
+      make("steps", { title: "Your Installation Journey", body: "1|Choose your flooring\n2|Arrange an estimate\n3|Prepare your space\n4|Professional installation\n5|Enjoy your new floor" }),
+      make("benefits", { title: "Installation Support", body: "Expert flooring guidance\nHelp selecting suitable materials\nProfessional installation planning\nSupport from estimate to completion" }),
+      make("quote-cta", { title: "Plan your installation", body: "Speak with our team about your flooring project.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote" }),
+    ],
+    "/request-call-back": [
+      make("hero", { title: "Request a Call Back", body: "Leave your details and our flooring team will get in touch to discuss your project.", align: "center" }),
+      make("contact-card", { title: "Speak with a Flooring Expert", body: "Tell us what flooring you are considering and when you would like us to call.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/trade-registration": [
+      make("hero", { title: "Trade Registration", body: "Register your business to access Versatile Flooring trade support and approved trade benefits.", buttonText: "Register Now", buttonUrl: "/trade-registration", align: "center" }),
+      make("benefits", { title: "Trade Account Benefits", body: "Trade flooring support\nProduct and collection guidance\nAccess to approved trade offers\nDedicated team assistance" }),
+      make("quote-cta", { title: "Join our trade network", body: "Contact our team to learn about trade registration.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/trade-discounts": [
+      make("hero", { title: "Trade Discounts", body: "Explore trade benefits for approved flooring professionals.", buttonText: "Apply for Trade", buttonUrl: "/trade-registration" }),
+      make("benefits", { title: "Trade Benefits", body: "15% off floors for approved trade accounts\n25% off accessories after approval\nUnlimited samples" }),
+      make("quote-cta", { title: "Apply for trade benefits", body: "Register your business to learn more.", buttonText: "Register Now", buttonUrl: "/trade-registration" }),
+    ],
+    "/sale": [
+      make("hero", { title: "Flooring Sale", body: "Explore selected flooring offers and speak with our team about availability.", buttonText: "Explore Flooring", buttonUrl: "/vinyl-flooring", align: "center" }),
+      make("product-grid", { title: "Explore Sale Flooring", body: "Vinyl flooring|Explore selected styles\nEngineered wood|Explore selected collections\nLaminate|Explore selected designs" }),
+      make("quote-cta", { title: "Need help choosing?", body: "Our flooring experts can help compare available options.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/vinyl": [
+      make("hero", { title: "Vinyl Flooring Collection", body: "Explore our vinyl flooring collection and compare styles, colours and finishes.", buttonText: "Ask About Samples", buttonUrl: "/contact-us" }),
+      make("product-grid", { title: "Explore Vinyl Collections", body: "Vinyl flooring|Browse available colours and styles\nWaterproof options|Ask our team about product suitability" }),
+      make("quote-cta", { title: "Find your vinyl floor", body: "Talk to our flooring team for help choosing.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote" }),
+    ],
+  };
+  const blocks = pageLayouts[path] ?? [
+    make("hero", { title: editablePages.find((page) => page.path === path)?.name ?? "Website Page", body: "Edit this page draft. The live page remains unchanged until a future approved publishing step.", align: "left" }),
+    make("text", { title: "Page content", body: "Add the content for this page here." }),
+    make("quote-cta", { title: "Contact Versatile Flooring", body: "Speak with our flooring team.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+  ];
+  return blocks.map((block, index) => ({ ...block, id: `${path.replace(/[^a-z0-9]+/gi, "-")}-imported-${index + 1}` }));
+}
+
 export default function VisualBuilderPage() {
   const [blocks, setBlocks] = useState<PageBlock[]>(starterBlocks);
   const [selectedId, setSelectedId] = useState(starterBlocks[0].id);
@@ -220,7 +316,7 @@ export default function VisualBuilderPage() {
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
   const [pagePath, setPagePath] = useState("/vinyl-flooring");
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false);\n  const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -245,7 +341,7 @@ export default function VisualBuilderPage() {
       } catch {
         // Ignore an invalid local draft and keep the starter layout.
       }
-      if (active) setLoaded(true);
+      if (active) { setLoadedPath(pagePath); setLoaded(true); }
     }
     restoreDraft();
     return () => { active = false; };
@@ -254,13 +350,13 @@ export default function VisualBuilderPage() {
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || loadedPath !== pagePath) return;
     try {
       window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
     } catch {
       // The explicit server save remains available if browser storage is full or disabled.
     }
-  }, [blocks, pageName, pagePath, loaded]);
+  }, [blocks, pageName, pagePath, loaded, loadedPath]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
