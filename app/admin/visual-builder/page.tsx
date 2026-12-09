@@ -270,7 +270,8 @@ export default function VisualBuilderPage() {
     const [moving] = next.splice(from, 1);
     next.splice(to, 0, moving);
     setBlocks(next);
-    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
+    setSelectedId(dragId);
+    setSaved(false);\n    setSaveMessage("Unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
