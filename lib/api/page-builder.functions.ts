@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 
 const blockSchema = z.object({
   id: z.string().min(1).max(160),
-  type: z.enum(["hero", "text", "image", "cta", "features", "faq", "testimonial", "spacer", "divider", "button", "gallery", "list", "video", "stats", "steps", "icon-grid", "logo-strip", "promo-banner", "contact-card", "trust-bar", "comparison", "notice", "product-card", "product-grid", "swatches", "split", "before-after", "benefits", "service-area", "feature-table", "quote-cta", "sample-cta"]),
+  type: z.enum(["hero", "text", "image", "cta", "features", "faq", "testimonial", "spacer", "divider", "button", "gallery", "list", "video", "stats", "steps", "icon-grid", "logo-strip", "promo-banner", "contact-card", "trust-bar", "comparison", "notice", "product-card", "product-grid", "swatches", "split", "before-after", "benefits", "service-area", "feature-table", "quote-cta", "sample-cta", "room-inspiration", "care-guide", "install-timeline", "material-selector", "room-matrix", "faq-accordion", "caption-gallery", "appointment-cta", "prep-checklist", "floor-anatomy"]),
   title: z.string().max(500),
   body: z.string().max(10000),
   imageUrl: z.string().max(2000).optional(),
