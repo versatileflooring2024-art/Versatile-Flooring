@@ -179,6 +179,15 @@ export default function VisualBuilderPage() {
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
 
   useEffect(() => {
+    if (!loaded) return;
+    try {
+      window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
+    } catch {
+      // The explicit server save remains available if browser storage is full or disabled.
+    }
+  }, [blocks, pageName, pagePath, loaded]);
+
+  useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
@@ -336,7 +345,7 @@ export default function VisualBuilderPage() {
           <div className="hidden h-7 w-px bg-gray-200 sm:block" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold"><LayoutTemplate size={16} /> Visual Page Builder</div>
-            <div className="truncate text-[11px] text-gray-400">Editing {pagePath} · {pageName}</div>
+            <div className="truncate text-[11px] text-gray-400">Draft for {pagePath} · {pageName}</div>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -358,7 +367,7 @@ export default function VisualBuilderPage() {
       <div className="flex min-h-0 flex-1">
         <aside className="z-10 flex w-[250px] shrink-0 flex-col border-r border-gray-200 bg-white">
           <div className="border-b border-gray-100 p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Choose page</label>
+            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Draft target page</label>
             <select value={pagePath} onChange={(e) => setPagePath(e.target.value)} className="mb-3 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#617c6c]">
               {editablePages.map((page) => <option key={page.path} value={page.path}>{page.name} ({page.path})</option>)}
             </select>
@@ -387,7 +396,7 @@ export default function VisualBuilderPage() {
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
           </div>
-          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for {pagePath}. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for {pagePath}. Changes auto-save in this browser; use Save draft for server storage. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
