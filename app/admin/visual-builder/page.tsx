@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type DragEvent } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -855,7 +855,7 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove }: { elemen
   const active = selectedId === element.id;
   const frame = `rounded-lg border p-3 text-[#202723] ${active ? "border-[#78917f] ring-2 ring-[#78917f]/30" : "border-current/15"}`;
   const drop = (position: "before" | "after" | "inside") => ({
-    onDragOver: (event: React.DragEvent<HTMLDivElement>) => {
+    onDragOver: (event: DragEvent<HTMLDivElement>) => {
       if (!event.dataTransfer.types.includes("text/inner-element")) return;
       event.preventDefault();
       event.stopPropagation();
@@ -868,7 +868,7 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove }: { elemen
       if (dragId && dragId !== element.id) onMove(dragId, element.id, position);
     },
   });
-  const handleDragStart = (event: React.DragEvent<HTMLButtonElement>) => {
+  const handleDragStart = (event: DragEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/inner-element", element.id);
@@ -882,7 +882,8 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove }: { elemen
       </div>
       {element.type === "heading" ? <h3 className="font-semibold" style={{fontSize:element.fontSize ?? 24,fontWeight:element.fontWeight ?? "semibold"}}>{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line" style={{fontSize:element.fontSize ?? 14,fontWeight:element.fontWeight ?? "normal"}}>{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg border border-current/20 px-4 py-2 font-semibold" style={{background:element.backgroundColor ?? "#263b32",color:element.textColor ?? "#ffffff"}}>{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300" style={{display:"flex",flexDirection:element.direction ?? "column",justifyContent:element.justify === "between" ? "space-between" : element.justify ?? "flex-start",alignItems:element.alignItems ?? "stretch",gap:element.gap ?? 12,padding:element.padding ?? 12,minHeight:64,background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left"}}>
         <div className="text-xs font-semibold">{element.content}</div>
-        {(element.children ?? []).length === 0 ? <div {...drop("inside")} className="rounded border border-dashed border-[#9bad9f] p-4 text-center text-[10px] text-gray-500">Drop an element here</div> : (element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}
+        <div {...drop("inside")} className="rounded border border-dashed border-[#9bad9f] px-3 py-2 text-center text-[9px] text-gray-500">Drop here to add to this container</div>
+        {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}
       </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} className="min-h-16 rounded border border-dashed border-gray-300 p-2"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1}</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}</div>)}</div>}
     </div>
     <div {...drop("after")} className="h-3 -mt-1 flex items-center" aria-label="Drop below"><div className="h-1 w-full rounded-full bg-transparent hover:bg-[#78917f]" /></div>
