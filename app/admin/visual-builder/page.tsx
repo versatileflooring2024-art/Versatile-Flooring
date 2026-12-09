@@ -135,7 +135,7 @@ function makeBlock(type: BlockType): PageBlock {
     divider: { title: "Section divider", body: "", background: "#ffffff", textColor: "#d1d5db", align: "left", paddingY: 24, contentWidth: "wide" },
     button: { title: "Call to action", body: "Speak with our flooring team.", buttonText: "Get a free estimate", buttonUrl: "/get-quote", background: "#ffffff", textColor: "#202723", align: "center", paddingY: 32, contentWidth: "normal", buttonBackground: "#263b32", buttonColor: "#ffffff" },
     gallery: { title: "Our flooring inspiration", body: "A selection of beautiful flooring ideas.", imageUrls: "", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
-    list: { title: "Why homeowners choose us", body: "Wide selection of flooring options\nProfessional installation\nHelpful expert advice\nFree in-home estimates", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 48, contentWidth: "normal" },
+    list: { title: "Why homeowners choose us", body: ["Wide selection of flooring options", "Professional installation", "Helpful expert advice", "Free in-home estimates"].join("\\n"), background: "#ffffff", textColor: "#202723", align: "left", paddingY: 48, contentWidth: "normal" },
   };
   return { id, type, ...defaults[type] };
 }
@@ -261,7 +261,14 @@ export default function VisualBuilderPage() {
   }
 
   function moveBlockTo(dragId: string, targetId: string) {
-    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);\n    const to = blocks.findIndex((item) => item.id === targetId);\n    if (from < 0 || to < 0) return;\n    recordHistory();\n    const next = [...blocks];\n    const [moving] = next.splice(from, 1);\n    next.splice(to, 0, moving);\n    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
+    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);
+    const to = blocks.findIndex((item) => item.id === targetId);
+    if (from < 0 || to < 0) return;
+    recordHistory();
+    const next = [...blocks];
+    const [moving] = next.splice(from, 1);
+    next.splice(to, 0, moving);
+    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
@@ -488,7 +495,8 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
     <div className={`${contentWidth} ${alignment}`}>
       {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}
-      {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}\n      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
+      {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}
+      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
       <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
       <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
       {block.type === "features" && <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">{["Quality flooring options", "Helpful expert guidance", "Professional installation"].map((item) => <div key={item} className="rounded-xl border border-current/10 bg-white/60 p-4 text-xs font-semibold text-[#263b32]">{item}</div>)}</div>}
