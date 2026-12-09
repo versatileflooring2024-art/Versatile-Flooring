@@ -1023,7 +1023,30 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, 
     <div className="mb-2 flex items-center gap-2 text-[9px] font-bold uppercase tracking-wide text-[#78917f]"><span className="rounded border border-[#dce6df] bg-white px-2 py-1 text-[10px] text-[#263b32]">⠿ Drag anywhere</span><span>{element.type}{active ? " · selected" : ""}</span></div>
     {element.type === "heading" ? <h3 className="font-semibold" style={{fontSize:element.fontSize ?? 24,fontWeight:element.fontWeight ?? "semibold"}}>{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line" style={{fontSize:element.fontSize ?? 14,fontWeight:element.fontWeight ?? "normal"}}>{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} draggable={false} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg border border-current/20 px-4 py-2 font-semibold" style={{background:element.backgroundColor ?? "#263b32",color:element.textColor ?? "#ffffff"}}>{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300" style={{display:"flex",flexDirection:element.direction ?? "column",justifyContent:element.justify === "between" ? "space-between" : element.justify ?? "flex-start",alignItems:element.alignItems ?? "stretch",gap:element.gap ?? 12,padding:element.padding ?? 12,minHeight:72,background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left"}}>
       <div className="text-xs font-semibold">{element.content}</div>
-      <div className="rounded border border-dashed border-[#9bad9f] px-3 py-3 text-center text-[10px] text-gray-500">{(element.children ?? []).length === 0 ? "Drop widgets here to build this container" : "Drop here to add another widget inside this container"}</div>
+      <div
+        onDragOver={event => {
+          if (event.dataTransfer.types.includes("text/inner-element") || event.dataTransfer.types.includes("text/inner-type")) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.dataTransfer.dropEffect = event.dataTransfer.types.includes("text/inner-type") ? "copy" : "move";
+            setDropPosition("inside");
+          }
+        }}
+        onDrop={event => {
+          event.preventDefault();
+          event.stopPropagation();
+          const widgetType = event.dataTransfer.getData("text/inner-type") as InnerElementType;
+          if (["heading","text","image","button","container","columns"].includes(widgetType)) {
+            onInsert(element.id, widgetType);
+          } else {
+            const dragId = event.dataTransfer.getData("text/inner-element") || event.dataTransfer.getData("text/plain");
+            const sourceSectionId = event.dataTransfer.getData("text/inner-source-section") || sectionId;
+            if (dragId && dragId !== element.id) onMove(dragId, element.id, "inside", sourceSectionId, sectionId);
+          }
+          setDropPosition(null);
+        }}
+        className="rounded border border-dashed border-[#9bad9f] px-3 py-3 text-center text-[10px] text-gray-500 transition hover:border-[#78917f] hover:bg-[#edf5ef]"
+      >{(element.children ?? []).length === 0 ? "Drop widgets here to build this container" : "Drop here to add another widget inside this container"}</div>
       {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} sectionId={sectionId} parentId={element.id} />)}
     </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} onDragOver={event => { if (event.dataTransfer.types.includes("text/inner-element") || event.dataTransfer.types.includes("text/inner-type")) { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "move"; } }} onDrop={event => handleColumnDrop(event,index)} className="min-h-20 rounded border border-dashed border-gray-300 p-2 transition hover:border-[#78917f] hover:bg-[#f5f8f5]"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1} · drop here</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} sectionId={sectionId} parentId={element.id} parentColumnIndex={index} />)}{column.length === 0 && <div className="py-4 text-center text-[10px] text-gray-400">Drop element here</div>}</div>)}</div>}
     {dropPosition === "inside" && <div className="pointer-events-none absolute inset-x-3 bottom-2 rounded bg-[#263b32] px-2 py-1 text-center text-[9px] font-semibold text-white">Drop inside {element.type}</div>}
