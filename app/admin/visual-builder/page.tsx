@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { loadPageDraft, savePageDraft } from "@/lib/api/page-builder.functions";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -168,21 +167,7 @@ export default function VisualBuilderPage() {
     setBlocks(starterBlocks);
     setSelectedId(starterBlocks[0].id);
     setPageName(`${defaultName} Page`);
-    async function restoreDraft() {
-      try {
-        const remote = await loadPageDraft({ data: { path: pagePath } });
-        if (!active) return;
-        if (remote?.blocks?.length) {
-          setBlocks(remote.blocks as PageBlock[]);
-          setSelectedId(remote.blocks[0].id);
-          setPageName(remote.pageName);
-          setSaveMessage("Loaded saved server draft");
-          setLoaded(true);
-          return;
-        }
-      } catch {
-        // Keep the editor usable with its local draft if the database is unavailable.
-      }
+    function restoreDraft() {
       try {
         const raw = window.localStorage.getItem(`${STORAGE_KEY}:${pagePath}`);
         if (raw) {
@@ -190,6 +175,7 @@ export default function VisualBuilderPage() {
           if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
             setBlocks(parsed.blocks);
             setSelectedId(parsed.blocks[0].id);
+            setSaveMessage("Restored draft from this browser");
           }
           if (parsed.pageName) setPageName(parsed.pageName);
         }
@@ -198,7 +184,7 @@ export default function VisualBuilderPage() {
       }
       if (active) setLoaded(true);
     }
-    void restoreDraft();
+    restoreDraft();
     return () => { active = false; };
   }, [pagePath]);
 
@@ -356,23 +342,15 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
-  async function saveDraft() {
+  function saveDraft() {
     setSaved(false);
-    setSaveMessage("Unsaved changes");
     setSaveMessage("Saving draft…");
     try {
-      await savePageDraft({ data: { path: pagePath, pageName, blocks } });
       window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
       setSaved(true);
-      setSaveMessage("Saved securely to the website database");
+      setSaveMessage("Draft saved in this browser");
     } catch {
-      try {
-        window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
-        setSaved(true);
-        setSaveMessage("Saved in this browser only — server storage unavailable");
-      } catch {
-        setSaveMessage("Could not save this draft");
-      }
+      setSaveMessage("Could not save this draft in browser storage");
     }
   }
 
@@ -437,7 +415,7 @@ export default function VisualBuilderPage() {
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
           </div>
-          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for {pagePath}. Changes auto-save in this browser; use Save draft for server storage. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for {pagePath}. Changes auto-save in this browser; Save draft stores a local copy. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
