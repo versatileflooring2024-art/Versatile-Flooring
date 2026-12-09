@@ -378,7 +378,7 @@ export default function VisualBuilderPage() {
             <button onClick={() => setDevice("tablet")} className={`rounded-md p-1.5 ${device === "tablet" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Tablet"><Tablet size={16} /></button>
             <button onClick={() => setDevice("mobile")} className={`rounded-md p-1.5 ${device === "mobile" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Mobile"><Smartphone size={16} /></button>
           </div>
-          <a href="/vinyl-flooring" target="_blank" rel="noreferrer" className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 sm:flex"><Eye size={14} /> Live page</a>
+          <a href={pagePath} target="_blank" rel="noreferrer" className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 sm:flex"><Eye size={14} /> Live page</a>
           <button onClick={saveDraft} className="ml-2 flex items-center gap-1.5 rounded-lg bg-[#263b32] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14} /> Save draft</button>
         </div>
       </header>
