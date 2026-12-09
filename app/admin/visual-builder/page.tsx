@@ -411,24 +411,67 @@ export default function VisualBuilderPage() {
     setRedoHistory([]);
   }
 
+  function makeInnerElement(type: InnerElementType): InnerElement {
+    return { id: `inner-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, type, content: type === "heading" ? "New heading" : type === "text" ? "Add your text here." : type === "button" ? "Learn more" : type === "container" ? "Container" : type === "columns" ? "Two columns" : "Image", ...(type === "image" ? { imageUrl: "" } : {}), ...(type === "container" ? { children: [] } : {}), ...(type === "columns" ? { columns: [[], []] } : {}) };
+  }
+
+  function appendToTree(nodes: InnerElement[], parentId: string | null, element: InnerElement): InnerElement[] {
+    if (!parentId) return [...nodes, element];
+    return nodes.map(node => node.id === parentId && node.type === "container"
+      ? { ...node, children: [...(node.children ?? []), element] }
+      : { ...node, children: node.children ? appendToTree(node.children, parentId, element) : node.children,
+          columns: node.columns ? node.columns.map(column => appendToTree(column, parentId, element)) : node.columns });
+  }
+
+  function patchTree(nodes: InnerElement[], id: string, patch: Partial<InnerElement>): InnerElement[] {
+    return nodes.map(node => node.id === id ? { ...node, ...patch } : {
+      ...node,
+      children: node.children ? patchTree(node.children, id, patch) : node.children,
+      columns: node.columns ? node.columns.map(column => patchTree(column, id, patch)) : node.columns,
+    });
+  }
+
+  function removeFromTree(nodes: InnerElement[], id: string): InnerElement[] {
+    return nodes.filter(node => node.id !== id).map(node => ({
+      ...node,
+      children: node.children ? removeFromTree(node.children, id) : node.children,
+      columns: node.columns ? node.columns.map(column => removeFromTree(column, id)) : node.columns,
+    }));
+  }
+
   function addInnerElement(type: InnerElementType) {
     if (!selected) return;
-    const element: InnerElement = { id: `inner-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, type, content: type === "heading" ? "New heading" : type === "text" ? "Add your text here." : type === "button" ? "Learn more" : type === "container" ? "Container" : type === "columns" ? "Columns" : "Image", ...(type === "image" ? { imageUrl: "" } : {}), ...(type === "container" ? { children: [] } : {}), ...(type === "columns" ? { columns: [[], []] } : {}) };
+    const element = makeInnerElement(type);
+    const parent = selectedInnerId ? findInnerElement(selected.children ?? [], selectedInnerId) : null;
+    const targetParent = parent?.type === "container" ? parent.id : null;
     recordHistory();
-    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: [...(block.children ?? []), element] } : block));
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: appendToTree(block.children ?? [], targetParent, element) } : block));
     setSelectedInnerId(element.id); setSaved(false); setSaveMessage("Unsaved changes");
+  }
+
+  function findInnerElement(nodes: InnerElement[], id: string): InnerElement | null {
+    for (const node of nodes) {
+      if (node.id === id) return node;
+      const nested = findInnerElement(node.children ?? [], id);
+      if (nested) return nested;
+      for (const column of node.columns ?? []) {
+        const found = findInnerElement(column, id);
+        if (found) return found;
+      }
+    }
+    return null;
   }
 
   function changeInnerElement(id: string, patch: Partial<InnerElement>) {
     if (!selected) return;
     recordHistory();
-    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).map(child => child.id === id ? { ...child, ...patch } : child) } : block));
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: patchTree(block.children ?? [], id, patch) } : block));
     setSaved(false); setSaveMessage("Unsaved changes");
   }
 
   function removeInnerElement(id: string) {
     if (!selected) return; recordHistory();
-    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).filter(child => child.id !== id) } : block));
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: removeFromTree(block.children ?? [], id) } : block));
     setSelectedInnerId(null); setSaved(false); setSaveMessage("Unsaved changes");
   }
 
