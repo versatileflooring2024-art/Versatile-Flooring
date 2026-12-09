@@ -353,6 +353,7 @@ export default function VisualBuilderPage() {
   const [saved, setSaved] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [showAdd, setShowAdd] = useState(false);
+  const [previewOriginal, setPreviewOriginal] = useState(false);
   const [history, setHistory] = useState<PageBlock[][]>([]);
   const [redoHistory, setRedoHistory] = useState<PageBlock[][]>([]);
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
@@ -406,6 +407,7 @@ export default function VisualBuilderPage() {
   }, [pagePath]);
 
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
+  const previewBlocks = useMemo(() => previewOriginal ? getPageStarterBlocks(pagePath) : blocks, [previewOriginal, pagePath, blocks]);
 
   useEffect(() => {
     if (!loaded || loadedPath !== pagePath) return;
@@ -862,7 +864,7 @@ export default function VisualBuilderPage() {
             <button onClick={() => setDevice("mobile")} className={`rounded-md p-1.5 ${device === "mobile" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Mobile"><Smartphone size={16} /></button>
           </div>
           <a href={pagePath} target="_blank" rel="noreferrer" className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 sm:flex"><Eye size={14} /> Live page</a>
-          <button onClick={restoreOriginalPage} className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 md:flex" title="Reload the imported original page sections">Restore original</button>
+          <button onClick={() => setPreviewOriginal((value) => !value)} className={`ml-2 hidden items-center gap-1 rounded-lg border px-3 py-2 text-xs font-medium hover:bg-gray-50 md:flex ${previewOriginal ? "border-[#78917f] bg-[#edf3ee] text-[#263b32]" : "border-gray-200"}`} title="Preview the original page without changing your draft"><Eye size={14} /> {previewOriginal ? "Back to draft" : "Preview original"}</button><button onClick={restoreOriginalPage} className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 md:flex" title="Replace the current draft with the imported original page sections">Restore original</button>
           <button onClick={saveDraft} className="ml-2 flex items-center gap-1.5 rounded-lg bg-[#263b32] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14} /> Save draft</button>
         </div>
       </header>
@@ -904,14 +906,14 @@ export default function VisualBuilderPage() {
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
-          {blocks.length === 0 && <div className="mx-auto flex min-h-[65vh] max-w-[900px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-white px-8 py-16 text-center">
+          {blocks.length === 0 && !previewOriginal && <div className="mx-auto flex min-h-[65vh] max-w-[900px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-white px-8 py-16 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf3ee] text-[#263b32]"><LayoutTemplate size={27} /></div>
             <h2 className="text-xl font-semibold text-[#202723]">Your page starts here</h2>
             <p className="mt-2 max-w-md text-sm leading-6 text-gray-500">This is a completely blank canvas. Add a section from the left panel, then build it with widgets and containers.</p>
             <button onClick={() => setShowAdd(true)} className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#263b32] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1d3028]"><Plus size={16} /> Add your first section</button>
           </div>}
           <div className="mx-auto flex max-w-[1180px] items-center justify-between pb-4">
-            <div><div className="text-xs font-semibold text-gray-600">Live preview</div><div className="text-[10px] text-gray-400">Select a section to edit its content and style</div></div>
+            <div><div className="text-xs font-semibold text-gray-600">{previewOriginal ? "Original page preview" : "Draft preview"}</div><div className="text-[10px] text-gray-400">{previewOriginal ? "Read-only view of the original page layout — your draft is unchanged" : "Select a section to edit its content and style"}</div></div>
             <div className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 md:hidden">
               <button onClick={() => setDevice("desktop")} className={`rounded p-1.5 ${device === "desktop" ? "bg-gray-100" : "text-gray-400"}`}><Monitor size={15}/></button>
               <button onClick={() => setDevice("tablet")} className={`rounded p-1.5 ${device === "tablet" ? "bg-gray-100" : "text-gray-400"}`}><Tablet size={15}/></button>
@@ -922,7 +924,7 @@ export default function VisualBuilderPage() {
             <div className="overflow-hidden rounded-lg bg-white">
               <div className="flex h-9 items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-3"><span className="h-2 w-2 rounded-full bg-[#e7a39a]"/><span className="h-2 w-2 rounded-full bg-[#e7c98a]"/><span className="h-2 w-2 rounded-full bg-[#a9c7ac]"/><span className="ml-3 rounded bg-white px-3 py-1 text-[9px] text-gray-400">versatileflooring.ca / preview</span></div>
               <div className="min-h-[620px]">
-                {blocks.map((block) => <div key={block.id} draggable onDragStart={(event) => { event.stopPropagation(); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/page-block", block.id); setDraggedId(block.id); }} onDragOver={(event) => { if (event.dataTransfer.types.includes("text/page-block")) { event.preventDefault(); const rect = event.currentTarget.getBoundingClientRect(); setDropTarget({ id: block.id, position: event.clientY > rect.top + rect.height / 2 ? "after" : "before" }); } }} onDrop={(event) => { const id = event.dataTransfer.getData("text/page-block"); if (!id) return; event.preventDefault(); moveBlockTo(id, block.id, dropTarget?.id === block.id ? dropTarget.position : "before"); setDraggedId(null); setDropTarget(null); }} onDragEnd={() => { setDraggedId(null); setDropTarget(null); }} className={`relative cursor-grab active:cursor-grabbing ${dropTarget?.id === block.id ? (dropTarget.position === "before" ? "border-t-4 border-[#78917f]" : "border-b-4 border-[#78917f]") : ""}`}><PreviewBlock block={block} selected={selectedId === block.id} onSelect={() => { setSelectedId(block.id); setSelectedInnerId(null); }} selectedInnerId={selectedInnerId} onInnerSelect={setSelectedInnerId} onInnerMove={moveInnerElement} onInnerInsert={insertInnerElement} /></div>)}
+                {previewBlocks.map((block) => <div key={block.id} draggable={!previewOriginal} onDragStart={(event) => { if (previewOriginal) return; event.stopPropagation(); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/page-block", block.id); setDraggedId(block.id); }} onDragOver={(event) => { if (!previewOriginal && event.dataTransfer.types.includes("text/page-block")) { event.preventDefault(); const rect = event.currentTarget.getBoundingClientRect(); setDropTarget({ id: block.id, position: event.clientY > rect.top + rect.height / 2 ? "after" : "before" }); } }} onDrop={(event) => { if (previewOriginal) return; const id = event.dataTransfer.getData("text/page-block"); if (!id) return; event.preventDefault(); moveBlockTo(id, block.id, dropTarget?.id === block.id ? dropTarget.position : "before"); setDraggedId(null); setDropTarget(null); }} onDragEnd={() => { setDraggedId(null); setDropTarget(null); }} className={`relative ${previewOriginal ? "" : "cursor-grab active:cursor-grabbing"} ${!previewOriginal && dropTarget?.id === block.id ? (dropTarget.position === "before" ? "border-t-4 border-[#78917f]" : "border-b-4 border-[#78917f]") : ""}`}><PreviewBlock block={block} selected={!previewOriginal && selectedId === block.id} onSelect={() => { if (!previewOriginal) { setSelectedId(block.id); setSelectedInnerId(null); } }} selectedInnerId={previewOriginal ? null : selectedInnerId} onInnerSelect={previewOriginal ? () => {} : setSelectedInnerId} onInnerMove={previewOriginal ? () => {} : moveInnerElement} onInnerInsert={previewOriginal ? () => {} : insertInnerElement} /></div>)}
               </div>
             </div>
           </div>
