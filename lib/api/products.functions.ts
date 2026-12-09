@@ -322,11 +322,12 @@ for (const product of staticProductSources) {
 const staticProducts = [...staticProductsBySlug.values()];
 
 function withVerifiedProductContent(product: ProductDetail): ProductDetail {
-  if (product.slug !== "versatile-belize") return product;
+  if (product.slug !== "versatile-belize" && product.slug !== "versatile-arizona") return product;
   const verified = staticProductsBySlug.get(product.slug);
   if (!verified) return product;
   return {
     ...product,
+    collection: verified.collection,
     description: verified.description,
     longDescription: verified.longDescription,
     features: verified.features,
