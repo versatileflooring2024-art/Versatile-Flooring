@@ -38,6 +38,17 @@ type PageBlock = {
 };
 
 const STORAGE_KEY = "vf-visual-builder-draft-v1";
+const editablePages = [
+  { path: "/", name: "Homepage" },
+  { path: "/vinyl-flooring", name: "Vinyl Flooring" },
+  { path: "/engineered-flooring", name: "Engineered Flooring" },
+  { path: "/laminate", name: "Laminate Flooring" },
+  { path: "/hardwood", name: "Hardwood Flooring" },
+  { path: "/installation", name: "Installation" },
+  { path: "/about-us", name: "About Us" },
+  { path: "/contact-us", name: "Contact Us" },
+  { path: "/get-quote", name: "Get a Quote" },
+];
 const starterBlocks: PageBlock[] = [
   {
     id: "hero-1",
@@ -111,14 +122,20 @@ export default function VisualBuilderPage() {
   const [history, setHistory] = useState<PageBlock[][]>([]);
   const [redoHistory, setRedoHistory] = useState<PageBlock[][]>([]);
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
+  const [pagePath, setPagePath] = useState("/vinyl-flooring");
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     let active = true;
+    const defaultName = editablePages.find((page) => page.path === pagePath)?.name ?? "Website Page";
+    setLoaded(false);
+    setBlocks(starterBlocks);
+    setSelectedId(starterBlocks[0].id);
+    setPageName(`${defaultName} Page`);
     async function restoreDraft() {
       try {
-        const remote = await loadPageDraft({ data: { path: "/vinyl-flooring" } });
+        const remote = await loadPageDraft({ data: { path: pagePath } });
         if (!active) return;
         if (remote?.blocks?.length) {
           setBlocks(remote.blocks as PageBlock[]);
@@ -132,7 +149,7 @@ export default function VisualBuilderPage() {
         // Keep the editor usable with its local draft if the database is unavailable.
       }
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const raw = window.localStorage.getItem(`${STORAGE_KEY}:${pagePath}`);
         if (raw) {
           const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
           if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
@@ -148,7 +165,7 @@ export default function VisualBuilderPage() {
     }
     void restoreDraft();
     return () => { active = false; };
-  }, []);
+  }, [pagePath]);
 
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
 
@@ -285,13 +302,13 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
     setSaveMessage("Saving draft…");
     try {
-      await savePageDraft({ data: { path: "/vinyl-flooring", pageName, blocks } });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
+      await savePageDraft({ data: { path: pagePath, pageName, blocks } });
+      window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
       setSaved(true);
       setSaveMessage("Saved securely to the website database");
     } catch {
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
+        window.localStorage.setItem(`${STORAGE_KEY}:${pagePath}`, JSON.stringify({ pageName, blocks }));
         setSaved(true);
         setSaveMessage("Saved in this browser only — server storage unavailable");
       } catch {
@@ -310,7 +327,7 @@ export default function VisualBuilderPage() {
           <div className="hidden h-7 w-px bg-gray-200 sm:block" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold"><LayoutTemplate size={16} /> Visual Page Builder</div>
-            <div className="truncate text-[11px] text-gray-400">Editing /vinyl-flooring · {pageName}</div>
+            <div className="truncate text-[11px] text-gray-400">Editing {pagePath} · {pageName}</div>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -332,6 +349,10 @@ export default function VisualBuilderPage() {
       <div className="flex min-h-0 flex-1">
         <aside className="z-10 flex w-[250px] shrink-0 flex-col border-r border-gray-200 bg-white">
           <div className="border-b border-gray-100 p-4">
+            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Choose page</label>
+            <select value={pagePath} onChange={(e) => setPagePath(e.target.value)} className="mb-3 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#617c6c]">
+              {editablePages.map((page) => <option key={page.path} value={page.path}>{page.name} ({page.path})</option>)}
+            </select>
             <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page name</label>
             <input value={pageName} onChange={(e) => { setPageName(e.target.value); setSaved(false);
     setSaveMessage("Unsaved changes"); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#617c6c]" />
@@ -357,7 +378,7 @@ export default function VisualBuilderPage() {
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
           </div>
-          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for /vinyl-flooring. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for {pagePath}. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
