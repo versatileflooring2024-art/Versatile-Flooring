@@ -1,0 +1,315 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUp,
+  Check,
+  ChevronDown,
+  Copy,
+  Eye,
+  FilePlus2,
+  Image as ImageIcon,
+  LayoutTemplate,
+  Monitor,
+  Plus,
+  Save,
+  Smartphone,
+  Tablet,
+  Trash2,
+  Type,
+  Undo2,
+} from "lucide-react";
+
+type BlockType = "hero" | "text" | "image" | "cta" | "features";
+type PageBlock = {
+  id: string;
+  type: BlockType;
+  title: string;
+  body: string;
+  imageUrl?: string;
+  buttonText?: string;
+  buttonUrl?: string;
+  background: string;
+  textColor: string;
+  align: "left" | "center";
+};
+
+const STORAGE_KEY = "vf-visual-builder-draft-v1";
+const starterBlocks: PageBlock[] = [
+  {
+    id: "hero-1",
+    type: "hero",
+    title: "Beautiful floors. Better living.",
+    body: "Discover quality vinyl, laminate and hardwood flooring with expert advice and professional installation in Oakville and Burlington.",
+    buttonText: "Book a Free Home Estimate",
+    buttonUrl: "/get-quote",
+    background: "#18221f",
+    textColor: "#ffffff",
+    align: "left",
+  },
+  {
+    id: "features-1",
+    type: "features",
+    title: "Why choose Versatile Flooring?",
+    body: "A better flooring experience, from choosing your floor to the final installation.",
+    background: "#f5f4f0",
+    textColor: "#202723",
+    align: "center",
+  },
+  {
+    id: "text-1",
+    type: "text",
+    title: "Find the right floor for your home",
+    body: "Explore practical, stylish flooring options with guidance from our flooring team. Get help comparing finishes, colours and performance before you decide.",
+    background: "#ffffff",
+    textColor: "#202723",
+    align: "left",
+  },
+  {
+    id: "cta-1",
+    type: "cta",
+    title: "Ready to transform your space?",
+    body: "Talk with our flooring experts and arrange a free in-home estimate.",
+    buttonText: "Get a Free Estimate",
+    buttonUrl: "/get-quote",
+    background: "#a83d2b",
+    textColor: "#ffffff",
+    align: "center",
+  },
+];
+
+const blockNames: Record<BlockType, string> = {
+  hero: "Hero banner",
+  text: "Text section",
+  image: "Image section",
+  cta: "Call to action",
+  features: "Feature cards",
+};
+
+function makeBlock(type: BlockType): PageBlock {
+  const id = `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const defaults: Record<BlockType, Omit<PageBlock, "id" | "type">> = {
+    hero: { title: "Your new headline", body: "Add a short introduction for your visitors.", buttonText: "Get started", buttonUrl: "/get-quote", background: "#18221f", textColor: "#ffffff", align: "left" },
+    text: { title: "Section heading", body: "Write your section content here. Keep it clear, useful and easy to scan.", background: "#ffffff", textColor: "#202723", align: "left" },
+    image: { title: "Show your flooring", body: "Add a short caption to support this image.", imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85", background: "#f5f4f0", textColor: "#202723", align: "left" },
+    cta: { title: "Let's find your perfect floor", body: "Speak with our team about your project.", buttonText: "Book a free estimate", buttonUrl: "/get-quote", background: "#a83d2b", textColor: "#ffffff", align: "center" },
+    features: { title: "The Versatile difference", body: "Professional advice, great selection and dependable installation.", background: "#f5f4f0", textColor: "#202723", align: "center" },
+  };
+  return { id, type, ...defaults[type] };
+}
+
+export default function VisualBuilderPage() {
+  const [blocks, setBlocks] = useState<PageBlock[]>(starterBlocks);
+  const [selectedId, setSelectedId] = useState(starterBlocks[0].id);
+  const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
+  const [saved, setSaved] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
+  const [history, setHistory] = useState<PageBlock[][]>([]);
+  const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
+        if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
+          setBlocks(parsed.blocks);
+          setSelectedId(parsed.blocks[0].id);
+        }
+        if (parsed.pageName) setPageName(parsed.pageName);
+      }
+    } catch {
+      // Ignore an invalid local draft and keep the starter layout.
+    }
+    setLoaded(true);
+  }, []);
+
+  const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
+
+  function changeBlock(id: string, patch: Partial<PageBlock>) {
+    setHistory((items) => [...items.slice(-19), blocks]);
+    setBlocks((items) => items.map((block) => block.id === id ? { ...block, ...patch } : block));
+    setSaved(false);
+  }
+
+  function addBlock(type: BlockType) {
+    const block = makeBlock(type);
+    setHistory((items) => [...items.slice(-19), blocks]);
+    setBlocks((items) => [...items, block]);
+    setSelectedId(block.id);
+    setShowAdd(false);
+    setSaved(false);
+  }
+
+  function moveBlock(id: string, direction: -1 | 1) {
+    const index = blocks.findIndex((block) => block.id === id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= blocks.length) return;
+    setHistory((items) => [...items.slice(-19), blocks]);
+    const next = [...blocks];
+    [next[index], next[target]] = [next[target], next[index]];
+    setBlocks(next);
+    setSaved(false);
+  }
+
+  function removeBlock(id: string) {
+    if (blocks.length === 1) return;
+    setHistory((items) => [...items.slice(-19), blocks]);
+    const next = blocks.filter((block) => block.id !== id);
+    setBlocks(next);
+    if (selectedId === id) setSelectedId(next[0].id);
+    setSaved(false);
+  }
+
+  function duplicateBlock(block: PageBlock) {
+    const copy = { ...block, id: `${block.type}-${Date.now()}` };
+    setHistory((items) => [...items.slice(-19), blocks]);
+    const index = blocks.findIndex((item) => item.id === block.id);
+    const next = [...blocks];
+    next.splice(index + 1, 0, copy);
+    setBlocks(next);
+    setSelectedId(copy.id);
+    setSaved(false);
+  }
+
+  function undo() {
+    const previous = history[history.length - 1];
+    if (!previous) return;
+    setBlocks(previous);
+    setHistory((items) => items.slice(0, -1));
+    setSelectedId(previous[0]?.id ?? "");
+    setSaved(false);
+  }
+
+  function saveDraft() {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
+    setSaved(true);
+  }
+
+  if (!loaded) return <div className="min-h-screen bg-[#f4f5f6] p-8 text-sm text-gray-500">Loading visual editor…</div>;
+
+  return (
+    <div className="flex h-screen min-h-[680px] flex-col overflow-hidden bg-[#f4f5f6] text-[#202723]">
+      <header className="z-20 flex h-14 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link href="/admin" className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" aria-label="Back to admin"><ArrowLeft size={18} /></Link>
+          <div className="hidden h-7 w-px bg-gray-200 sm:block" />
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-sm font-semibold"><LayoutTemplate size={16} /> Visual Page Builder</div>
+            <div className="truncate text-[11px] text-gray-400">Draft editor · {pageName}</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <button onClick={undo} disabled={!history.length} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Undo"><Undo2 size={17} /></button>
+          <div className="mx-2 hidden h-6 w-px bg-gray-200 sm:block" />
+          <div className="hidden items-center rounded-lg bg-gray-100 p-1 md:flex">
+            <button onClick={() => setDevice("desktop")} className={`rounded-md p-1.5 ${device === "desktop" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Desktop"><Monitor size={16} /></button>
+            <button onClick={() => setDevice("tablet")} className={`rounded-md p-1.5 ${device === "tablet" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Tablet"><Tablet size={16} /></button>
+            <button onClick={() => setDevice("mobile")} className={`rounded-md p-1.5 ${device === "mobile" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Mobile"><Smartphone size={16} /></button>
+          </div>
+          <a href="/vinyl-flooring" target="_blank" rel="noreferrer" className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 sm:flex"><Eye size={14} /> Live page</a>
+          <button onClick={saveDraft} className="ml-2 flex items-center gap-1.5 rounded-lg bg-[#263b32] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14} /> Save draft</button>
+        </div>
+      </header>
+
+      <div className="flex min-h-0 flex-1">
+        <aside className="z-10 flex w-[250px] shrink-0 flex-col border-r border-gray-200 bg-white">
+          <div className="border-b border-gray-100 p-4">
+            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page name</label>
+            <input value={pageName} onChange={(e) => { setPageName(e.target.value); setSaved(false); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#617c6c]" />
+          </div>
+          <div className="flex items-center justify-between px-4 pb-2 pt-4">
+            <span className="text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page structure</span>
+            <button onClick={() => setShowAdd((value) => !value)} className="rounded-md p-1 text-gray-500 hover:bg-gray-100" title="Add section"><Plus size={17} /></button>
+          </div>
+          {showAdd && <div className="mx-3 mb-2 rounded-xl border border-gray-200 bg-gray-50 p-2">
+            <div className="mb-1 px-2 text-[10px] font-bold uppercase text-gray-400">Add a section</div>
+            {(Object.keys(blockNames) as BlockType[]).map((type) => <button key={type} onClick={() => addBlock(type)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs hover:bg-white"><span>{blockNames[type]}</span><Plus size={13} className="text-gray-400" /></button>)}
+          </div>}
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+            {blocks.map((block, index) => <div key={block.id} className={`group flex items-center gap-1 rounded-xl border p-1.5 ${selectedId === block.id ? "border-[#8da494] bg-[#f0f5f1]" : "border-transparent hover:bg-gray-50"}`}>
+              <button onClick={() => setSelectedId(block.id)} className="flex min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm">{block.type === "image" ? <ImageIcon size={14} /> : block.type === "text" ? <Type size={14} /> : <LayoutTemplate size={14} />}</span>
+                <span className="min-w-0"><span className="block text-[11px] font-semibold">{blockNames[block.type]}</span><span className="block truncate text-[10px] text-gray-400">{block.title}</span></span>
+              </button>
+              <div className="flex flex-col opacity-0 transition group-hover:opacity-100">
+                <button onClick={() => moveBlock(block.id, -1)} disabled={index === 0} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowUp size={12} /></button>
+                <button onClick={() => moveBlock(block.id, 1)} disabled={index === blocks.length - 1} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowDown size={12} /></button>
+              </div>
+            </div>)}
+            <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
+          </div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Changes are saved as a private browser draft. Publishing and editing the live page are not enabled yet.</div>
+        </aside>
+
+        <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
+          <div className="mx-auto flex max-w-[1180px] items-center justify-between pb-4">
+            <div><div className="text-xs font-semibold text-gray-600">Live preview</div><div className="text-[10px] text-gray-400">Select a section to edit its content and style</div></div>
+            <div className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 md:hidden">
+              <button onClick={() => setDevice("desktop")} className={`rounded p-1.5 ${device === "desktop" ? "bg-gray-100" : "text-gray-400"}`}><Monitor size={15}/></button>
+              <button onClick={() => setDevice("tablet")} className={`rounded p-1.5 ${device === "tablet" ? "bg-gray-100" : "text-gray-400"}`}><Tablet size={15}/></button>
+              <button onClick={() => setDevice("mobile")} className={`rounded p-1.5 ${device === "mobile" ? "bg-gray-100" : "text-gray-400"}`}><Smartphone size={15}/></button>
+            </div>
+          </div>
+          <div className="mx-auto rounded-xl border border-gray-200 bg-white p-2 shadow-sm transition-all" style={{ width: device === "desktop" ? "100%" : device === "tablet" ? "min(100%, 768px)" : "min(100%, 390px)" }}>
+            <div className="overflow-hidden rounded-lg bg-white">
+              <div className="flex h-9 items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-3"><span className="h-2 w-2 rounded-full bg-[#e7a39a]"/><span className="h-2 w-2 rounded-full bg-[#e7c98a]"/><span className="h-2 w-2 rounded-full bg-[#a9c7ac]"/><span className="ml-3 rounded bg-white px-3 py-1 text-[9px] text-gray-400">versatileflooring.ca / preview</span></div>
+              <div className="min-h-[620px]">
+                {blocks.map((block) => <PreviewBlock key={block.id} block={block} selected={selectedId === block.id} onSelect={() => setSelectedId(block.id)} />)}
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside className="hidden w-[290px] shrink-0 flex-col border-l border-gray-200 bg-white xl:flex">
+          <div className="border-b border-gray-100 px-4 py-4"><div className="text-xs font-bold">Edit section</div><div className="mt-1 text-[10px] text-gray-400">{selected ? blockNames[selected.type] : "Choose a section"}</div></div>
+          {selected ? <div className="flex-1 space-y-5 overflow-y-auto p-4">
+            <Field label="Heading"><input value={selected.title} onChange={(e) => changeBlock(selected.id, { title: e.target.value })} className="editor-input" /></Field>
+            <Field label="Text"><textarea rows={5} value={selected.body} onChange={(e) => changeBlock(selected.id, { body: e.target.value })} className="editor-input resize-y" /></Field>
+            {selected.type === "image" && <Field label="Image URL"><input value={selected.imageUrl ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrl: e.target.value })} className="editor-input" placeholder="https://…" /></Field>}
+            {(selected.type === "hero" || selected.type === "cta") && <>
+              <Field label="Button label"><input value={selected.buttonText ?? ""} onChange={(e) => changeBlock(selected.id, { buttonText: e.target.value })} className="editor-input" /></Field>
+              <Field label="Button link"><input value={selected.buttonUrl ?? ""} onChange={(e) => changeBlock(selected.id, { buttonUrl: e.target.value })} className="editor-input" /></Field>
+            </>}
+            <Field label="Text alignment"><div className="grid grid-cols-2 gap-2"><button onClick={() => changeBlock(selected.id, { align: "left" })} className={`rounded-lg border py-2 text-xs ${selected.align === "left" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Left</button><button onClick={() => changeBlock(selected.id, { align: "center" })} className={`rounded-lg border py-2 text-xs ${selected.align === "center" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Center</button></div></Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Background"><input type="color" value={selected.background} onChange={(e) => changeBlock(selected.id, { background: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
+              <Field label="Text colour"><input type="color" value={selected.textColor} onChange={(e) => changeBlock(selected.id, { textColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
+            </div>
+            <div className="border-t border-gray-100 pt-4"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Section actions</div><div className="grid grid-cols-2 gap-2"><button onClick={() => duplicateBlock(selected)} className="flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 py-2 text-xs hover:bg-gray-50"><Copy size={13}/> Duplicate</button><button onClick={() => removeBlock(selected.id)} disabled={blocks.length === 1} className="flex items-center justify-center gap-1.5 rounded-lg border border-red-100 py-2 text-xs text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={13}/> Delete</button></div></div>
+          </div> : <div className="p-4 text-xs text-gray-400">Select a section in the preview.</div>}
+          <div className="border-t border-gray-100 p-4">{saved ? <div className="flex items-center gap-2 text-xs font-medium text-green-700"><Check size={15}/> Draft saved in this browser</div> : <div className="text-[10px] text-gray-400">Unsaved changes</div>}<button onClick={saveDraft} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#263b32] py-2.5 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14}/> Save draft</button></div>
+        </aside>
+      </div>
+      <style jsx global>{`
+        .editor-input { width:100%; border:1px solid #e5e7eb; border-radius:8px; padding:9px 10px; font-size:12px; outline:none; color:#202723; background:#fff; }
+        .editor-input:focus { border-color:#78917f; box-shadow:0 0 0 2px rgba(120,145,127,.12); }
+      `}</style>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return <label className="block"><span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.1em] text-gray-400">{label}</span>{children}</label>;
+}
+
+function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selected: boolean; onSelect: () => void }) {
+  const base = "relative cursor-pointer outline outline-2 outline-offset-[-2px] transition";
+  const selection = selected ? "outline-[#78917f]" : "outline-transparent hover:outline-[#b6c6ba]";
+  const alignment = block.align === "center" ? "mx-auto text-center" : "text-left";
+  return <section onClick={onSelect} className={`${base} ${selection} px-7 py-14 sm:px-12 sm:py-20`} style={{ background: block.background, color: block.textColor }}>
+    {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
+    <div className={`max-w-3xl ${alignment}`}>
+      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
+      <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
+      <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
+      {block.type === "features" && <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">{["Quality flooring options", "Helpful expert guidance", "Professional installation"].map((item) => <div key={item} className="rounded-xl border border-current/10 bg-white/60 p-4 text-xs font-semibold text-[#263b32]">{item}</div>)}</div>}
+      {block.type === "image" && <img src={block.imageUrl} alt={block.title} className="mt-7 max-h-[330px] w-full rounded-xl object-cover" />}
+      {(block.type === "hero" || block.type === "cta") && <span className="mt-7 inline-flex rounded-md bg-white px-5 py-3 text-xs font-bold text-[#263b32]">{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
+    </div>
+  </section>;
+}
