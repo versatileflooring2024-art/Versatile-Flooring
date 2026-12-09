@@ -526,8 +526,28 @@ export default function VisualBuilderPage() {
   }
 
   function addInnerElement(type: InnerElementType) {
-    const active = selected && selectedInnerId ? findInnerElement(selected.children ?? [], selectedInnerId) : null;
-    insertInnerElement(active?.type === "container" || active?.type === "columns" ? active.id : null, type, 0);
+    if (!selected) return;
+    const tree = selected.children ?? [];
+    const active = selectedInnerId ? findInnerElement(tree, selectedInnerId) : null;
+    if (active?.type === "container") insertInnerElement(active.id, type);
+    else if (active?.type === "columns") insertInnerElement(active.id, type, 0);
+    else if (active && selectedInnerId) {
+      const parent = findInnerParent(tree, selectedInnerId);
+      insertInnerElement(parent?.parentId ?? null, type, parent?.columnIndex ?? 0);
+    } else insertInnerElement(null, type);
+  }
+
+  function findInnerParent(nodes: InnerElement[], id: string, parentId: string | null = null, columnIndex = 0): { parentId: string | null; columnIndex: number } | null {
+    for (const node of nodes) {
+      if (node.id === id) return { parentId, columnIndex };
+      const inChildren = findInnerParent(node.children ?? [], id, node.type === "container" ? node.id : parentId, columnIndex);
+      if (inChildren) return inChildren;
+      for (let index = 0; index < (node.columns ?? []).length; index++) {
+        const inColumn = findInnerParent(node.columns![index], id, node.id, index);
+        if (inColumn) return inColumn;
+      }
+    }
+    return null;
   }
 
   function findInnerElement(nodes: InnerElement[], id: string): InnerElement | null {
