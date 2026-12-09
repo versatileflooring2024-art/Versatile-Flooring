@@ -120,6 +120,11 @@ const blockNames: Record<BlockType, string> = {
   features: "Feature cards",
   faq: "FAQ section",
   testimonial: "Customer testimonial",
+  spacer: "Spacer",
+  divider: "Divider",
+  button: "Button",
+  gallery: "Image gallery",
+  list: "Bullet list",
 };
 
 function makeBlock(type: BlockType): PageBlock {
