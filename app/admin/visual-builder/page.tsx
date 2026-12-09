@@ -525,7 +525,7 @@ export default function VisualBuilderPage() {
     setSaved(false); setSaveMessage("Unsaved changes");
   }
 
-  function moveInnerElement(dragId: string, targetId: string, position: "before" | "after" | "inside" = "before") {
+  function moveInnerElement(dragId: string, targetId: string, position: "before" | "after" | "inside" | "column-0" | "column-1" = "before") {
     if (!selected || dragId === targetId) return;
     const currentTree = selected.children ?? [];
     const moving = findInnerElement(currentTree, dragId);
@@ -541,6 +541,13 @@ export default function VisualBuilderPage() {
       if (containerIndex >= 0) {
         return nodes.map((node, index) => index === containerIndex
           ? { ...node, children: [...(node.children ?? []), moving] }
+          : node);
+      }
+      const columnTarget = position === "column-0" || position === "column-1" ? nodes.findIndex(node => node.id === targetId && node.type === "columns") : -1;
+      if (columnTarget >= 0) {
+        const columnIndex = position === "column-1" ? 1 : 0;
+        return nodes.map((node, index) => index === columnTarget
+          ? { ...node, columns: (node.columns ?? [[], []]).map((column, index) => index === columnIndex ? [...column, moving] : column) }
           : node);
       }
       const columnsIndex = position === "inside" ? nodes.findIndex(node => node.id === targetId && node.type === "columns") : -1;
@@ -851,45 +858,64 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function flattenInnerElements(nodes: InnerElement[], depth = 0): { child: InnerElement; depth: number }[] {
   return nodes.flatMap(child => [{ child, depth }, ...flattenInnerElements(child.children ?? [], depth + 1), ...(child.columns ?? []).flatMap(column => flattenInnerElements(column, depth + 1))]);
 }
-function InnerElementPreview({ element, selectedId, onSelect, onMove }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void; onMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside") => void }) {
+function InnerElementPreview({ element, selectedId, onSelect, onMove }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void; onMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1") => void }) {
   const active = selectedId === element.id;
-  const frame = `rounded-lg border p-3 text-[#202723] ${active ? "border-[#78917f] ring-2 ring-[#78917f]/30" : "border-current/15"}`;
-  const drop = (position: "before" | "after" | "inside") => ({
-    onDragOver: (event: DragEvent<HTMLDivElement>) => {
-      if (!event.dataTransfer.types.includes("text/inner-element")) return;
-      event.preventDefault();
-      event.stopPropagation();
-      event.dataTransfer.dropEffect = "move";
-    },
-    onDrop: (event: React.DragEvent<HTMLDivElement>) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const dragId = event.dataTransfer.getData("text/inner-element");
-      if (dragId && dragId !== element.id) onMove(dragId, element.id, position);
-    },
-  });
-  const handleDragStart = (event: DragEvent<HTMLButtonElement>) => {
+  const [dropPosition, setDropPosition] = useState<"before" | "after" | "inside" | null>(null);
+  const handleDragStart = (event: DragEvent<HTMLDivElement>) => {
     event.stopPropagation();
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/inner-element", element.id);
+    event.dataTransfer.setData("text/plain", element.id);
   };
-  return <div className="relative">
-    <div {...drop("before")} className="h-3 -mb-1 flex items-center" aria-label="Drop above"><div className="h-1 w-full rounded-full bg-transparent hover:bg-[#78917f]" /></div>
-    <div onClick={event => { event.stopPropagation(); onSelect(element.id); }} className={`${frame} cursor-pointer`} style={{background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8, textAlign:element.textAlign ?? "left",fontSize:element.fontSize ?? (element.type === "heading" ? 24 : 14),fontWeight:element.fontWeight ?? "normal",alignSelf:element.alignSelf === "start" ? "flex-start" : element.alignSelf === "end" ? "flex-end" : element.alignSelf === "center" ? "center" : element.alignSelf === "stretch" ? "stretch" : "auto",width:element.width === "full" ? "100%" : element.width === "half" ? "50%" : element.width === "third" ? "33.333%" : undefined,marginTop:element.marginTop ?? 0,marginBottom:element.marginBottom ?? 0}}>
-      <div className="mb-2 flex items-center gap-2 text-[9px] font-bold uppercase tracking-wide text-[#78917f]">
-        <button type="button" draggable onDragStart={handleDragStart} onClick={event => event.stopPropagation()} className="cursor-grab rounded border border-[#dce6df] bg-white px-2 py-1 text-[10px] text-[#263b32] active:cursor-grabbing" title="Drag this element to reorder">⠿ Drag</button>
-        <span>{element.type}{active ? " · selected" : ""}</span>
-      </div>
-      {element.type === "heading" ? <h3 className="font-semibold" style={{fontSize:element.fontSize ?? 24,fontWeight:element.fontWeight ?? "semibold"}}>{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line" style={{fontSize:element.fontSize ?? 14,fontWeight:element.fontWeight ?? "normal"}}>{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg border border-current/20 px-4 py-2 font-semibold" style={{background:element.backgroundColor ?? "#263b32",color:element.textColor ?? "#ffffff"}}>{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300" style={{display:"flex",flexDirection:element.direction ?? "column",justifyContent:element.justify === "between" ? "space-between" : element.justify ?? "flex-start",alignItems:element.alignItems ?? "stretch",gap:element.gap ?? 12,padding:element.padding ?? 12,minHeight:64,background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left"}}>
-        <div className="text-xs font-semibold">{element.content}</div>
-        <div {...drop("inside")} className="rounded border border-dashed border-[#9bad9f] px-3 py-2 text-center text-[9px] text-gray-500">Drop here to add to this container</div>
-        {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}
-      </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} className="min-h-16 rounded border border-dashed border-gray-300 p-2"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1}</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}</div>)}</div>}
-    </div>
-    <div {...drop("after")} className="h-3 -mt-1 flex items-center" aria-label="Drop below"><div className="h-1 w-full rounded-full bg-transparent hover:bg-[#78917f]" /></div>
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!event.dataTransfer.types.includes("text/inner-element")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.dataTransfer.dropEffect = "move";
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientY - rect.top) / Math.max(rect.height, 1);
+    setDropPosition((element.type === "container" || element.type === "columns") && ratio > 0.25 && ratio < 0.75 ? "inside" : ratio < 0.5 ? "before" : "after");
+  };
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const dragId = event.dataTransfer.getData("text/inner-element") || event.dataTransfer.getData("text/plain");
+    if (dragId && dragId !== element.id) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const ratio = (event.clientY - rect.top) / Math.max(rect.height, 1);
+      const position = (element.type === "container" || element.type === "columns") && ratio > 0.25 && ratio < 0.75 ? "inside" : ratio < 0.5 ? "before" : "after";
+      onMove(dragId, element.id, position);
+    }
+    setDropPosition(null);
+  };
+  const handleColumnDrop = (event: DragEvent<HTMLDivElement>, index: number) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const dragId = event.dataTransfer.getData("text/inner-element") || event.dataTransfer.getData("text/plain");
+    if (dragId && dragId !== element.id) onMove(dragId, element.id, index === 0 ? "column-0" : "column-1");
+    setDropPosition(null);
+  };
+  const cardClass = "relative rounded-lg border p-3 text-[#202723] transition cursor-grab active:cursor-grabbing " + (active ? "border-[#78917f] ring-2 ring-[#78917f]/30 " : "border-current/15 ") + (dropPosition === "before" ? "border-t-4 border-t-[#78917f] " : "") + (dropPosition === "after" ? "border-b-4 border-b-[#78917f] " : "") + (dropPosition === "inside" ? "bg-[#edf5ef] ring-2 ring-inset ring-[#78917f]" : "");
+  return <div
+    draggable
+    onDragStart={handleDragStart}
+    onDragOver={handleDragOver}
+    onDrop={handleDrop}
+    onDragEnd={() => setDropPosition(null)}
+    onClick={event => { event.stopPropagation(); onSelect(element.id); }}
+    className={cardClass}
+    style={{background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:dropPosition ? "#78917f" : element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left",fontSize:element.fontSize ?? (element.type === "heading" ? 24 : 14),fontWeight:element.fontWeight ?? "normal",alignSelf:element.alignSelf === "start" ? "flex-start" : element.alignSelf === "end" ? "flex-end" : element.alignSelf === "center" ? "center" : element.alignSelf === "stretch" ? "stretch" : "auto",width:element.width === "full" ? "100%" : element.width === "half" ? "50%" : element.width === "third" ? "33.333%" : undefined,marginTop:element.marginTop ?? 0,marginBottom:element.marginBottom ?? 0}}
+  >
+    <div className="mb-2 flex items-center gap-2 text-[9px] font-bold uppercase tracking-wide text-[#78917f]"><span className="rounded border border-[#dce6df] bg-white px-2 py-1 text-[10px] text-[#263b32]">⠿ Drag anywhere</span><span>{element.type}{active ? " · selected" : ""}</span></div>
+    {element.type === "heading" ? <h3 className="font-semibold" style={{fontSize:element.fontSize ?? 24,fontWeight:element.fontWeight ?? "semibold"}}>{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line" style={{fontSize:element.fontSize ?? 14,fontWeight:element.fontWeight ?? "normal"}}>{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} draggable={false} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg border border-current/20 px-4 py-2 font-semibold" style={{background:element.backgroundColor ?? "#263b32",color:element.textColor ?? "#ffffff"}}>{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300" style={{display:"flex",flexDirection:element.direction ?? "column",justifyContent:element.justify === "between" ? "space-between" : element.justify ?? "flex-start",alignItems:element.alignItems ?? "stretch",gap:element.gap ?? 12,padding:element.padding ?? 12,minHeight:72,background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left"}}>
+      <div className="text-xs font-semibold">{element.content}</div>
+      {(element.children ?? []).length === 0 && <div className="rounded border border-dashed border-[#9bad9f] px-3 py-4 text-center text-[10px] text-gray-500">Drop an element anywhere in this container</div>}
+      {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}
+    </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} onDragOver={event => { if (event.dataTransfer.types.includes("text/inner-element")) { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "move"; } }} onDrop={event => handleColumnDrop(event,index)} className="min-h-20 rounded border border-dashed border-gray-300 p-2 transition hover:border-[#78917f] hover:bg-[#f5f8f5]"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1} · drop here</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}{column.length === 0 && <div className="py-4 text-center text-[10px] text-gray-400">Drop element here</div>}</div>)}</div>}
+    {dropPosition === "inside" && <div className="pointer-events-none absolute inset-x-3 bottom-2 rounded bg-[#263b32] px-2 py-1 text-center text-[9px] font-semibold text-white">Drop inside {element.type}</div>}
   </div>;
 }
-function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelect, onInnerMove }: { block: PageBlock; selected: boolean; onSelect: () => void; selectedInnerId: string | null; onInnerSelect: (id: string) => void; onInnerMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside") => void }) {
+function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelect, onInnerMove }: { block: PageBlock; selected: boolean; onSelect: () => void; selectedInnerId: string | null; onInnerSelect: (id: string) => void; onInnerMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1") => void }) {
   const base = "relative cursor-pointer outline outline-2 outline-offset-[-2px] transition";
   const selection = selected ? "outline-[#78917f]" : "outline-transparent hover:outline-[#b6c6ba]";
   const alignment = block.align === "center" ? "mx-auto text-center" : "text-left";
