@@ -527,20 +527,24 @@ export default function VisualBuilderPage() {
     recordHistory();
     const detached = removeFromTree(currentTree, dragId);
     const insert = (nodes: InnerElement[]): InnerElement[] => {
+      // Dropping directly on a container nests the element inside it.
+      const containerIndex = nodes.findIndex(node => node.id === targetId && node.type === "container");
+      if (containerIndex >= 0) {
+        return nodes.map((node, index) => index === containerIndex
+          ? { ...node, children: [...(node.children ?? []), moving] }
+          : node);
+      }
       const targetIndex = nodes.findIndex(node => node.id === targetId);
       if (targetIndex >= 0) {
         const next = [...nodes];
         next.splice(targetIndex, 0, moving);
         return next;
       }
-      return nodes.map(node => {
-        if (node.id === targetId && node.type === "container") return { ...node, children: [...(node.children ?? []), moving] };
-        return {
-          ...node,
-          children: node.children ? insert(node.children) : node.children,
-          columns: node.columns ? node.columns.map(column => insert(column)) : node.columns,
-        };
-      });
+      return nodes.map(node => ({
+        ...node,
+        children: node.children ? insert(node.children) : node.children,
+        columns: node.columns ? node.columns.map(column => insert(column)) : node.columns,
+      }));
     };
     setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: insert(detached) } : block));
     setSelectedInnerId(dragId); setSaved(false); setSaveMessage("Unsaved changes");
