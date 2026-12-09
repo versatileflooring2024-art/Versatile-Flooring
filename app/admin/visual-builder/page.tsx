@@ -530,7 +530,7 @@ export default function VisualBuilderPage() {
     const target = findInnerElement(currentTree, targetId);
     if (!moving || !target) return;
     // Prevent moving a container into itself or one of its descendants.
-    if (moving.type === "container" && findInnerElement(moving.children ?? [], targetId)) return;
+    if (findInnerElement([...(moving.children ?? []), ...(moving.columns ?? []).flat()], targetId)) return;
     recordHistory();
     const detached = removeFromTree(currentTree, dragId);
     const insert = (nodes: InnerElement[]): InnerElement[] => {
