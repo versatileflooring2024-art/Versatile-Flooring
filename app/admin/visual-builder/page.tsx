@@ -39,6 +39,7 @@ type PageBlock = {
   contentWidth?: "narrow" | "normal" | "wide";
   buttonBackground?: string;
   buttonColor?: string;
+  imageUrls?: string;
 };
 
 const STORAGE_KEY = "vf-visual-builder-draft-v1";
@@ -271,7 +272,8 @@ export default function VisualBuilderPage() {
     next.splice(to, 0, moving);
     setBlocks(next);
     setSelectedId(dragId);
-    setSaved(false);\n    setSaveMessage("Unsaved changes");
+    setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
