@@ -469,9 +469,9 @@ export default function VisualBuilderPage() {
           columns: node.columns ? node.columns.map(column => appendToColumn(column, parentId, columnIndex, element)) : node.columns });
   }
 
-  function addInnerElementToColumn(columnIndex: number) {
+  function addInnerElementToColumn(columnIndex: number, type: InnerElementType = "text") {
     if (!selected || !selectedInnerId) return;
-    const element = makeInnerElement("text");
+    const element = makeInnerElement(type);
     recordHistory();
     setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: appendToColumn(block.children ?? [], selectedInnerId, columnIndex, element) } : block));
     setSelectedInnerId(element.id); setSaved(false); setSaveMessage("Unsaved changes");
@@ -482,18 +482,6 @@ export default function VisualBuilderPage() {
     recordHistory();
     setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: patchTree(block.children ?? [], id, patch) } : block));
     setSaved(false); setSaveMessage("Unsaved changes");
-  }
-
-  function reorderTree(nodes: InnerElement[], dragId: string, targetId: string): InnerElement[] {
-    const from = nodes.findIndex(node => node.id === dragId);
-    const to = nodes.findIndex(node => node.id === targetId);
-    if (from >= 0 && to >= 0) {
-      const next = [...nodes]; const [moving] = next.splice(from, 1); next.splice(to, 0, moving); return next;
-    }
-    return nodes.map(node => ({ ...node,
-      children: node.children ? reorderTree(node.children, dragId, targetId) : node.children,
-      columns: node.columns ? node.columns.map(column => reorderTree(column, dragId, targetId)) : node.columns,
-    }));
   }
 
   function moveInnerElement(dragId: string, targetId: string) {
@@ -737,7 +725,7 @@ export default function VisualBuilderPage() {
         <aside className="flex w-full max-h-[40vh] shrink-0 flex-col border-t border-gray-200 bg-white xl:w-[290px] xl:max-h-none xl:border-l xl:border-t-0">
           <div className="border-b border-gray-100 px-4 py-4"><div className="text-xs font-bold">Edit section</div><div className="mt-1 text-[10px] text-gray-400">{selected ? blockNames[selected.type] : "Choose a section"}</div></div>
           {selected ? <div className="flex-1 space-y-5 overflow-y-auto p-4">
-            <div className="rounded-xl border border-[#dce6df] bg-[#f6f9f6] p-3"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#526b5a]">Add inside this section</div><div className="grid grid-cols-2 gap-2">{(["heading","text","image","button","container","columns"] as InnerElementType[]).map(type => <button key={type} onClick={() => addInnerElement(type)} className="rounded-lg border border-[#dce6df] bg-white px-2 py-2 text-[11px] font-medium capitalize hover:bg-[#edf4ef]">+ {type}</button>)}</div><p className="mt-2 text-[10px] text-gray-500">Add independent content elements without creating another page section.</p></div>{(() => { const active = selectedInnerId ? findInnerElement(selected.children ?? [], selectedInnerId) : null; return active?.type === "columns" ? <div className="grid grid-cols-2 gap-2"><button onClick={() => addInnerElementToColumn(0)} className="rounded-lg border border-[#dce6df] bg-white px-2 py-2 text-[10px]">+ Text in column 1</button><button onClick={() => addInnerElementToColumn(1)} className="rounded-lg border border-[#dce6df] bg-white px-2 py-2 text-[10px]">+ Text in column 2</button></div> : null; })()}
+            <div className="rounded-xl border border-[#dce6df] bg-[#f6f9f6] p-3"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#526b5a]">Add inside this section</div><div className="grid grid-cols-2 gap-2">{(["heading","text","image","button","container","columns"] as InnerElementType[]).map(type => <button key={type} onClick={() => addInnerElement(type)} className="rounded-lg border border-[#dce6df] bg-white px-2 py-2 text-[11px] font-medium capitalize hover:bg-[#edf4ef]">+ {type}</button>)}</div><p className="mt-2 text-[10px] text-gray-500">Add independent content elements without creating another page section.</p></div>{(() => { const active = selectedInnerId ? findInnerElement(selected.children ?? [], selectedInnerId) : null; return active?.type === "columns" ? <div className="space-y-2 rounded-lg border border-[#dce6df] p-2"><div className="text-[10px] font-semibold text-gray-500">Add to selected columns</div>{[0,1].map(columnIndex => <div key={columnIndex}><div className="mb-1 text-[10px] font-bold">Column {columnIndex+1}</div><div className="flex flex-wrap gap-1">{(["heading","text","image","button","container"] as InnerElementType[]).map(type => <button key={type} onClick={() => addInnerElementToColumn(columnIndex,type)} className="rounded border border-[#dce6df] bg-white px-2 py-1 text-[9px] capitalize">+ {type}</button>)}</div></div>)}</div> : null; })()}
             {flattenInnerElements(selected.children ?? []).map(({ child, depth }) => <div key={child.id} style={{ marginLeft: Math.min(depth * 10, 30) }} className={`rounded-xl border p-3 ${selectedInnerId === child.id ? "border-[#78917f] bg-[#f6f9f6]" : "border-gray-200"}`}><button onClick={() => setSelectedInnerId(child.id)} className="mb-2 flex w-full items-center justify-between text-left text-xs font-semibold capitalize">{child.type}<span className="text-[10px] text-gray-400">Select element</span></button><Field label="Content"><textarea rows={2} value={child.content} onChange={e => changeInnerElement(child.id,{content:e.target.value})} className="editor-input" /></Field>{child.type === "image" && <Field label="Image URL"><input value={child.imageUrl ?? ""} onChange={e => changeInnerElement(child.id,{imageUrl:e.target.value})} className="editor-input" placeholder="https://..." /></Field>}{child.type === "button" && <Field label="Button link"><input value={child.link ?? ""} onChange={e => changeInnerElement(child.id,{link:e.target.value})} className="editor-input" placeholder="/get-quote" /></Field>}<button onClick={() => removeInnerElement(child.id)} className="mt-2 text-[10px] font-semibold text-red-600">Remove element</button></div>)}
             <Field label="Heading"><input value={selected.title} onChange={(e) => changeBlock(selected.id, { title: e.target.value })} className="editor-input" /></Field>
             <Field label="Text"><textarea rows={5} value={selected.body} onChange={(e) => changeBlock(selected.id, { body: e.target.value })} className="editor-input resize-y" /></Field>
