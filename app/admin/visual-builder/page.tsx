@@ -42,12 +42,17 @@ const editablePages = [
   { path: "/", name: "Homepage" },
   { path: "/vinyl-flooring", name: "Vinyl Flooring" },
   { path: "/engineered-flooring", name: "Engineered Flooring" },
+  { path: "/engineered-wood", name: "Engineered Wood" },
   { path: "/laminate", name: "Laminate Flooring" },
-  { path: "/hardwood", name: "Hardwood Flooring" },
+  { path: "/solid-wood", name: "Solid Wood Flooring" },
+  { path: "/vinyl", name: "Vinyl Collection" },
   { path: "/installation", name: "Installation" },
   { path: "/about-us", name: "About Us" },
   { path: "/contact-us", name: "Contact Us" },
-  { path: "/get-quote", name: "Get a Quote" },
+  { path: "/request-call-back", name: "Request a Call Back" },
+  { path: "/trade-registration", name: "Trade Registration" },
+  { path: "/trade-discounts", name: "Trade Discounts" },
+  { path: "/sale", name: "Sale" },
 ];
 const starterBlocks: PageBlock[] = [
   {
