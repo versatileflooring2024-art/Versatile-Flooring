@@ -335,9 +335,19 @@ export default function VisualBuilderPage() {
         if (raw) {
           const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
           if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
-            setBlocks(parsed.blocks);
-            setSelectedId(parsed.blocks[0].id);
-            setSaveMessage("Restored draft from this browser");
+            const isOldSharedStarter = parsed.blocks.length === starterBlocks.length &&
+              parsed.blocks.every((block, index) =>
+                block.id === starterBlocks[index].id &&
+                block.title === starterBlocks[index].title &&
+                block.body === starterBlocks[index].body
+              );
+            if (!isOldSharedStarter) {
+              setBlocks(parsed.blocks);
+              setSelectedId(parsed.blocks[0].id);
+              setSaveMessage("Restored draft from this browser");
+            } else {
+              setSaveMessage("Loaded page-specific starting layout");
+            }
           }
           if (parsed.pageName) setPageName(parsed.pageName);
         }
