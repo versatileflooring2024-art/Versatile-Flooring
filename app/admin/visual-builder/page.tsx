@@ -131,6 +131,11 @@ function makeBlock(type: BlockType): PageBlock {
     features: { title: "The Versatile difference", body: "Professional advice, great selection and dependable installation.", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
     faq: { title: "Frequently asked questions", body: "How do I choose the right flooring? Our team can help you compare durability, style, maintenance and budget.", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "normal" },
     testimonial: { title: "A great experience from start to finish", body: "The team made choosing our new floors easy. The installation was professional and the finished result looks fantastic.", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "normal" },
+    spacer: { title: "Spacer", body: "48", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 32, contentWidth: "wide" },
+    divider: { title: "Section divider", body: "", background: "#ffffff", textColor: "#d1d5db", align: "left", paddingY: 24, contentWidth: "wide" },
+    button: { title: "Call to action", body: "Speak with our flooring team.", buttonText: "Get a free estimate", buttonUrl: "/get-quote", background: "#ffffff", textColor: "#202723", align: "center", paddingY: 32, contentWidth: "normal", buttonBackground: "#263b32", buttonColor: "#ffffff" },
+    gallery: { title: "Our flooring inspiration", body: "A selection of beautiful flooring ideas.", imageUrls: "", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
+    list: { title: "Why homeowners choose us", body: "Wide selection of flooring options\nProfessional installation\nHelpful expert advice\nFree in-home estimates", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 48, contentWidth: "normal" },
   };
   return { id, type, ...defaults[type] };
 }
@@ -147,7 +152,8 @@ export default function VisualBuilderPage() {
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
   const [pagePath, setPagePath] = useState("/vinyl-flooring");
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
-  const [loaded, setLoaded] = useState(false);\n  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [draggedId, setDraggedId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -254,7 +260,11 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
-  function moveBlockTo(dragId: string, targetId: string) {\n    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);\n    const to = blocks.findIndex((item) => item.id === targetId);\n    if (from < 0 || to < 0) return;\n    recordHistory();\n    const next = [...blocks];\n    const [moving] = next.splice(from, 1);\n    next.splice(to, 0, moving);\n    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");\n  }\n\n  function moveBlock(id: string, direction: -1 | 1) {
+  function moveBlockTo(dragId: string, targetId: string) {
+    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);\n    const to = blocks.findIndex((item) => item.id === targetId);\n    if (from < 0 || to < 0) return;\n    recordHistory();\n    const next = [...blocks];\n    const [moving] = next.splice(from, 1);\n    next.splice(to, 0, moving);\n    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
+  }
+
+  function moveBlock(id: string, direction: -1 | 1) {
     const index = blocks.findIndex((block) => block.id === id);
     const target = index + direction;
     if (index < 0 || target < 0 || target >= blocks.length) return;
@@ -437,7 +447,8 @@ export default function VisualBuilderPage() {
           {selected ? <div className="flex-1 space-y-5 overflow-y-auto p-4">
             <Field label="Heading"><input value={selected.title} onChange={(e) => changeBlock(selected.id, { title: e.target.value })} className="editor-input" /></Field>
             <Field label="Text"><textarea rows={5} value={selected.body} onChange={(e) => changeBlock(selected.id, { body: e.target.value })} className="editor-input resize-y" /></Field>
-            {selected.type === "image" && <Field label="Image URL"><input value={selected.imageUrl ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrl: e.target.value })} className="editor-input" placeholder="https://…" /></Field>}\n            {selected.type === "gallery" && <Field label="Gallery image URLs (one per line)"><textarea rows={5} value={selected.imageUrls ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrls: e.target.value })} className="editor-input resize-y" placeholder="https://image-one.jpg\\nhttps://image-two.jpg" /></Field>}
+            {selected.type === "image" && <Field label="Image URL"><input value={selected.imageUrl ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrl: e.target.value })} className="editor-input" placeholder="https://…" /></Field>}
+            {selected.type === "gallery" && <Field label="Gallery image URLs (one per line)"><textarea rows={5} value={selected.imageUrls ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrls: e.target.value })} className="editor-input resize-y" placeholder="https://image-one.jpg\\nhttps://image-two.jpg" /></Field>}
             {(selected.type === "hero" || selected.type === "cta" || selected.type === "button") && <>
               <Field label="Button label"><input value={selected.buttonText ?? ""} onChange={(e) => changeBlock(selected.id, { buttonText: e.target.value })} className="editor-input" /></Field>
               <Field label="Button link"><input value={selected.buttonUrl ?? ""} onChange={(e) => changeBlock(selected.id, { buttonUrl: e.target.value })} className="editor-input" /></Field>
@@ -476,12 +487,15 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
   return <section onClick={onSelect} className={`${base} px-7 sm:px-12`} style={{ background: block.background, color: block.textColor, paddingTop: spacing, paddingBottom: spacing }}>
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
     <div className={`${contentWidth} ${alignment}`}>
-      {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}\n      {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}\n      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
+      {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}
+      {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}\n      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
       <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
       <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
       {block.type === "features" && <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">{["Quality flooring options", "Helpful expert guidance", "Professional installation"].map((item) => <div key={item} className="rounded-xl border border-current/10 bg-white/60 p-4 text-xs font-semibold text-[#263b32]">{item}</div>)}</div>}
       {block.type === "faq" && <div className="mt-7 rounded-xl border border-current/15 bg-white/70 p-5 text-left"><div className="text-[10px] font-bold uppercase tracking-wider opacity-60">Question & answer</div><p className="mt-2 text-sm leading-7">{block.body}</p></div>}
-      {block.type === "list" && <ul className="mx-auto mt-6 max-w-2xl space-y-3 text-left">{block.body.split("\\n").filter(Boolean).map((item, index) => <li key={`${index}-${item}`} className="flex items-start gap-3 rounded-lg border border-current/10 bg-white/60 p-3 text-sm"><span className="mt-0.5 font-bold text-[#78917f]">✓</span><span>{item}</span></li>)}</ul>}\n      {block.type === "gallery" && <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">{(block.imageUrls ?? "").split("\\n").map((url) => url.trim()).filter((url) => /^https:\\/\\//i.test(url)).slice(0, 9).map((url) => <img key={url} src={url} alt={block.title} className="h-36 w-full rounded-xl object-cover" />)}</div>}\n      {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
+      {block.type === "list" && <ul className="mx-auto mt-6 max-w-2xl space-y-3 text-left">{block.body.split("\\n").filter(Boolean).map((item, index) => <li key={`${index}-${item}`} className="flex items-start gap-3 rounded-lg border border-current/10 bg-white/60 p-3 text-sm"><span className="mt-0.5 font-bold text-[#78917f]">✓</span><span>{item}</span></li>)}</ul>}
+      {block.type === "gallery" && <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">{(block.imageUrls ?? "").split("\\n").map((url) => url.trim()).filter((url) => /^https:\\/\\//i.test(url)).slice(0, 9).map((url) => <img key={url} src={url} alt={block.title} className="h-36 w-full rounded-xl object-cover" />)}</div>}
+      {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
       {block.type === "image" && <img src={block.imageUrl} alt={block.title} className="mt-7 max-h-[330px] w-full rounded-xl object-cover" />}
       {(block.type === "hero" || block.type === "cta" || block.type === "button") && <span className="mt-7 inline-flex rounded-md px-5 py-3 text-xs font-bold" style={{ background: block.buttonBackground ?? "#ffffff", color: block.buttonColor ?? "#263b32" }}>{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
     </div>
