@@ -537,13 +537,13 @@ export default function VisualBuilderPage() {
     const detached = removeFromTree(currentTree, dragId);
     const insert = (nodes: InnerElement[]): InnerElement[] => {
       // Drop on a container to nest; drop on a columns layout to add to its first column.
-      const containerIndex = nodes.findIndex(node => node.id === targetId && node.type === "container");
+      const containerIndex = position === "inside" ? nodes.findIndex(node => node.id === targetId && node.type === "container") : -1;
       if (containerIndex >= 0) {
         return nodes.map((node, index) => index === containerIndex
           ? { ...node, children: [...(node.children ?? []), moving] }
           : node);
       }
-      const columnsIndex = nodes.findIndex(node => node.id === targetId && node.type === "columns");
+      const columnsIndex = position === "inside" ? nodes.findIndex(node => node.id === targetId && node.type === "columns") : -1;
       if (columnsIndex >= 0) {
         return nodes.map((node, index) => index === columnsIndex
           ? { ...node, columns: (node.columns ?? [[], []]).map((column, index) => index === 0 ? [...column, moving] : column) }
