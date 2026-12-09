@@ -44,6 +44,7 @@ type PageBlock = {
   headingSize?: number;
   bodySize?: number;
   radius?: number;
+  children?: InnerElement[];
 };
 
 const STORAGE_KEY = "vf-visual-builder-draft-v1";
