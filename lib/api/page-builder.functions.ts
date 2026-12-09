@@ -16,6 +16,10 @@ const blockSchema = z.object({
   background: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   textColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   align: z.enum(["left", "center"]),
+  paddingY: z.number().int().min(32).max(144).optional(),
+  contentWidth: z.enum(["narrow", "normal", "wide"]).optional(),
+  buttonBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  buttonColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
 });
 
 const pageDraftSchema = z.object({
