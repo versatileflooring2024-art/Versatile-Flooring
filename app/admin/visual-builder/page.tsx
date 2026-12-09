@@ -23,7 +23,7 @@ import {
   Undo2,
 } from "lucide-react";
 
-type BlockType = "hero" | "text" | "image" | "cta" | "features";
+type BlockType = "hero" | "text" | "image" | "cta" | "features" | "faq" | "testimonial";
 type PageBlock = {
   id: string;
   type: BlockType;
@@ -103,6 +103,8 @@ const blockNames: Record<BlockType, string> = {
   image: "Image section",
   cta: "Call to action",
   features: "Feature cards",
+  faq: "FAQ section",
+  testimonial: "Customer testimonial",
 };
 
 function makeBlock(type: BlockType): PageBlock {
@@ -113,6 +115,8 @@ function makeBlock(type: BlockType): PageBlock {
     image: { title: "Show your flooring", body: "Add a short caption to support this image.", imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85", background: "#f5f4f0", textColor: "#202723", align: "left" },
     cta: { title: "Let's find your perfect floor", body: "Speak with our team about your project.", buttonText: "Book a free estimate", buttonUrl: "/get-quote", background: "#a83d2b", textColor: "#ffffff", align: "center" },
     features: { title: "The Versatile difference", body: "Professional advice, great selection and dependable installation.", background: "#f5f4f0", textColor: "#202723", align: "center" },
+    faq: { title: "Frequently asked questions", body: "How do I choose the right flooring? Our team can help you compare durability, style, maintenance and budget.", background: "#ffffff", textColor: "#202723", align: "left" },
+    testimonial: { title: "A great experience from start to finish", body: "The team made choosing our new floors easy. The installation was professional and the finished result looks fantastic.", background: "#f5f4f0", textColor: "#202723", align: "center" },
   };
   return { id, type, ...defaults[type] };
 }
@@ -448,6 +452,8 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
       <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
       <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
       {block.type === "features" && <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">{["Quality flooring options", "Helpful expert guidance", "Professional installation"].map((item) => <div key={item} className="rounded-xl border border-current/10 bg-white/60 p-4 text-xs font-semibold text-[#263b32]">{item}</div>)}</div>}
+      {block.type === "faq" && <div className="mt-7 rounded-xl border border-current/15 bg-white/70 p-5 text-left"><div className="text-[10px] font-bold uppercase tracking-wider opacity-60">Question & answer</div><p className="mt-2 text-sm leading-7">{block.body}</p></div>}
+      {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
       {block.type === "image" && <img src={block.imageUrl} alt={block.title} className="mt-7 max-h-[330px] w-full rounded-xl object-cover" />}
       {(block.type === "hero" || block.type === "cta") && <span className="mt-7 inline-flex rounded-md bg-white px-5 py-3 text-xs font-bold text-[#263b32]">{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
     </div>
