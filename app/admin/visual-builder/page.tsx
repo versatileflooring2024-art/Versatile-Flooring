@@ -23,7 +23,7 @@ import {
   Undo2,
 } from "lucide-react";
 
-type BlockType = "hero" | "text" | "image" | "cta" | "features" | "faq" | "testimonial";
+type BlockType = "hero" | "text" | "image" | "cta" | "features" | "faq" | "testimonial" | "spacer" | "divider" | "button" | "gallery" | "list";
 type PageBlock = {
   id: string;
   type: BlockType;
@@ -147,7 +147,7 @@ export default function VisualBuilderPage() {
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
   const [pagePath, setPagePath] = useState("/vinyl-flooring");
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false);\n  const [draggedId, setDraggedId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -254,7 +254,7 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
-  function moveBlock(id: string, direction: -1 | 1) {
+  function moveBlockTo(dragId: string, targetId: string) {\n    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);\n    const to = blocks.findIndex((item) => item.id === targetId);\n    if (from < 0 || to < 0) return;\n    recordHistory();\n    const next = [...blocks];\n    const [moving] = next.splice(from, 1);\n    next.splice(to, 0, moving);\n    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");\n  }\n\n  function moveBlock(id: string, direction: -1 | 1) {
     const index = blocks.findIndex((block) => block.id === id);
     const target = index + direction;
     if (index < 0 || target < 0 || target >= blocks.length) return;
@@ -398,7 +398,7 @@ export default function VisualBuilderPage() {
             {(Object.keys(blockNames) as BlockType[]).map((type) => <button key={type} onClick={() => addBlock(type)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs hover:bg-white"><span>{blockNames[type]}</span><Plus size={13} className="text-gray-400" /></button>)}
           </div>}
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
-            {blocks.map((block, index) => <div key={block.id} className={`group flex items-center gap-1 rounded-xl border p-1.5 ${selectedId === block.id ? "border-[#8da494] bg-[#f0f5f1]" : "border-transparent hover:bg-gray-50"}`}>
+            {blocks.map((block, index) => <div key={block.id} draggable onDragStart={() => setDraggedId(block.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => { if (draggedId) moveBlockTo(draggedId, block.id); setDraggedId(null); }} onDragEnd={() => setDraggedId(null)} className={`group flex cursor-grab items-center gap-1 rounded-xl border p-1.5 active:cursor-grabbing ${selectedId === block.id ? "border-[#8da494] bg-[#f0f5f1]" : "border-transparent hover:bg-gray-50"} ${draggedId === block.id ? "opacity-40" : ""}`}>
               <button onClick={() => setSelectedId(block.id)} className="flex min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm">{block.type === "image" ? <ImageIcon size={14} /> : block.type === "text" ? <Type size={14} /> : <LayoutTemplate size={14} />}</span>
                 <span className="min-w-0"><span className="block text-[11px] font-semibold">{blockNames[block.type]}</span><span className="block truncate text-[10px] text-gray-400">{block.title}</span></span>
@@ -437,15 +437,15 @@ export default function VisualBuilderPage() {
           {selected ? <div className="flex-1 space-y-5 overflow-y-auto p-4">
             <Field label="Heading"><input value={selected.title} onChange={(e) => changeBlock(selected.id, { title: e.target.value })} className="editor-input" /></Field>
             <Field label="Text"><textarea rows={5} value={selected.body} onChange={(e) => changeBlock(selected.id, { body: e.target.value })} className="editor-input resize-y" /></Field>
-            {selected.type === "image" && <Field label="Image URL"><input value={selected.imageUrl ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrl: e.target.value })} className="editor-input" placeholder="https://…" /></Field>}
-            {(selected.type === "hero" || selected.type === "cta") && <>
+            {selected.type === "image" && <Field label="Image URL"><input value={selected.imageUrl ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrl: e.target.value })} className="editor-input" placeholder="https://…" /></Field>}\n            {selected.type === "gallery" && <Field label="Gallery image URLs (one per line)"><textarea rows={5} value={selected.imageUrls ?? ""} onChange={(e) => changeBlock(selected.id, { imageUrls: e.target.value })} className="editor-input resize-y" placeholder="https://image-one.jpg\\nhttps://image-two.jpg" /></Field>}
+            {(selected.type === "hero" || selected.type === "cta" || selected.type === "button") && <>
               <Field label="Button label"><input value={selected.buttonText ?? ""} onChange={(e) => changeBlock(selected.id, { buttonText: e.target.value })} className="editor-input" /></Field>
               <Field label="Button link"><input value={selected.buttonUrl ?? ""} onChange={(e) => changeBlock(selected.id, { buttonUrl: e.target.value })} className="editor-input" /></Field>
             </>}
             <Field label="Text alignment"><div className="grid grid-cols-2 gap-2"><button onClick={() => changeBlock(selected.id, { align: "left" })} className={`rounded-lg border py-2 text-xs ${selected.align === "left" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Left</button><button onClick={() => changeBlock(selected.id, { align: "center" })} className={`rounded-lg border py-2 text-xs ${selected.align === "center" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Center</button></div></Field>
             <Field label="Section spacing"><input type="range" min="32" max="144" step="8" value={selected.paddingY ?? 64} onChange={(e) => changeBlock(selected.id, { paddingY: Number(e.target.value) })} className="w-full accent-[#617c6c]" /><div className="mt-1 text-[10px] text-gray-400">{selected.paddingY ?? 64}px vertical padding</div></Field>
             <Field label="Content width"><select value={selected.contentWidth ?? "normal"} onChange={(e) => changeBlock(selected.id, { contentWidth: e.target.value as PageBlock["contentWidth"] })} className="editor-input"><option value="narrow">Narrow — reading focused</option><option value="normal">Standard</option><option value="wide">Wide — full sections</option></select></Field>
-            {(selected.type === "hero" || selected.type === "cta") && <div className="grid grid-cols-2 gap-3"><Field label="Button background"><input type="color" value={selected.buttonBackground ?? "#ffffff"} onChange={(e) => changeBlock(selected.id, { buttonBackground: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field><Field label="Button text"><input type="color" value={selected.buttonColor ?? "#263b32"} onChange={(e) => changeBlock(selected.id, { buttonColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field></div>}
+            {(selected.type === "hero" || selected.type === "cta" || selected.type === "button") && <div className="grid grid-cols-2 gap-3"><Field label="Button background"><input type="color" value={selected.buttonBackground ?? "#ffffff"} onChange={(e) => changeBlock(selected.id, { buttonBackground: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field><Field label="Button text"><input type="color" value={selected.buttonColor ?? "#263b32"} onChange={(e) => changeBlock(selected.id, { buttonColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field></div>}
             <div className="grid grid-cols-2 gap-3">
               <Field label="Background"><input type="color" value={selected.background} onChange={(e) => changeBlock(selected.id, { background: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
               <Field label="Text colour"><input type="color" value={selected.textColor} onChange={(e) => changeBlock(selected.id, { textColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
@@ -476,14 +476,14 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
   return <section onClick={onSelect} className={`${base} px-7 sm:px-12`} style={{ background: block.background, color: block.textColor, paddingTop: spacing, paddingBottom: spacing }}>
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
     <div className={`${contentWidth} ${alignment}`}>
-      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
+      {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}\n      {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}\n      {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
       <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
       <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
       {block.type === "features" && <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">{["Quality flooring options", "Helpful expert guidance", "Professional installation"].map((item) => <div key={item} className="rounded-xl border border-current/10 bg-white/60 p-4 text-xs font-semibold text-[#263b32]">{item}</div>)}</div>}
       {block.type === "faq" && <div className="mt-7 rounded-xl border border-current/15 bg-white/70 p-5 text-left"><div className="text-[10px] font-bold uppercase tracking-wider opacity-60">Question & answer</div><p className="mt-2 text-sm leading-7">{block.body}</p></div>}
-      {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
+      {block.type === "list" && <ul className="mx-auto mt-6 max-w-2xl space-y-3 text-left">{block.body.split("\\n").filter(Boolean).map((item, index) => <li key={`${index}-${item}`} className="flex items-start gap-3 rounded-lg border border-current/10 bg-white/60 p-3 text-sm"><span className="mt-0.5 font-bold text-[#78917f]">✓</span><span>{item}</span></li>)}</ul>}\n      {block.type === "gallery" && <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">{(block.imageUrls ?? "").split("\\n").map((url) => url.trim()).filter((url) => /^https:\\/\\//i.test(url)).slice(0, 9).map((url) => <img key={url} src={url} alt={block.title} className="h-36 w-full rounded-xl object-cover" />)}</div>}\n      {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
       {block.type === "image" && <img src={block.imageUrl} alt={block.title} className="mt-7 max-h-[330px] w-full rounded-xl object-cover" />}
-      {(block.type === "hero" || block.type === "cta") && <span className="mt-7 inline-flex rounded-md px-5 py-3 text-xs font-bold" style={{ background: block.buttonBackground ?? "#ffffff", color: block.buttonColor ?? "#263b32" }}>{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
+      {(block.type === "hero" || block.type === "cta" || block.type === "button") && <span className="mt-7 inline-flex rounded-md px-5 py-3 text-xs font-bold" style={{ background: block.buttonBackground ?? "#ffffff", color: block.buttonColor ?? "#263b32" }}>{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
     </div>
   </section>;
 }
