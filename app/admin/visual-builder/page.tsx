@@ -524,7 +524,7 @@ export default function VisualBuilderPage() {
     setSaved(false); setSaveMessage("Unsaved changes");
   }
 
-  function moveInnerElement(dragId: string, targetId: string) {
+  function moveInnerElement(dragId: string, targetId: string, position: "before" | "after" = "before") {
     if (!selected || dragId === targetId) return;
     const currentTree = selected.children ?? [];
     const moving = findInnerElement(currentTree, dragId);
@@ -535,17 +535,23 @@ export default function VisualBuilderPage() {
     recordHistory();
     const detached = removeFromTree(currentTree, dragId);
     const insert = (nodes: InnerElement[]): InnerElement[] => {
-      // Dropping directly on a container nests the element inside it.
+      // Drop on a container to nest; drop on a columns layout to add to its first column.
       const containerIndex = nodes.findIndex(node => node.id === targetId && node.type === "container");
       if (containerIndex >= 0) {
         return nodes.map((node, index) => index === containerIndex
           ? { ...node, children: [...(node.children ?? []), moving] }
           : node);
       }
+      const columnsIndex = nodes.findIndex(node => node.id === targetId && node.type === "columns");
+      if (columnsIndex >= 0) {
+        return nodes.map((node, index) => index === columnsIndex
+          ? { ...node, columns: (node.columns ?? [[], []]).map((column, index) => index === 0 ? [...column, moving] : column) }
+          : node);
+      }
       const targetIndex = nodes.findIndex(node => node.id === targetId);
       if (targetIndex >= 0) {
         const next = [...nodes];
-        next.splice(targetIndex, 0, moving);
+        next.splice(targetIndex + (position === "after" ? 1 : 0), 0, moving);
         return next;
       }
       return nodes.map(node => ({
@@ -830,7 +836,7 @@ function flattenInnerElements(nodes: InnerElement[], depth = 0): { child: InnerE
 function InnerElementPreview({ element, selectedId, onSelect, onMove }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void; onMove: (dragId: string, targetId: string) => void }) {
   const active = selectedId === element.id;
   const frame = `rounded-lg border p-3 text-[#202723] ${active ? "border-[#78917f] ring-2 ring-[#78917f]/30" : "border-current/15"}`;
-  return <div draggable onDragStart={event => { event.stopPropagation(); event.dataTransfer.setData("text/inner-element", element.id); }} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); event.stopPropagation(); const dragId = event.dataTransfer.getData("text/inner-element"); if (dragId) onMove(dragId, element.id); }} onClick={event => { event.stopPropagation(); onSelect(element.id); }} className={`${frame} cursor-grab bg-white/80`}>
+  return <div draggable onDragStart={event => { event.stopPropagation(); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/inner-element", element.id); }} onDragOver={event => { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "move"; }} onDrop={event => { event.preventDefault(); event.stopPropagation(); const dragId = event.dataTransfer.getData("text/inner-element"); if (dragId) { const rect = event.currentTarget.getBoundingClientRect(); onMove(dragId, element.id, event.clientY > rect.top + rect.height / 2 ? "after" : "before"); } }} onClick={event => { event.stopPropagation(); onSelect(element.id); }} className={`${frame} cursor-grab bg-white/80`}>
     <div className="mb-2 text-[9px] font-bold uppercase tracking-wide text-[#78917f]">{element.type}{active ? " · selected" : ""}</div>
     {element.type === "heading" ? <h3 className="text-xl font-semibold">{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line text-sm">{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg bg-[#263b32] px-4 py-2 text-xs font-semibold text-white">{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300 p-3"><div className="mb-2 text-xs font-semibold">{element.content}</div><div className="space-y-2">{(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}</div></div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} className="min-h-16 rounded border border-dashed border-gray-300 p-2"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1}</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} />)}</div>)}</div>}
   </div>;
