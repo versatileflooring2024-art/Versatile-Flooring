@@ -670,6 +670,17 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
+  function restoreOriginalPage() {
+    const originalBlocks = getPageStarterBlocks(pagePath);
+    setBlocks(originalBlocks);
+    setSelectedId(originalBlocks[0]?.id ?? "");
+    setSelectedInnerId(null);
+    setHistory([]);
+    setRedoHistory([]);
+    setSaved(false);
+    setSaveMessage("Original page content restored — save draft to keep it");
+  }
+
   function saveDraft() {
     setSaved(false);
     setSaveMessage("Saving draft…");
@@ -707,6 +718,7 @@ export default function VisualBuilderPage() {
             <button onClick={() => setDevice("mobile")} className={`rounded-md p-1.5 ${device === "mobile" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Mobile"><Smartphone size={16} /></button>
           </div>
           <a href={pagePath} target="_blank" rel="noreferrer" className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 sm:flex"><Eye size={14} /> Live page</a>
+          <button onClick={restoreOriginalPage} className="ml-2 hidden items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium hover:bg-gray-50 md:flex" title="Reload the imported original page sections">Restore original</button>
           <button onClick={saveDraft} className="ml-2 flex items-center gap-1.5 rounded-lg bg-[#263b32] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14} /> Save draft</button>
         </div>
       </header>
