@@ -224,7 +224,7 @@ function getPageStarterBlocks(path: string): PageBlock[] {
     "/vinyl-flooring": [
       // Imported from the real /vinyl-flooring page component order and copy.
       make("promo-banner", { title: "Black Friday Sale upto 60% off", body: "Black Friday Sale upto 60% off", background: "#263b32", textColor: "#ffffff", align: "center", paddingY: 16 }),
-      make("image", { title: "Awards and local recognition", body: "Original award and accreditation artwork from the live page.", imageUrl: "/images/asw.webp", background: "#ffffff", paddingY: 28, contentWidth: "wide" }),
+      make("gallery", { title: "Awards and local recognition", body: "Original award and accreditation artwork from the live page.", imageUrls: "/images/asw.webp\n/images/aa.webp", background: "#ffffff", paddingY: 28, contentWidth: "wide" }),
       make("image", { title: "Vinyl flooring promotion", body: "Original promotional artwork used on the live page.", imageUrl: "/images/lplp.webp", background: "#ffffff", paddingY: 16, contentWidth: "wide" }),
       make("hero", { title: "Oakville's Five Star Flooring Company", body: "Call (289) 242-0798 now to book your no-obligation appointment.", buttonText: "Call Experts", buttonUrl: "tel:+12892420798", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 40 }),
       make("product-grid", { title: "Vinyl Flooring", body: "Explore our live vinyl flooring collection. Product cards on the original page are populated dynamically from the flooring catalogue.\nOrder Free Sample|Explore product samples and collection details.", background: "#ffffff", textColor: "#202723", align: "center", paddingY: 56, contentWidth: "wide" }),
