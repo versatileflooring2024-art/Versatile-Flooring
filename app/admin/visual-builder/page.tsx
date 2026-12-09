@@ -461,7 +461,7 @@ export default function VisualBuilderPage() {
             <span className="text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page structure</span>
             <button onClick={() => setShowAdd((value) => !value)} className="rounded-md p-1 text-gray-500 hover:bg-gray-100" title="Add section"><Plus size={17} /></button>
           </div>
-          {showAdd && <div className="mx-3 mb-2 rounded-xl border border-gray-200 bg-gray-50 p-2">
+          {showAdd && <div className="mx-3 mb-2 max-h-[24vh] overflow-y-auto overscroll-contain rounded-xl border border-gray-200 bg-gray-50 p-2 xl:max-h-[45vh]">
             <div className="mb-1 px-2 text-[10px] font-bold uppercase text-gray-400">Add a section</div>
             {(Object.keys(blockNames) as BlockType[]).map((type) => <button key={type} onClick={() => addBlock(type)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs hover:bg-white"><span>{blockNames[type]}</span><Plus size={13} className="text-gray-400" /></button>)}
           </div>}
