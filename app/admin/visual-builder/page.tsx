@@ -480,13 +480,55 @@ export default function VisualBuilderPage() {
     }));
   }
 
+  function insertAfterSelected(nodes: InnerElement[], selectedId: string, element: InnerElement): { nodes: InnerElement[]; inserted: boolean } {
+    const directIndex = nodes.findIndex(node => node.id === selectedId);
+    if (directIndex >= 0) {
+      const next = [...nodes];
+      next.splice(directIndex + 1, 0, element);
+      return { nodes: next, inserted: true };
+    }
+    let inserted = false;
+    const next = nodes.map(node => {
+      if (inserted) return node;
+      if (node.children) {
+        const result = insertAfterSelected(node.children, selectedId, element);
+        if (result.inserted) { inserted = true; return { ...node, children: result.nodes }; }
+      }
+      if (node.columns) {
+        const columns = node.columns.map(column => {
+          if (inserted) return column;
+          const result = insertAfterSelected(column, selectedId, element);
+          if (result.inserted) { inserted = true; return result.nodes; }
+          return column;
+        });
+        if (inserted) return { ...node, columns };
+      }
+      return node;
+    });
+    return { nodes: next, inserted };
+  }
+
   function addInnerElement(type: InnerElementType) {
     if (!selected) return;
     const element = makeInnerElement(type);
-    const parent = selectedInnerId ? findInnerElement(selected.children ?? [], selectedInnerId) : null;
-    const targetParent = parent?.type === "container" ? parent.id : null;
+    const tree = selected.children ?? [];
+    const active = selectedInnerId ? findInnerElement(tree, selectedInnerId) : null;
     recordHistory();
-    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: appendToTree(block.children ?? [], targetParent, element) } : block));
+    setBlocks(items => items.map(block => {
+      if (block.id !== selected.id) return block;
+      let children = block.children ?? [];
+      if (!active || !selectedInnerId) {
+        children = [...children, element];
+      } else if (active.type === "container") {
+        children = appendToTree(children, active.id, element);
+      } else if (active.type === "columns") {
+        children = appendToColumn(children, active.id, 0, element);
+      } else {
+        const result = insertAfterSelected(children, selectedInnerId, element);
+        children = result.inserted ? result.nodes : [...children, element];
+      }
+      return { ...block, children };
+    }));
     setSelectedInnerId(element.id); setSaved(false); setSaveMessage("Unsaved changes");
   }
 
