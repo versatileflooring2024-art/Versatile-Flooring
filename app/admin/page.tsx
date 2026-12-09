@@ -78,6 +78,12 @@ export default function AdminDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
+              href="/admin/visual-builder"
+              className="rounded border border-[#a9b9ad] bg-[#eef4ef] px-4 py-2.5 text-sm font-semibold text-[#263b32] hover:bg-[#e4eee6]"
+            >
+              Visual Page Builder
+            </Link>
+            <Link
               href="/admin/orders"
               className="rounded border border-gray-300 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-100"
             >
