@@ -14,6 +14,7 @@ import {
   LayoutTemplate,
   Monitor,
   Plus,
+  Redo2,
   Save,
   Smartphone,
   Tablet,
@@ -108,6 +109,8 @@ export default function VisualBuilderPage() {
   const [saveMessage, setSaveMessage] = useState("");
   const [showAdd, setShowAdd] = useState(false);
   const [history, setHistory] = useState<PageBlock[][]>([]);
+  const [redoHistory, setRedoHistory] = useState<PageBlock[][]>([]);
+  const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
   const [loaded, setLoaded] = useState(false);
 
@@ -149,8 +152,44 @@ export default function VisualBuilderPage() {
 
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const typing = tag === "input" || tag === "textarea" || target?.isContentEditable;
+      if (typing) return;
+      const mod = event.ctrlKey || event.metaKey;
+      if (mod && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        void saveDraft();
+      } else if (mod && event.key.toLowerCase() === "z" && event.shiftKey) {
+        event.preventDefault();
+        redo();
+      } else if (mod && event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        undo();
+      } else if (mod && event.key.toLowerCase() === "c") {
+        event.preventDefault();
+        copySelected();
+      } else if (mod && event.key.toLowerCase() === "v") {
+        event.preventDefault();
+        pasteCopied();
+      } else if ((event.key === "Delete" || event.key === "Backspace") && selected) {
+        event.preventDefault();
+        removeBlock(selected.id);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  function recordHistory() {
+    setHistory((items) => [...items.slice(-49), blocks]);
+    setRedoHistory([]);
+  }
+
   function changeBlock(id: string, patch: Partial<PageBlock>) {
-    setHistory((items) => [...items.slice(-19), blocks]);
+    recordHistory();
     setBlocks((items) => items.map((block) => block.id === id ? { ...block, ...patch } : block));
     setSaved(false);
     setSaveMessage("Unsaved changes");
@@ -158,7 +197,7 @@ export default function VisualBuilderPage() {
 
   function addBlock(type: BlockType) {
     const block = makeBlock(type);
-    setHistory((items) => [...items.slice(-19), blocks]);
+    recordHistory();
     setBlocks((items) => [...items, block]);
     setSelectedId(block.id);
     setShowAdd(false);
@@ -170,7 +209,7 @@ export default function VisualBuilderPage() {
     const index = blocks.findIndex((block) => block.id === id);
     const target = index + direction;
     if (index < 0 || target < 0 || target >= blocks.length) return;
-    setHistory((items) => [...items.slice(-19), blocks]);
+    recordHistory();
     const next = [...blocks];
     [next[index], next[target]] = [next[target], next[index]];
     setBlocks(next);
@@ -180,7 +219,7 @@ export default function VisualBuilderPage() {
 
   function removeBlock(id: string) {
     if (blocks.length === 1) return;
-    setHistory((items) => [...items.slice(-19), blocks]);
+    recordHistory();
     const next = blocks.filter((block) => block.id !== id);
     setBlocks(next);
     if (selectedId === id) setSelectedId(next[0].id);
@@ -190,7 +229,7 @@ export default function VisualBuilderPage() {
 
   function duplicateBlock(block: PageBlock) {
     const copy = { ...block, id: `${block.type}-${Date.now()}` };
-    setHistory((items) => [...items.slice(-19), blocks]);
+    recordHistory();
     const index = blocks.findIndex((item) => item.id === block.id);
     const next = [...blocks];
     next.splice(index + 1, 0, copy);
@@ -203,9 +242,40 @@ export default function VisualBuilderPage() {
   function undo() {
     const previous = history[history.length - 1];
     if (!previous) return;
+    setRedoHistory((items) => [...items, blocks]);
     setBlocks(previous);
     setHistory((items) => items.slice(0, -1));
     setSelectedId(previous[0]?.id ?? "");
+    setSaved(false);
+    setSaveMessage("Unsaved changes");
+  }
+
+  function redo() {
+    const next = redoHistory[redoHistory.length - 1];
+    if (!next) return;
+    setHistory((items) => [...items, blocks]);
+    setBlocks(next);
+    setRedoHistory((items) => items.slice(0, -1));
+    setSelectedId(next[0]?.id ?? "");
+    setSaved(false);
+    setSaveMessage("Unsaved changes");
+  }
+
+  function copySelected() {
+    if (!selected) return;
+    setCopiedBlock({ ...selected });
+    setSaveMessage("Section copied — paste it anywhere in this page");
+  }
+
+  function pasteCopied() {
+    if (!copiedBlock) return;
+    const pasted = { ...copiedBlock, id: `${copiedBlock.type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}` };
+    recordHistory();
+    const selectedIndex = blocks.findIndex((block) => block.id === selectedId);
+    const next = [...blocks];
+    next.splice(selectedIndex >= 0 ? selectedIndex + 1 : next.length, 0, pasted);
+    setBlocks(next);
+    setSelectedId(pasted.id);
     setSaved(false);
     setSaveMessage("Unsaved changes");
   }
@@ -244,7 +314,10 @@ export default function VisualBuilderPage() {
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <button onClick={undo} disabled={!history.length} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Undo"><Undo2 size={17} /></button>
+          <button onClick={undo} disabled={!history.length} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Undo (Ctrl+Z)"><Undo2 size={17} /></button>
+          <button onClick={redo} disabled={!redoHistory.length} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Redo (Ctrl+Shift+Z)"><Redo2 size={17} /></button>
+          <button onClick={copySelected} disabled={!selected} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Copy section (Ctrl+C)"><Copy size={16} /></button>
+          <button onClick={pasteCopied} disabled={!copiedBlock} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-30" title="Paste section (Ctrl+V)"><Plus size={16} /></button>
           <div className="mx-2 hidden h-6 w-px bg-gray-200 sm:block" />
           <div className="hidden items-center rounded-lg bg-gray-100 p-1 md:flex">
             <button onClick={() => setDevice("desktop")} className={`rounded-md p-1.5 ${device === "desktop" ? "bg-white shadow-sm" : "text-gray-500"}`} title="Desktop"><Monitor size={16} /></button>
@@ -284,7 +357,7 @@ export default function VisualBuilderPage() {
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
           </div>
-          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for /vinyl-flooring. The live page remains unchanged until a separate publish integration is completed.</div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for /vinyl-flooring. Shortcuts: Ctrl/Cmd+Z undo, Shift+Z redo, C copy, V paste, Delete remove, S save.</div>
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
