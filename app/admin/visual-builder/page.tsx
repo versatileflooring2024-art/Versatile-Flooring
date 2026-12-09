@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { loadPageDraft, savePageDraft } from "@/lib/api/page-builder.functions";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -106,26 +107,46 @@ export default function VisualBuilderPage() {
   const [selectedId, setSelectedId] = useState(starterBlocks[0].id);
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [saved, setSaved] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
   const [showAdd, setShowAdd] = useState(false);
   const [history, setHistory] = useState<PageBlock[][]>([]);
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
-        if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
-          setBlocks(parsed.blocks);
-          setSelectedId(parsed.blocks[0].id);
+    let active = true;
+    async function restoreDraft() {
+      try {
+        const remote = await loadPageDraft({ data: { path: "/vinyl-flooring" } });
+        if (!active) return;
+        if (remote?.blocks?.length) {
+          setBlocks(remote.blocks as PageBlock[]);
+          setSelectedId(remote.blocks[0].id);
+          setPageName(remote.pageName);
+          setSaveMessage("Loaded saved server draft");
+          setLoaded(true);
+          return;
         }
-        if (parsed.pageName) setPageName(parsed.pageName);
+      } catch {
+        // Keep the editor usable with its local draft if the database is unavailable.
       }
-    } catch {
-      // Ignore an invalid local draft and keep the starter layout.
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
+          if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
+            setBlocks(parsed.blocks);
+            setSelectedId(parsed.blocks[0].id);
+          }
+          if (parsed.pageName) setPageName(parsed.pageName);
+        }
+      } catch {
+        // Ignore an invalid local draft and keep the starter layout.
+      }
+      if (active) setLoaded(true);
     }
-    setLoaded(true);
+    void restoreDraft();
+    return () => { active = false; };
   }, []);
 
   const selected = useMemo(() => blocks.find((block) => block.id === selectedId) ?? blocks[0], [blocks, selectedId]);
@@ -185,9 +206,23 @@ export default function VisualBuilderPage() {
     setSaved(false);
   }
 
-  function saveDraft() {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
-    setSaved(true);
+  async function saveDraft() {
+    setSaved(false);
+    setSaveMessage("Saving draft…");
+    try {
+      await savePageDraft({ data: { path: "/vinyl-flooring", pageName, blocks } });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
+      setSaved(true);
+      setSaveMessage("Saved securely to the website database");
+    } catch {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ pageName, blocks }));
+        setSaved(true);
+        setSaveMessage("Saved in this browser only — server storage unavailable");
+      } catch {
+        setSaveMessage("Could not save this draft");
+      }
+    }
   }
 
   if (!loaded) return <div className="min-h-screen bg-[#f4f5f6] p-8 text-sm text-gray-500">Loading visual editor…</div>;
@@ -200,7 +235,7 @@ export default function VisualBuilderPage() {
           <div className="hidden h-7 w-px bg-gray-200 sm:block" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold"><LayoutTemplate size={16} /> Visual Page Builder</div>
-            <div className="truncate text-[11px] text-gray-400">Draft editor · {pageName}</div>
+            <div className="truncate text-[11px] text-gray-400">Editing /vinyl-flooring · {pageName}</div>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -243,7 +278,7 @@ export default function VisualBuilderPage() {
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
           </div>
-          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Changes are saved as a private browser draft. Publishing and editing the live page are not enabled yet.</div>
+          <div className="border-t border-gray-100 p-3 text-[10px] leading-relaxed text-gray-400">Private draft for /vinyl-flooring. The live page remains unchanged until a separate publish integration is completed.</div>
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
@@ -282,7 +317,7 @@ export default function VisualBuilderPage() {
             </div>
             <div className="border-t border-gray-100 pt-4"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Section actions</div><div className="grid grid-cols-2 gap-2"><button onClick={() => duplicateBlock(selected)} className="flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 py-2 text-xs hover:bg-gray-50"><Copy size={13}/> Duplicate</button><button onClick={() => removeBlock(selected.id)} disabled={blocks.length === 1} className="flex items-center justify-center gap-1.5 rounded-lg border border-red-100 py-2 text-xs text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={13}/> Delete</button></div></div>
           </div> : <div className="p-4 text-xs text-gray-400">Select a section in the preview.</div>}
-          <div className="border-t border-gray-100 p-4">{saved ? <div className="flex items-center gap-2 text-xs font-medium text-green-700"><Check size={15}/> Draft saved in this browser</div> : <div className="text-[10px] text-gray-400">Unsaved changes</div>}<button onClick={saveDraft} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#263b32] py-2.5 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14}/> Save draft</button></div>
+          <div className="border-t border-gray-100 p-4">{saved ? <div className="flex items-center gap-2 text-xs font-medium text-green-700"><Check size={15}/> {saveMessage}</div> : <div className="text-[10px] text-gray-400">{saveMessage || "Unsaved changes"}</div>}<button onClick={saveDraft} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#263b32] py-2.5 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14}/> Save draft</button></div>
         </aside>
       </div>
       <style jsx global>{`
