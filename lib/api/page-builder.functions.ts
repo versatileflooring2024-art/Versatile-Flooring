@@ -21,6 +21,9 @@ const blockSchema = z.object({
   contentWidth: z.enum(["narrow", "normal", "wide"]).optional(),
   buttonBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   buttonColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  headingSize: z.number().int().min(16).max(80).optional(),
+  bodySize: z.number().int().min(10).max(32).optional(),
+  radius: z.number().int().min(0).max(48).optional(),
 });
 
 const pageDraftSchema = z.object({
