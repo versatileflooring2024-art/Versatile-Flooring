@@ -743,11 +743,12 @@ export default function VisualBuilderPage() {
   }
 
   function removeBlock(id: string) {
-    if (blocks.length === 1) return;
+    if (!blocks.some((block) => block.id === id)) return;
     recordHistory();
     const next = blocks.filter((block) => block.id !== id);
     setBlocks(next);
-    if (selectedId === id) setSelectedId(next[0].id);
+    if (selectedId === id) setSelectedId(next[0]?.id ?? "");
+    setSelectedInnerId(null);
     setSaved(false);
     setSaveMessage("Unsaved changes");
   }
@@ -895,7 +896,9 @@ export default function VisualBuilderPage() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm">{block.type === "image" ? <ImageIcon size={14} /> : block.type === "text" ? <Type size={14} /> : <LayoutTemplate size={14} />}</span>
                 <span className="min-w-0"><span className="block text-[11px] font-semibold">{blockNames[block.type]}</span><span className="block truncate text-[10px] text-gray-400">{block.title}</span></span>
               </button>
-              <div className="flex flex-col opacity-0 transition group-hover:opacity-100">
+              <div className="flex items-center gap-1">
+                <button onClick={(event) => { event.stopPropagation(); removeBlock(block.id); }} className="rounded p-1 text-red-500 hover:bg-red-50 hover:text-red-700" title="Delete section" aria-label={`Delete ${blockNames[block.type]} section`}><Trash2 size={13} /></button>
+                <div className="flex flex-col opacity-70 transition group-hover:opacity-100">
                 <button onClick={() => moveBlock(block.id, -1)} disabled={index === 0} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowUp size={12} /></button>
                 <button onClick={() => moveBlock(block.id, 1)} disabled={index === blocks.length - 1} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowDown size={12} /></button>
               </div>
@@ -954,7 +957,7 @@ export default function VisualBuilderPage() {
               <Field label="Background"><input type="color" value={selected.background} onChange={(e) => changeBlock(selected.id, { background: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
               <Field label="Text colour"><input type="color" value={selected.textColor} onChange={(e) => changeBlock(selected.id, { textColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
             </div>
-            <div className="border-t border-gray-100 pt-4"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Section actions</div><div className="grid grid-cols-2 gap-2"><button onClick={() => duplicateBlock(selected)} className="flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 py-2 text-xs hover:bg-gray-50"><Copy size={13}/> Duplicate</button><button onClick={() => removeBlock(selected.id)} disabled={blocks.length === 1} className="flex items-center justify-center gap-1.5 rounded-lg border border-red-100 py-2 text-xs text-red-600 hover:bg-red-50 disabled:opacity-30"><Trash2 size={13}/> Delete</button></div></div>
+            <div className="border-t border-gray-100 pt-4"><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Section actions</div><div className="grid grid-cols-2 gap-2"><button onClick={() => duplicateBlock(selected)} className="flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 py-2 text-xs hover:bg-gray-50"><Copy size={13}/> Duplicate</button><button onClick={() => removeBlock(selected.id)} className="flex items-center justify-center gap-1.5 rounded-lg border border-red-100 py-2 text-xs text-red-600 hover:bg-red-50"><Trash2 size={13}/> Delete</button></div></div>
           </div> : <div className="p-4 text-xs text-gray-400">Select a section in the preview.</div>}
           <div className="border-t border-gray-100 p-4">{saved ? <div className="flex items-center gap-2 text-xs font-medium text-green-700"><Check size={15}/> {saveMessage}</div> : <div className="text-[10px] text-gray-400">{saveMessage || "Unsaved changes"}</div>}<button onClick={saveDraft} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#263b32] py-2.5 text-xs font-semibold text-white hover:bg-[#1d3028]"><Save size={14}/> Save draft</button></div>
         </aside>
