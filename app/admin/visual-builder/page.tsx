@@ -361,6 +361,7 @@ export default function VisualBuilderPage() {
   const [loaded, setLoaded] = useState(false);
   const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<{ id: string; position: "before" | "after" } | null>(null);
   const [selectedInnerId, setSelectedInnerId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -580,19 +581,22 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
-  function moveBlockTo(dragId: string, targetId: string) {
+  function moveBlockTo(dragId: string, targetId: string, position: "before" | "after" = "before") {
     if (dragId === targetId) return;
     const from = blocks.findIndex((item) => item.id === dragId);
     const to = blocks.findIndex((item) => item.id === targetId);
     if (from < 0 || to < 0) return;
-    recordHistory();
     const next = [...blocks];
     const [moving] = next.splice(from, 1);
-    next.splice(to, 0, moving);
+    const targetIndex = next.findIndex((item) => item.id === targetId);
+    if (targetIndex < 0) return;
+    next.splice(targetIndex + (position === "after" ? 1 : 0), 0, moving);
+    if (next.every((item, index) => item.id === blocks[index]?.id)) return;
+    recordHistory();
     setBlocks(next);
     setSelectedId(dragId);
     setSaved(false);
-    setSaveMessage("Unsaved changes");
+    setSaveMessage("Section moved — unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
@@ -743,7 +747,7 @@ export default function VisualBuilderPage() {
             {(Object.keys(blockNames) as BlockType[]).map((type) => <button key={type} onClick={() => addBlock(type)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs hover:bg-white"><span>{blockNames[type]}</span><Plus size={13} className="text-gray-400" /></button>)}
           </div>}
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
-            {blocks.map((block, index) => <div key={block.id} draggable onDragStart={() => setDraggedId(block.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => { if (draggedId) moveBlockTo(draggedId, block.id); setDraggedId(null); }} onDragEnd={() => setDraggedId(null)} className={`group flex cursor-grab items-center gap-1 rounded-xl border p-1.5 active:cursor-grabbing ${selectedId === block.id ? "border-[#8da494] bg-[#f0f5f1]" : "border-transparent hover:bg-gray-50"} ${draggedId === block.id ? "opacity-40" : ""}`}>
+            {blocks.map((block, index) => <div key={block.id} draggable onDragStart={(event) => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/page-block", block.id); setDraggedId(block.id); }} onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = "move"; const rect = event.currentTarget.getBoundingClientRect(); setDropTarget({ id: block.id, position: event.clientY > rect.top + rect.height / 2 ? "after" : "before" }); }} onDrop={(event) => { event.preventDefault(); const id = event.dataTransfer.getData("text/page-block") || draggedId; if (id) moveBlockTo(id, block.id, dropTarget?.id === block.id ? dropTarget.position : "before"); setDraggedId(null); setDropTarget(null); }} onDragEnd={() => { setDraggedId(null); setDropTarget(null); }} className={`group relative flex cursor-grab items-center gap-1 rounded-xl border p-1.5 active:cursor-grabbing ${selectedId === block.id ? "border-[#8da494] bg-[#f0f5f1]" : "border-transparent hover:bg-gray-50"} ${draggedId === block.id ? "opacity-40" : ""} ${dropTarget?.id === block.id && dropTarget.position === "before" ? "border-t-2 border-t-[#263b32]" : ""} ${dropTarget?.id === block.id && dropTarget.position === "after" ? "border-b-2 border-b-[#263b32]" : ""}`}>
               <button onClick={() => setSelectedId(block.id)} className="flex min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm">{block.type === "image" ? <ImageIcon size={14} /> : block.type === "text" ? <Type size={14} /> : <LayoutTemplate size={14} />}</span>
                 <span className="min-w-0"><span className="block text-[11px] font-semibold">{blockNames[block.type]}</span><span className="block truncate text-[10px] text-gray-400">{block.title}</span></span>
@@ -771,7 +775,7 @@ export default function VisualBuilderPage() {
             <div className="overflow-hidden rounded-lg bg-white">
               <div className="flex h-9 items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-3"><span className="h-2 w-2 rounded-full bg-[#e7a39a]"/><span className="h-2 w-2 rounded-full bg-[#e7c98a]"/><span className="h-2 w-2 rounded-full bg-[#a9c7ac]"/><span className="ml-3 rounded bg-white px-3 py-1 text-[9px] text-gray-400">versatileflooring.ca / preview</span></div>
               <div className="min-h-[620px]">
-                {blocks.map((block) => <PreviewBlock key={block.id} block={block} selected={selectedId === block.id} onSelect={() => { setSelectedId(block.id); setSelectedInnerId(null); }} selectedInnerId={selectedInnerId} onInnerSelect={setSelectedInnerId} onInnerMove={moveInnerElement} />)}
+                {blocks.map((block) => <div key={block.id} onDragOver={(event) => { if (event.dataTransfer.types.includes("text/page-block")) { event.preventDefault(); const rect = event.currentTarget.getBoundingClientRect(); setDropTarget({ id: block.id, position: event.clientY > rect.top + rect.height / 2 ? "after" : "before" }); } }} onDrop={(event) => { const id = event.dataTransfer.getData("text/page-block"); if (!id) return; event.preventDefault(); moveBlockTo(id, block.id, dropTarget?.id === block.id ? dropTarget.position : "before"); setDraggedId(null); setDropTarget(null); }} className={`relative ${dropTarget?.id === block.id ? (dropTarget.position === "before" ? "border-t-4 border-[#78917f]" : "border-b-4 border-[#78917f]") : ""}`}><PreviewBlock block={block} selected={selectedId === block.id} onSelect={() => { setSelectedId(block.id); setSelectedInnerId(null); }} selectedInnerId={selectedInnerId} onInnerSelect={setSelectedInnerId} onInnerMove={moveInnerElement} /></div>)}
               </div>
             </div>
           </div>
