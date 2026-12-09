@@ -316,15 +316,18 @@ export default function VisualBuilderPage() {
   const [copiedBlock, setCopiedBlock] = useState<PageBlock | null>(null);
   const [pagePath, setPagePath] = useState("/vinyl-flooring");
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
-  const [loaded, setLoaded] = useState(false);\n  const [loadedPath, setLoadedPath] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     const defaultName = editablePages.find((page) => page.path === pagePath)?.name ?? "Website Page";
     setLoaded(false);
-    setBlocks(starterBlocks);
-    setSelectedId(starterBlocks[0].id);
+    setLoadedPath(null);
+    const pageStarter = getPageStarterBlocks(pagePath);
+    setBlocks(pageStarter);
+    setSelectedId(pageStarter[0]?.id ?? "");
     setPageName(`${defaultName} Page`);
     function restoreDraft() {
       try {
