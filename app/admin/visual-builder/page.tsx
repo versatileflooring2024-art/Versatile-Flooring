@@ -35,6 +35,10 @@ type PageBlock = {
   background: string;
   textColor: string;
   align: "left" | "center";
+  paddingY?: number;
+  contentWidth?: "narrow" | "normal" | "wide";
+  buttonBackground?: string;
+  buttonColor?: string;
 };
 
 const STORAGE_KEY = "vf-visual-builder-draft-v1";
@@ -65,6 +69,10 @@ const starterBlocks: PageBlock[] = [
     background: "#18221f",
     textColor: "#ffffff",
     align: "left",
+    paddingY: 80,
+    contentWidth: "normal",
+    buttonBackground: "#ffffff",
+    buttonColor: "#263b32",
   },
   {
     id: "features-1",
@@ -74,6 +82,7 @@ const starterBlocks: PageBlock[] = [
     background: "#f5f4f0",
     textColor: "#202723",
     align: "center",
+    paddingY: 64,
   },
   {
     id: "text-1",
@@ -83,6 +92,8 @@ const starterBlocks: PageBlock[] = [
     background: "#ffffff",
     textColor: "#202723",
     align: "left",
+    paddingY: 64,
+    contentWidth: "normal",
   },
   {
     id: "cta-1",
@@ -94,6 +105,9 @@ const starterBlocks: PageBlock[] = [
     background: "#a83d2b",
     textColor: "#ffffff",
     align: "center",
+    paddingY: 64,
+    buttonBackground: "#ffffff",
+    buttonColor: "#263b32",
   },
 ];
 
@@ -110,13 +124,13 @@ const blockNames: Record<BlockType, string> = {
 function makeBlock(type: BlockType): PageBlock {
   const id = `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   const defaults: Record<BlockType, Omit<PageBlock, "id" | "type">> = {
-    hero: { title: "Your new headline", body: "Add a short introduction for your visitors.", buttonText: "Get started", buttonUrl: "/get-quote", background: "#18221f", textColor: "#ffffff", align: "left" },
-    text: { title: "Section heading", body: "Write your section content here. Keep it clear, useful and easy to scan.", background: "#ffffff", textColor: "#202723", align: "left" },
-    image: { title: "Show your flooring", body: "Add a short caption to support this image.", imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85", background: "#f5f4f0", textColor: "#202723", align: "left" },
-    cta: { title: "Let's find your perfect floor", body: "Speak with our team about your project.", buttonText: "Book a free estimate", buttonUrl: "/get-quote", background: "#a83d2b", textColor: "#ffffff", align: "center" },
-    features: { title: "The Versatile difference", body: "Professional advice, great selection and dependable installation.", background: "#f5f4f0", textColor: "#202723", align: "center" },
-    faq: { title: "Frequently asked questions", body: "How do I choose the right flooring? Our team can help you compare durability, style, maintenance and budget.", background: "#ffffff", textColor: "#202723", align: "left" },
-    testimonial: { title: "A great experience from start to finish", body: "The team made choosing our new floors easy. The installation was professional and the finished result looks fantastic.", background: "#f5f4f0", textColor: "#202723", align: "center" },
+    hero: { title: "Your new headline", body: "Add a short introduction for your visitors.", buttonText: "Get started", buttonUrl: "/get-quote", background: "#18221f", textColor: "#ffffff", align: "left", paddingY: 80, contentWidth: "normal", buttonBackground: "#ffffff", buttonColor: "#263b32" },
+    text: { title: "Section heading", body: "Write your section content here. Keep it clear, useful and easy to scan.", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "normal" },
+    image: { title: "Show your flooring", body: "Add a short caption to support this image.", imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85", background: "#f5f4f0", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "wide" },
+    cta: { title: "Let's find your perfect floor", body: "Speak with our team about your project.", buttonText: "Book a free estimate", buttonUrl: "/get-quote", background: "#a83d2b", textColor: "#ffffff", align: "center", paddingY: 64, contentWidth: "normal", buttonBackground: "#ffffff", buttonColor: "#263b32" },
+    features: { title: "The Versatile difference", body: "Professional advice, great selection and dependable installation.", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "wide" },
+    faq: { title: "Frequently asked questions", body: "How do I choose the right flooring? Our team can help you compare durability, style, maintenance and budget.", background: "#ffffff", textColor: "#202723", align: "left", paddingY: 64, contentWidth: "normal" },
+    testimonial: { title: "A great experience from start to finish", body: "The team made choosing our new floors easy. The installation was professional and the finished result looks fantastic.", background: "#f5f4f0", textColor: "#202723", align: "center", paddingY: 64, contentWidth: "normal" },
   };
   return { id, type, ...defaults[type] };
 }
@@ -429,6 +443,9 @@ export default function VisualBuilderPage() {
               <Field label="Button link"><input value={selected.buttonUrl ?? ""} onChange={(e) => changeBlock(selected.id, { buttonUrl: e.target.value })} className="editor-input" /></Field>
             </>}
             <Field label="Text alignment"><div className="grid grid-cols-2 gap-2"><button onClick={() => changeBlock(selected.id, { align: "left" })} className={`rounded-lg border py-2 text-xs ${selected.align === "left" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Left</button><button onClick={() => changeBlock(selected.id, { align: "center" })} className={`rounded-lg border py-2 text-xs ${selected.align === "center" ? "border-[#617c6c] bg-[#f0f5f1]" : "border-gray-200"}`}>Center</button></div></Field>
+            <Field label="Section spacing"><input type="range" min="32" max="144" step="8" value={selected.paddingY ?? 64} onChange={(e) => changeBlock(selected.id, { paddingY: Number(e.target.value) })} className="w-full accent-[#617c6c]" /><div className="mt-1 text-[10px] text-gray-400">{selected.paddingY ?? 64}px vertical padding</div></Field>
+            <Field label="Content width"><select value={selected.contentWidth ?? "normal"} onChange={(e) => changeBlock(selected.id, { contentWidth: e.target.value as PageBlock["contentWidth"] })} className="editor-input"><option value="narrow">Narrow — reading focused</option><option value="normal">Standard</option><option value="wide">Wide — full sections</option></select></Field>
+            {(selected.type === "hero" || selected.type === "cta") && <div className="grid grid-cols-2 gap-3"><Field label="Button background"><input type="color" value={selected.buttonBackground ?? "#ffffff"} onChange={(e) => changeBlock(selected.id, { buttonBackground: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field><Field label="Button text"><input type="color" value={selected.buttonColor ?? "#263b32"} onChange={(e) => changeBlock(selected.id, { buttonColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field></div>}
             <div className="grid grid-cols-2 gap-3">
               <Field label="Background"><input type="color" value={selected.background} onChange={(e) => changeBlock(selected.id, { background: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
               <Field label="Text colour"><input type="color" value={selected.textColor} onChange={(e) => changeBlock(selected.id, { textColor: e.target.value })} className="h-10 w-full cursor-pointer rounded-lg border border-gray-200 bg-white p-1" /></Field>
@@ -454,9 +471,11 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
   const base = "relative cursor-pointer outline outline-2 outline-offset-[-2px] transition";
   const selection = selected ? "outline-[#78917f]" : "outline-transparent hover:outline-[#b6c6ba]";
   const alignment = block.align === "center" ? "mx-auto text-center" : "text-left";
-  return <section onClick={onSelect} className={`${base} ${selection} px-7 py-14 sm:px-12 sm:py-20`} style={{ background: block.background, color: block.textColor }}>
+  const contentWidth = block.contentWidth === "narrow" ? "max-w-xl" : block.contentWidth === "wide" ? "max-w-6xl" : "max-w-3xl";
+  const spacing = block.paddingY ?? 64;
+  return <section onClick={onSelect} className={`${base} px-7 sm:px-12`} style={{ background: block.background, color: block.textColor, paddingTop: spacing, paddingBottom: spacing }}>
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
-    <div className={`max-w-3xl ${alignment}`}>
+    <div className={`${contentWidth} ${alignment}`}>
       {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
       <h2 className={`font-serif font-semibold leading-tight ${block.type === "hero" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{block.title}</h2>
       <p className="mt-4 text-sm leading-7 opacity-85">{block.body}</p>
@@ -464,7 +483,7 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
       {block.type === "faq" && <div className="mt-7 rounded-xl border border-current/15 bg-white/70 p-5 text-left"><div className="text-[10px] font-bold uppercase tracking-wider opacity-60">Question & answer</div><p className="mt-2 text-sm leading-7">{block.body}</p></div>}
       {block.type === "testimonial" && <blockquote className="mt-7 rounded-2xl border border-current/10 bg-white/60 p-7 text-left"><div className="text-3xl leading-none opacity-40">“</div><p className="mt-2 text-base italic leading-8">{block.body}</p><footer className="mt-4 text-xs font-bold uppercase tracking-wider opacity-70">Versatile Flooring Customer</footer></blockquote>}
       {block.type === "image" && <img src={block.imageUrl} alt={block.title} className="mt-7 max-h-[330px] w-full rounded-xl object-cover" />}
-      {(block.type === "hero" || block.type === "cta") && <span className="mt-7 inline-flex rounded-md bg-white px-5 py-3 text-xs font-bold text-[#263b32]">{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
+      {(block.type === "hero" || block.type === "cta") && <span className="mt-7 inline-flex rounded-md px-5 py-3 text-xs font-bold" style={{ background: block.buttonBackground ?? "#ffffff", color: block.buttonColor ?? "#263b32" }}>{block.buttonText || "Learn more"} <span className="ml-2">→</span></span>}
     </div>
   </section>;
 }
