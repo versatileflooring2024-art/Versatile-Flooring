@@ -321,7 +321,8 @@ export default function VisualBuilderPage() {
   const [pageName, setPageName] = useState("Vinyl Flooring Landing Page");
   const [loaded, setLoaded] = useState(false);
   const [loadedPath, setLoadedPath] = useState<string | null>(null);
-  const [draggedId, setDraggedId] = useState<string | null>(null);\n  const [selectedInnerId, setSelectedInnerId] = useState<string | null>(null);
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [selectedInnerId, setSelectedInnerId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -410,7 +411,28 @@ export default function VisualBuilderPage() {
     setRedoHistory([]);
   }
 
-  function addInnerElement(type: InnerElementType) {\n    if (!selected) return;\n    const element: InnerElement = { id: `inner-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, type, content: type === "heading" ? "New heading" : type === "text" ? "Add your text here." : type === "button" ? "Learn more" : type === "container" ? "Container" : type === "columns" ? "Columns" : "Image", ...(type === "image" ? { imageUrl: "" } : {}), ...(type === "container" ? { children: [] } : {}), ...(type === "columns" ? { columns: [[], []] } : {}) };\n    recordHistory();\n    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: [...(block.children ?? []), element] } : block));\n    setSelectedInnerId(element.id); setSaved(false); setSaveMessage("Unsaved changes");\n  }\n\n  function changeInnerElement(id: string, patch: Partial<InnerElement>) {\n    if (!selected) return;\n    recordHistory();\n    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).map(child => child.id === id ? { ...child, ...patch } : child) } : block));\n    setSaved(false); setSaveMessage("Unsaved changes");\n  }\n\n  function removeInnerElement(id: string) {\n    if (!selected) return; recordHistory();\n    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).filter(child => child.id !== id) } : block));\n    setSelectedInnerId(null); setSaved(false); setSaveMessage("Unsaved changes");\n  }\n\n  function changeBlock(id: string, patch: Partial<PageBlock>) {
+  function addInnerElement(type: InnerElementType) {
+    if (!selected) return;
+    const element: InnerElement = { id: `inner-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, type, content: type === "heading" ? "New heading" : type === "text" ? "Add your text here." : type === "button" ? "Learn more" : type === "container" ? "Container" : type === "columns" ? "Columns" : "Image", ...(type === "image" ? { imageUrl: "" } : {}), ...(type === "container" ? { children: [] } : {}), ...(type === "columns" ? { columns: [[], []] } : {}) };
+    recordHistory();
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: [...(block.children ?? []), element] } : block));
+    setSelectedInnerId(element.id); setSaved(false); setSaveMessage("Unsaved changes");
+  }
+
+  function changeInnerElement(id: string, patch: Partial<InnerElement>) {
+    if (!selected) return;
+    recordHistory();
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).map(child => child.id === id ? { ...child, ...patch } : child) } : block));
+    setSaved(false); setSaveMessage("Unsaved changes");
+  }
+
+  function removeInnerElement(id: string) {
+    if (!selected) return; recordHistory();
+    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: (block.children ?? []).filter(child => child.id !== id) } : block));
+    setSelectedInnerId(null); setSaved(false); setSaveMessage("Unsaved changes");
+  }
+
+  function changeBlock(id: string, patch: Partial<PageBlock>) {
     recordHistory();
     setBlocks((items) => items.map((block) => block.id === id ? { ...block, ...patch } : block));
     setSaved(false);
