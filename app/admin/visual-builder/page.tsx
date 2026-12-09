@@ -261,14 +261,16 @@ export default function VisualBuilderPage() {
   }
 
   function moveBlockTo(dragId: string, targetId: string) {
-    if (dragId === targetId) return;\n    const from = blocks.findIndex((item) => item.id === dragId);
+    if (dragId === targetId) return;
+    const from = blocks.findIndex((item) => item.id === dragId);
     const to = blocks.findIndex((item) => item.id === targetId);
     if (from < 0 || to < 0) return;
     recordHistory();
     const next = [...blocks];
     const [moving] = next.splice(from, 1);
     next.splice(to, 0, moving);
-    setBlocks(next);\n    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
+    setBlocks(next);
+    setSelectedId(dragId);\n    setSaved(false);\n    setSaveMessage("Unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
