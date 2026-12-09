@@ -8,10 +8,8 @@ import {
   ArrowLeft,
   ArrowUp,
   Check,
-  ChevronDown,
   Copy,
   Eye,
-  FilePlus2,
   Image as ImageIcon,
   LayoutTemplate,
   Monitor,
@@ -155,6 +153,7 @@ export default function VisualBuilderPage() {
     setHistory((items) => [...items.slice(-19), blocks]);
     setBlocks((items) => items.map((block) => block.id === id ? { ...block, ...patch } : block));
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function addBlock(type: BlockType) {
@@ -164,6 +163,7 @@ export default function VisualBuilderPage() {
     setSelectedId(block.id);
     setShowAdd(false);
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function moveBlock(id: string, direction: -1 | 1) {
@@ -175,6 +175,7 @@ export default function VisualBuilderPage() {
     [next[index], next[target]] = [next[target], next[index]];
     setBlocks(next);
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function removeBlock(id: string) {
@@ -184,6 +185,7 @@ export default function VisualBuilderPage() {
     setBlocks(next);
     if (selectedId === id) setSelectedId(next[0].id);
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function duplicateBlock(block: PageBlock) {
@@ -195,6 +197,7 @@ export default function VisualBuilderPage() {
     setBlocks(next);
     setSelectedId(copy.id);
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function undo() {
@@ -204,10 +207,12 @@ export default function VisualBuilderPage() {
     setHistory((items) => items.slice(0, -1));
     setSelectedId(previous[0]?.id ?? "");
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   async function saveDraft() {
     setSaved(false);
+    setSaveMessage("Unsaved changes");
     setSaveMessage("Saving draft…");
     try {
       await savePageDraft({ data: { path: "/vinyl-flooring", pageName, blocks } });
@@ -255,7 +260,8 @@ export default function VisualBuilderPage() {
         <aside className="z-10 flex w-[250px] shrink-0 flex-col border-r border-gray-200 bg-white">
           <div className="border-b border-gray-100 p-4">
             <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page name</label>
-            <input value={pageName} onChange={(e) => { setPageName(e.target.value); setSaved(false); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#617c6c]" />
+            <input value={pageName} onChange={(e) => { setPageName(e.target.value); setSaved(false);
+    setSaveMessage("Unsaved changes"); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#617c6c]" />
           </div>
           <div className="flex items-center justify-between px-4 pb-2 pt-4">
             <span className="text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page structure</span>
