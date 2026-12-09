@@ -901,6 +901,7 @@ export default function VisualBuilderPage() {
                 <div className="flex flex-col opacity-70 transition group-hover:opacity-100">
                 <button onClick={() => moveBlock(block.id, -1)} disabled={index === 0} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowUp size={12} /></button>
                 <button onClick={() => moveBlock(block.id, 1)} disabled={index === blocks.length - 1} className="p-0.5 text-gray-400 hover:text-gray-800 disabled:opacity-20"><ArrowDown size={12} /></button>
+                </div>
               </div>
             </div>)}
             <button onClick={() => setShowAdd(true)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-3 text-xs font-medium text-gray-500 hover:border-gray-500 hover:text-gray-800"><Plus size={14} /> Add section</button>
