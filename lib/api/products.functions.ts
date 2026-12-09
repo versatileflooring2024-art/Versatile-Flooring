@@ -437,7 +437,8 @@ export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
   }
   return slugs
     .map((slug) => bySlug.get(slug))
-    .filter((p): p is ProductDetail => p !== undefined);
+    .filter((p): p is ProductDetail => p !== undefined)
+    .map(withVerifiedProductContent);
 }
 
 export async function createProduct(args: {
