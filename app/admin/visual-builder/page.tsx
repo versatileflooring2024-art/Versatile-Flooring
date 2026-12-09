@@ -585,51 +585,89 @@ export default function VisualBuilderPage() {
     setSaved(false); setSaveMessage("Unsaved changes");
   }
 
-  function moveInnerElement(dragId: string, targetId: string, position: "before" | "after" | "inside" | "column-0" | "column-1" = "before") {
-    if (!selected || dragId === targetId) return;
-    const currentTree = selected.children ?? [];
-    const moving = findInnerElement(currentTree, dragId);
-    const target = findInnerElement(currentTree, targetId);
+  function moveInnerElement(
+    dragId: string,
+    targetId: string,
+    position: "before" | "after" | "inside" | "column-0" | "column-1" = "before",
+    sourceBlockId = selected?.id,
+    targetBlockId = selected?.id,
+  ) {
+    if (!sourceBlockId || !targetBlockId || !dragId || !targetId || dragId === targetId) return;
+    const sourceBlock = blocks.find(block => block.id === sourceBlockId);
+    const targetBlock = blocks.find(block => block.id === targetBlockId);
+    if (!sourceBlock || !targetBlock) return;
+    const sourceTree = sourceBlock.children ?? [];
+    const targetTree = targetBlock.children ?? [];
+    const moving = findInnerElement(sourceTree, dragId);
+    const target = findInnerElement(targetTree, targetId);
     if (!moving || !target) return;
-    // Prevent moving a container into itself or one of its descendants.
+
+    // A container (or columns layout) cannot be dropped into itself or anything inside it.
     if (findInnerElement([...(moving.children ?? []), ...(moving.columns ?? []).flat()], targetId)) return;
-    recordHistory();
-    const detached = removeFromTree(currentTree, dragId);
-    const insert = (nodes: InnerElement[]): InnerElement[] => {
-      // Drop on a container to nest; drop on a columns layout to add to its first column.
-      const containerIndex = position === "inside" ? nodes.findIndex(node => node.id === targetId && node.type === "container") : -1;
-      if (containerIndex >= 0) {
-        return nodes.map((node, index) => index === containerIndex
-          ? { ...node, children: [...(node.children ?? []), moving] }
-          : node);
-      }
-      const columnTarget = position === "column-0" || position === "column-1" ? nodes.findIndex(node => node.id === targetId && node.type === "columns") : -1;
-      if (columnTarget >= 0) {
-        const columnIndex = position === "column-1" ? 1 : 0;
-        return nodes.map((node, index) => index === columnTarget
-          ? { ...node, columns: (node.columns ?? [[], []]).map((column, index) => index === columnIndex ? [...column, moving] : column) }
-          : node);
-      }
-      const columnsIndex = position === "inside" ? nodes.findIndex(node => node.id === targetId && node.type === "columns") : -1;
-      if (columnsIndex >= 0) {
-        return nodes.map((node, index) => index === columnsIndex
-          ? { ...node, columns: (node.columns ?? [[], []]).map((column, index) => index === 0 ? [...column, moving] : column) }
-          : node);
-      }
+    if (position === "inside" && target.type !== "container" && target.type !== "columns") return;
+    if ((position === "column-0" || position === "column-1") && target.type !== "columns") return;
+
+    const sourceAfterRemoval = removeFromTree(sourceTree, dragId);
+    const destinationBase = sourceBlockId === targetBlockId ? sourceAfterRemoval : targetTree;
+    const insertAtTarget = (nodes: InnerElement[]): { nodes: InnerElement[]; inserted: boolean } => {
       const targetIndex = nodes.findIndex(node => node.id === targetId);
       if (targetIndex >= 0) {
         const next = [...nodes];
+        const destination = next[targetIndex];
+        if (position === "inside" && destination.type === "container") {
+          next[targetIndex] = { ...destination, children: [...(destination.children ?? []), moving] };
+          return { nodes: next, inserted: true };
+        }
+        if (position === "inside" && destination.type === "columns") {
+          next[targetIndex] = { ...destination, columns: (destination.columns ?? [[], []]).map((column, index) => index === 0 ? [...column, moving] : column) };
+          return { nodes: next, inserted: true };
+        }
+        if ((position === "column-0" || position === "column-1") && destination.type === "columns") {
+          const columnIndex = position === "column-1" ? 1 : 0;
+          next[targetIndex] = { ...destination, columns: (destination.columns ?? [[], []]).map((column, index) => index === columnIndex ? [...column, moving] : column) };
+          return { nodes: next, inserted: true };
+        }
         next.splice(targetIndex + (position === "after" ? 1 : 0), 0, moving);
-        return next;
+        return { nodes: next, inserted: true };
       }
-      return nodes.map(node => ({
-        ...node,
-        children: node.children ? insert(node.children) : node.children,
-        columns: node.columns ? node.columns.map(column => insert(column)) : node.columns,
-      }));
+
+      for (let index = 0; index < nodes.length; index++) {
+        const node = nodes[index];
+        if (node.children?.length) {
+          const result = insertAtTarget(node.children);
+          if (result.inserted) {
+            const next = [...nodes];
+            next[index] = { ...node, children: result.nodes };
+            return { nodes: next, inserted: true };
+          }
+        }
+        if (node.columns?.length) {
+          for (let columnIndex = 0; columnIndex < node.columns.length; columnIndex++) {
+            const result = insertAtTarget(node.columns[columnIndex]);
+            if (result.inserted) {
+              const next = [...nodes];
+              next[index] = { ...node, columns: node.columns.map((column, current) => current === columnIndex ? result.nodes : column) };
+              return { nodes: next, inserted: true };
+            }
+          }
+        }
+      }
+      return { nodes, inserted: false };
     };
-    setBlocks(items => items.map(block => block.id === selected.id ? { ...block, children: insert(detached) } : block));
-    setSelectedInnerId(dragId); setSaved(false); setSaveMessage("Unsaved changes");
+
+    const result = insertAtTarget(destinationBase);
+    if (!result.inserted) return;
+    recordHistory();
+    setBlocks(items => items.map(block => {
+      if (sourceBlockId === targetBlockId && block.id === sourceBlockId) return { ...block, children: result.nodes };
+      if (block.id === sourceBlockId) return { ...block, children: sourceAfterRemoval };
+      if (block.id === targetBlockId) return { ...block, children: result.nodes };
+      return block;
+    }));
+    setSelectedId(targetBlockId);
+    setSelectedInnerId(dragId);
+    setSaved(false);
+    setSaveMessage(sourceBlockId === targetBlockId ? "Element repositioned — unsaved changes" : "Element moved to another section — unsaved changes");
   }
 
   function moveInnerIntoContainer(dragId: string, targetId: string) {
@@ -918,13 +956,14 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function flattenInnerElements(nodes: InnerElement[], depth = 0): { child: InnerElement; depth: number }[] {
   return nodes.flatMap(child => [{ child, depth }, ...flattenInnerElements(child.children ?? [], depth + 1), ...(child.columns ?? []).flatMap(column => flattenInnerElements(column, depth + 1))]);
 }
-function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, parentId = null, parentColumnIndex = 0 }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void; onMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1") => void; onInsert: (parentId: string | null, type: InnerElementType, columnIndex?: number) => void; parentId?: string | null; parentColumnIndex?: number }) {
+function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, sectionId, parentId = null, parentColumnIndex = 0 }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void; onMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1", sourceBlockId?: string, targetBlockId?: string) => void; onInsert: (parentId: string | null, type: InnerElementType, columnIndex?: number) => void; sectionId: string; parentId?: string | null; parentColumnIndex?: number }) {
   const active = selectedId === element.id;
   const [dropPosition, setDropPosition] = useState<"before" | "after" | "inside" | null>(null);
   const handleDragStart = (event: DragEvent<HTMLDivElement>) => {
     event.stopPropagation();
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/inner-element", element.id);
+    event.dataTransfer.setData("text/inner-source-section", sectionId);
     event.dataTransfer.setData("text/plain", element.id);
   };
   const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
@@ -950,7 +989,8 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, 
         const rect = event.currentTarget.getBoundingClientRect();
         const ratio = (event.clientY - rect.top) / Math.max(rect.height, 1);
         const position = (element.type === "container" || element.type === "columns") && ratio > 0.25 && ratio < 0.75 ? "inside" : ratio < 0.5 ? "before" : "after";
-        onMove(dragId, element.id, position);
+        const sourceSectionId = event.dataTransfer.getData("text/inner-source-section") || sectionId;
+        onMove(dragId, element.id, position, sourceSectionId, sectionId);
       }
     }
     setDropPosition(null);
@@ -962,7 +1002,10 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, 
     if (["heading","text","image","button","container","columns"].includes(widgetType)) onInsert(element.id, widgetType, index);
     else {
       const dragId = event.dataTransfer.getData("text/inner-element") || event.dataTransfer.getData("text/plain");
-      if (dragId && dragId !== element.id) onMove(dragId, element.id, index === 0 ? "column-0" : "column-1");
+      if (dragId && dragId !== element.id) {
+        const sourceSectionId = event.dataTransfer.getData("text/inner-source-section") || sectionId;
+        onMove(dragId, element.id, index === 0 ? "column-0" : "column-1", sourceSectionId, sectionId);
+      }
     }
     setDropPosition(null);
   };
@@ -981,12 +1024,12 @@ function InnerElementPreview({ element, selectedId, onSelect, onMove, onInsert, 
     {element.type === "heading" ? <h3 className="font-semibold" style={{fontSize:element.fontSize ?? 24,fontWeight:element.fontWeight ?? "semibold"}}>{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line" style={{fontSize:element.fontSize ?? 14,fontWeight:element.fontWeight ?? "normal"}}>{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} draggable={false} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg border border-current/20 px-4 py-2 font-semibold" style={{background:element.backgroundColor ?? "#263b32",color:element.textColor ?? "#ffffff"}}>{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300" style={{display:"flex",flexDirection:element.direction ?? "column",justifyContent:element.justify === "between" ? "space-between" : element.justify ?? "flex-start",alignItems:element.alignItems ?? "stretch",gap:element.gap ?? 12,padding:element.padding ?? 12,minHeight:72,background:element.backgroundColor ?? "#ffffff",color:element.textColor ?? "#202723",borderColor:element.borderColor ?? "#d1d5db",borderRadius:element.borderRadius ?? 8,textAlign:element.textAlign ?? "left"}}>
       <div className="text-xs font-semibold">{element.content}</div>
       <div className="rounded border border-dashed border-[#9bad9f] px-3 py-3 text-center text-[10px] text-gray-500">{(element.children ?? []).length === 0 ? "Drop widgets here to build this container" : "Drop here to add another widget inside this container"}</div>
-      {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} parentId={element.id} />)}
-    </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} onDragOver={event => { if (event.dataTransfer.types.includes("text/inner-element") || event.dataTransfer.types.includes("text/inner-type")) { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "move"; } }} onDrop={event => handleColumnDrop(event,index)} className="min-h-20 rounded border border-dashed border-gray-300 p-2 transition hover:border-[#78917f] hover:bg-[#f5f8f5]"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1} · drop here</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} parentId={element.id} parentColumnIndex={index} />)}{column.length === 0 && <div className="py-4 text-center text-[10px] text-gray-400">Drop element here</div>}</div>)}</div>}
+      {(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} sectionId={sectionId} parentId={element.id} />)}
+    </div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} onDragOver={event => { if (event.dataTransfer.types.includes("text/inner-element") || event.dataTransfer.types.includes("text/inner-type")) { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "move"; } }} onDrop={event => handleColumnDrop(event,index)} className="min-h-20 rounded border border-dashed border-gray-300 p-2 transition hover:border-[#78917f] hover:bg-[#f5f8f5]"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1} · drop here</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} onMove={onMove} onInsert={onInsert} sectionId={sectionId} parentId={element.id} parentColumnIndex={index} />)}{column.length === 0 && <div className="py-4 text-center text-[10px] text-gray-400">Drop element here</div>}</div>)}</div>}
     {dropPosition === "inside" && <div className="pointer-events-none absolute inset-x-3 bottom-2 rounded bg-[#263b32] px-2 py-1 text-center text-[9px] font-semibold text-white">Drop inside {element.type}</div>}
   </div>;
 }
-function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelect, onInnerMove, onInnerInsert }: { block: PageBlock; selected: boolean; onSelect: () => void; selectedInnerId: string | null; onInnerSelect: (id: string) => void; onInnerMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1") => void; onInnerInsert: (parentId: string | null, type: InnerElementType, columnIndex?: number) => void }) {
+function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelect, onInnerMove, onInnerInsert }: { block: PageBlock; selected: boolean; onSelect: () => void; selectedInnerId: string | null; onInnerSelect: (id: string) => void; onInnerMove: (dragId: string, targetId: string, position?: "before" | "after" | "inside" | "column-0" | "column-1", sourceBlockId?: string, targetBlockId?: string) => void; onInnerInsert: (parentId: string | null, type: InnerElementType, columnIndex?: number) => void }) {
   const base = "relative cursor-pointer outline outline-2 outline-offset-[-2px] transition";
   const selection = selected ? "outline-[#78917f]" : "outline-transparent hover:outline-[#b6c6ba]";
   const alignment = block.align === "center" ? "mx-auto text-center" : "text-left";
@@ -995,7 +1038,7 @@ function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelec
   return <section onClick={onSelect} onDragOver={event => { if (event.dataTransfer.types.includes("text/inner-type")) { event.preventDefault(); event.stopPropagation(); event.dataTransfer.dropEffect = "copy"; } }} onDrop={event => { const type = event.dataTransfer.getData("text/inner-type") as InnerElementType; if (["heading","text","image","button","container","columns"].includes(type)) { event.preventDefault(); event.stopPropagation(); onInnerInsert(null, type); } }} className={`${base} px-7 sm:px-12`} style={{ background: block.background, color: block.textColor, paddingTop: spacing, paddingBottom: spacing }}>
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
     <div className={`${contentWidth} ${alignment}`}>
-      <div className="mt-7 space-y-3 rounded-xl border border-dashed border-current/30 p-4 text-left"><div className="text-[9px] font-bold uppercase tracking-wider opacity-50">Section content · drag widgets here</div>{(block.children ?? []).length === 0 ? <div className="rounded-lg border border-dashed border-current/25 px-4 py-8 text-center text-xs opacity-50">Drag a widget from the right panel and drop it here, or add one using the widget buttons.</div> : (block.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedInnerId} onSelect={onInnerSelect} onMove={onInnerMove} onInsert={onInnerInsert} />)}</div>
+      <div className="mt-7 space-y-3 rounded-xl border border-dashed border-current/30 p-4 text-left"><div className="text-[9px] font-bold uppercase tracking-wider opacity-50">Section content · drag widgets here</div>{(block.children ?? []).length === 0 ? <div className="rounded-lg border border-dashed border-current/25 px-4 py-8 text-center text-xs opacity-50">Drag a widget from the right panel and drop it here, or add one using the widget buttons.</div> : (block.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedInnerId} onSelect={onInnerSelect} onMove={onInnerMove} onInsert={onInnerInsert} sectionId={block.id} />)}</div>
       {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}
       {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}
       {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
