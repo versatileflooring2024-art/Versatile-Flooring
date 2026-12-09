@@ -305,20 +305,42 @@ function getPageStarterBlocks(path: string): PageBlock[] {
       make("text", { title: "Helpful Links", body: "Delivery Information|Find out about delivery dates, tracking and what to expect on delivery day.\nPrice Match Promise|Seen the same floor for less elsewhere? Learn how we can match it.\nAdvice Hub|Explore guides and tips to compare flooring types, finishes and installations.", background: "#ffffff", paddingY: 48 }),
       make("contact-card", { title: "Contact us directly — Get in touch", body: "Let's get started — request a consultation today and take the first step toward your dream floors.\nPhone|(289) 242-0798\nEmail|sales@versatileflooring.ca\nHours|Monday–Friday: 8am–7pm; Saturday: 9am–5pm; Sunday: Closed\nShowroom & Head Office|1144 Speers Rd, Unit 2, Oakville, ON L6L 2X4, Canada", buttonText: "Request a Callback", buttonUrl: "/request-call-back", background: "#f9f2e4", paddingY: 56 }),
     ],
+    "/vinyl": [
+      make("hero", { title: "Luxury Vinyl Flooring", body: "Waterproof, family-friendly and beautifully realistic — discover LVT that recreates oak, stone and herringbone without the upkeep.", buttonText: "Enquire Now", buttonUrl: "/get-quote", imageUrl: "/images/floor-bg.jpg", background: "#f5f4f0", textColor: "#202723", paddingY: 56 }),
+      make("comparison", { title: "Find the right luxury vinyl floor", body: "Construction|SPC rigid core and glue-down LVT options\nPerformance|Waterproof and water-resistant ranges\nInstallation|Click lock and glue-down installation systems\nStyle|Oak, stone, herringbone and realistic wood effects", background: "#ffffff", paddingY: 48 }),
+      make("product-grid", { title: "Explore Luxury Vinyl Flooring", body: "Waterproof SPC|Rigid core options for busy homes\nGlue-down LVT|A seamless, low-profile finish\nClick LVT|Practical floating installation systems\nWoden|Explore Woden collections and thicknesses", background: "#f5f4f0", paddingY: 56 }),
+      make("faq-accordion", { title: "Luxury Vinyl Flooring FAQs", body: "Is LVT flooring waterproof?|Our SPC click ranges are fully waterproof, making them ideal for kitchens, bathrooms and basements. Glue-down LVT is water-resistant when installed correctly.\nCan LVT be used with underfloor heating?|Most LVT floors are compatible with underfloor heating. Check the product page for the recommended maximum temperature and follow the manufacturer's installation guide.\nWhat's the difference between SPC and glue-down LVT?|SPC has a rigid stone-plastic core and clicks together. Glue-down LVT is thinner, quieter underfoot and gives a seamless, low-profile finish.", background: "#ffffff", paddingY: 48 }),
+      make("quote-cta", { title: "Find your luxury vinyl floor", body: "Compare waterproof options, order samples and get advice from our flooring team.", buttonText: "Enquire Now", buttonUrl: "/get-quote" }),
+    ],
     "/installation": [
       make("hero", { title: "Professional Flooring Installation", body: "Get expert help planning and installing the right floor for your space.", buttonText: "Request an Estimate", buttonUrl: "/get-quote" }),
       make("steps", { title: "Your Installation Journey", body: "1|Choose your flooring\n2|Arrange an estimate\n3|Prepare your space\n4|Professional installation\n5|Enjoy your new floor" }),
       make("benefits", { title: "Installation Support", body: "Expert flooring guidance\nHelp selecting suitable materials\nProfessional installation planning\nSupport from estimate to completion" }),
       make("quote-cta", { title: "Plan your installation", body: "Speak with our team about your flooring project.", buttonText: "Get a Free Estimate", buttonUrl: "/get-quote" }),
     ],
+    "/installation": [
+      make("hero", { title: "Installation Guides", body: "Fitting guides and expert installation advice for laminate, engineered wood, vinyl and solid wood flooring from Versatile Flooring in Oakville.", buttonText: "Get Installation Advice", buttonUrl: "/get-quote", background: "#f5f4f0", paddingY: 56 }),
+      make("features", { title: "Explore Installation Guides", body: "How to Lay Laminate Flooring|Tools, preparation, click-joint installation and the finishing touches for a flawless laminate floor.\nFlooring Underlay|Choose the right underlay and learn how it helps with moisture, sound and comfort.\nFitting Equipment|Spacers, tapping blocks, pull bars and other essentials that make fitting easier.\nAll Flooring Accessories|Beading, skirting, thresholds and finishing details for every floor type.", background: "#ffffff", paddingY: 56 }),
+      make("quote-cta", { title: "Need a hand?", body: "Talk with our team about flooring preparation, products and professional installation.", buttonText: "Contact Our Team", buttonUrl: "/contact-us" }),
+    ],
     "/request-call-back": [
       make("hero", { title: "Request a Call Back", body: "Leave your details and our flooring team will get in touch to discuss your project.", align: "center" }),
       make("contact-card", { title: "Speak with a Flooring Expert", body: "Tell us what flooring you are considering and when you would like us to call.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/request-call-back": [
+      make("hero", { title: "Request A Callback From An Expert", body: "Tell us how to reach you and a flooring specialist will get back to you to discuss your project.", background: "#f5f4f0", align: "center", paddingY: 64 }),
+      make("contact-card", { title: "Speak with a flooring expert", body: "First name\nLast name\nPhone number\nEmail address\nOur team can help with product advice, flooring selection, estimates and installation questions.", buttonText: "Contact Us", buttonUrl: "/contact-us", background: "#ffffff", paddingY: 48 }),
     ],
     "/trade-registration": [
       make("hero", { title: "Trade Registration", body: "Register your business to access Versatile Flooring trade support and approved trade benefits.", buttonText: "Register Now", buttonUrl: "/trade-registration", align: "center" }),
       make("benefits", { title: "Trade Account Benefits", body: "Trade flooring support\nProduct and collection guidance\nAccess to approved trade offers\nDedicated team assistance" }),
       make("quote-cta", { title: "Join our trade network", body: "Contact our team to learn about trade registration.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
+    ],
+    "/trade-registration": [
+      make("hero", { title: "Apply for a trade account", body: "Are you a flooring installer, builder, contractor, interior designer, architect, property manager or retailer? Apply to join the Versatile Flooring trade programme.", background: "#f5f4f0", align: "center", paddingY: 64 }),
+      make("features", { title: "Who can apply?", body: "Flooring installer|Professional flooring installers\nBuilder / contractor|Builders and renovation contractors\nInterior designer|Interior design professionals\nArchitect|Architects and specifiers\nProperty manager|Property and facilities managers\nRetailer|Flooring and home improvement retailers", background: "#ffffff", paddingY: 48 }),
+      make("text", { title: "Trade account application", body: "The registration form on the live page collects your first name, last name, business name, email address, phone number and trade type. Use the live registration page to submit your application.", background: "#f5f4f0", paddingY: 48 }),
+      make("quote-cta", { title: "Questions about trade accounts?", body: "Contact our team and we’ll be happy to help.", buttonText: "Contact Us", buttonUrl: "/contact-us" }),
     ],
     "/trade-discounts": [
       make("hero", { title: "Trade Discounts", body: "Explore trade benefits for approved flooring professionals.", buttonText: "Apply for Trade", buttonUrl: "/trade-registration" }),
