@@ -383,8 +383,8 @@ export default function VisualBuilderPage() {
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <aside className="z-10 flex w-[250px] shrink-0 flex-col border-r border-gray-200 bg-white">
+      <div className="flex min-h-0 flex-1 flex-col xl:flex-row">
+        <aside className="z-10 flex w-full max-h-[34vh] shrink-0 flex-col border-b border-gray-200 bg-white xl:w-[250px] xl:max-h-none xl:border-b-0 xl:border-r">
           <div className="border-b border-gray-100 p-4">
             <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Draft target page</label>
             <select value={pagePath} onChange={(e) => setPagePath(e.target.value)} className="mb-3 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#617c6c]">
@@ -437,7 +437,7 @@ export default function VisualBuilderPage() {
           </div>
         </main>
 
-        <aside className="hidden w-[290px] shrink-0 flex-col border-l border-gray-200 bg-white xl:flex">
+        <aside className="flex w-full max-h-[40vh] shrink-0 flex-col border-t border-gray-200 bg-white xl:w-[290px] xl:max-h-none xl:border-l xl:border-t-0">
           <div className="border-b border-gray-100 px-4 py-4"><div className="text-xs font-bold">Edit section</div><div className="mt-1 text-[10px] text-gray-400">{selected ? blockNames[selected.type] : "Choose a section"}</div></div>
           {selected ? <div className="flex-1 space-y-5 overflow-y-auto p-4">
             <Field label="Heading"><input value={selected.title} onChange={(e) => changeBlock(selected.id, { title: e.target.value })} className="editor-input" /></Field>
