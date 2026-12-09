@@ -671,7 +671,7 @@ export default function VisualBuilderPage() {
             <div className="overflow-hidden rounded-lg bg-white">
               <div className="flex h-9 items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-3"><span className="h-2 w-2 rounded-full bg-[#e7a39a]"/><span className="h-2 w-2 rounded-full bg-[#e7c98a]"/><span className="h-2 w-2 rounded-full bg-[#a9c7ac]"/><span className="ml-3 rounded bg-white px-3 py-1 text-[9px] text-gray-400">versatileflooring.ca / preview</span></div>
               <div className="min-h-[620px]">
-                {blocks.map((block) => <PreviewBlock key={block.id} block={block} selected={selectedId === block.id} onSelect={() => setSelectedId(block.id)} />)}
+                {blocks.map((block) => <PreviewBlock key={block.id} block={block} selected={selectedId === block.id} onSelect={() => { setSelectedId(block.id); setSelectedInnerId(null); }} selectedInnerId={selectedInnerId} onInnerSelect={setSelectedInnerId} />)}
               </div>
             </div>
           </div>
@@ -718,7 +718,16 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   return <label className="block"><span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.1em] text-gray-400">{label}</span>{children}</label>;
 }
 
-function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selected: boolean; onSelect: () => void }) {
+
+function InnerElementPreview({ element, selectedId, onSelect }: { element: InnerElement; selectedId: string | null; onSelect: (id: string) => void }) {
+  const active = selectedId === element.id;
+  const frame = `rounded-lg border p-3 text-[#202723] ${active ? "border-[#78917f] ring-2 ring-[#78917f]/30" : "border-current/15"}`;
+  return <div onClick={event => { event.stopPropagation(); onSelect(element.id); }} className={`${frame} cursor-pointer bg-white/80`}>
+    <div className="mb-2 text-[9px] font-bold uppercase tracking-wide text-[#78917f]">{element.type}{active ? " · selected" : ""}</div>
+    {element.type === "heading" ? <h3 className="text-xl font-semibold">{element.content}</h3> : element.type === "text" ? <p className="whitespace-pre-line text-sm">{element.content}</p> : element.type === "image" ? (element.imageUrl ? <img src={element.imageUrl} alt={element.content} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : element.type === "button" ? <span className="inline-block rounded-lg bg-[#263b32] px-4 py-2 text-xs font-semibold text-white">{element.content} →</span> : element.type === "container" ? <div className="rounded border border-dashed border-gray-300 p-3"><div className="mb-2 text-xs font-semibold">{element.content}</div><div className="space-y-2">{(element.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} />)}</div></div> : <div className="grid grid-cols-2 gap-2">{(element.columns ?? [[],[]]).map((column,index) => <div key={index} className="min-h-16 rounded border border-dashed border-gray-300 p-2"><div className="mb-1 text-[9px] font-bold uppercase text-gray-400">Column {index+1}</div>{column.map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedId} onSelect={onSelect} />)}</div>)}</div>}
+  </div>;
+}
+function PreviewBlock({ block, selected, onSelect, selectedInnerId, onInnerSelect }: { block: PageBlock; selected: boolean; onSelect: () => void; selectedInnerId: string | null; onInnerSelect: (id: string) => void }) {
   const base = "relative cursor-pointer outline outline-2 outline-offset-[-2px] transition";
   const selection = selected ? "outline-[#78917f]" : "outline-transparent hover:outline-[#b6c6ba]";
   const alignment = block.align === "center" ? "mx-auto text-center" : "text-left";
@@ -727,7 +736,7 @@ function PreviewBlock({ block, selected, onSelect }: { block: PageBlock; selecte
   return <section onClick={onSelect} className={`${base} px-7 sm:px-12`} style={{ background: block.background, color: block.textColor, paddingTop: spacing, paddingBottom: spacing }}>
     {selected && <span className="absolute right-3 top-3 rounded bg-[#263b32] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white">Selected</span>}
     <div className={`${contentWidth} ${alignment}`}>
-      {(block.children ?? []).length > 0 && <div className="mt-7 space-y-3 rounded-xl border border-dashed border-current/30 p-4 text-left"><div className="text-[9px] font-bold uppercase tracking-wider opacity-50">Editable inner elements</div>{(block.children ?? []).map(child => <div key={child.id} className="rounded-lg border border-current/15 bg-white/70 p-3 text-[#202723]"><div className="text-[9px] font-bold uppercase tracking-wide text-[#78917f]">{child.type}</div>{child.type === "heading" ? <h3 className="text-xl font-semibold">{child.content}</h3> : child.type === "text" ? <p className="whitespace-pre-line text-sm">{child.content}</p> : child.type === "image" ? (child.imageUrl ? <img src={child.imageUrl} alt={child.content} className="max-h-48 w-full rounded-lg object-cover" /> : <div className="rounded bg-gray-100 p-8 text-center text-xs">Add image URL in element settings</div>) : child.type === "button" ? <span className="inline-block rounded-lg bg-[#263b32] px-4 py-2 text-xs font-semibold text-white">{child.content} →</span> : child.type === "container" ? <div className="rounded border border-dashed border-gray-300 p-3">{child.content}<div className="mt-2 text-xs text-gray-400">{child.children?.length ?? 0} nested elements</div></div> : <div className="grid grid-cols-2 gap-2"><div className="rounded bg-gray-100 p-3 text-xs">Column 1 · {(child.columns?.[0]?.length ?? 0)} elements</div><div className="rounded bg-gray-100 p-3 text-xs">Column 2 · {(child.columns?.[1]?.length ?? 0)} elements</div></div>}</div>)}</div>}
+      {(block.children ?? []).length > 0 && <div className="mt-7 space-y-3 rounded-xl border border-dashed border-current/30 p-4 text-left"><div className="text-[9px] font-bold uppercase tracking-wider opacity-50">Editable inner elements · click to select</div>{(block.children ?? []).map(child => <InnerElementPreview key={child.id} element={child} selectedId={selectedInnerId} onSelect={onInnerSelect} />)}</div>}
       {block.type === "spacer" && <div className="w-full" style={{ height: Math.max(8, Math.min(240, Number(block.body) || 32)) }} />}
       {block.type === "divider" && <div className="h-px w-full" style={{ background: block.textColor }} />}
       {block.type === "hero" && <div className="mb-3 text-[9px] font-bold uppercase tracking-[.22em] opacity-70">Versatile Flooring · Oakville & Burlington</div>}
