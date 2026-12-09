@@ -379,7 +379,7 @@ export default function VisualBuilderPage() {
         const raw = window.localStorage.getItem(`${STORAGE_KEY}:${pagePath}`);
         if (raw) {
           const parsed = JSON.parse(raw) as { blocks?: PageBlock[]; pageName?: string };
-          if (Array.isArray(parsed.blocks) && parsed.blocks.length) {
+          if (Array.isArray(parsed.blocks)) {
             const isOldSharedStarter = parsed.blocks.length === starterBlocks.length &&
               parsed.blocks.every((block, index) =>
                 block.id === starterBlocks[index].id &&
@@ -803,6 +803,17 @@ export default function VisualBuilderPage() {
     setSaveMessage("Unsaved changes");
   }
 
+  function startBlankPage() {
+    if (blocks.length && !window.confirm("Start with a blank canvas? This replaces the current page draft in this browser. Save a copy first if you want to keep it.")) return;
+    recordHistory();
+    setBlocks([]);
+    setSelectedId("");
+    setSelectedInnerId(null);
+    setShowAdd(false);
+    setSaved(false);
+    setSaveMessage("Blank canvas — add your first section");
+  }
+
   function restoreOriginalPage() {
     const originalBlocks = getPageStarterBlocks(pagePath);
     setBlocks(originalBlocks);
@@ -866,6 +877,7 @@ export default function VisualBuilderPage() {
             <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page name</label>
             <input value={pageName} onChange={(e) => { setPageName(e.target.value); setSaved(false);
     setSaveMessage("Unsaved changes"); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#617c6c]" />
+            <button onClick={startBlankPage} className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#8da494] px-3 py-2 text-xs font-semibold text-[#263b32] hover:bg-[#f0f5f1]"><Plus size={14} /> Start with a blank page</button>
           </div>
           <div className="flex items-center justify-between px-4 pb-2 pt-4">
             <span className="text-[10px] font-bold uppercase tracking-[.14em] text-gray-400">Page structure</span>
@@ -892,6 +904,12 @@ export default function VisualBuilderPage() {
         </aside>
 
         <main className="min-w-0 flex-1 overflow-auto px-4 py-6 sm:px-8">
+          {blocks.length === 0 && <div className="mx-auto flex min-h-[65vh] max-w-[900px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-white px-8 py-16 text-center">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf3ee] text-[#263b32]"><LayoutTemplate size={27} /></div>
+            <h2 className="text-xl font-semibold text-[#202723]">Your page starts here</h2>
+            <p className="mt-2 max-w-md text-sm leading-6 text-gray-500">This is a completely blank canvas. Add a section from the left panel, then build it with widgets and containers.</p>
+            <button onClick={() => setShowAdd(true)} className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#263b32] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1d3028]"><Plus size={16} /> Add your first section</button>
+          </div>}
           <div className="mx-auto flex max-w-[1180px] items-center justify-between pb-4">
             <div><div className="text-xs font-semibold text-gray-600">Live preview</div><div className="text-[10px] text-gray-400">Select a section to edit its content and style</div></div>
             <div className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 md:hidden">
