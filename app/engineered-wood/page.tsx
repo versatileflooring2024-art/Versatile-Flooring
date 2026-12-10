@@ -1,6 +1,6 @@
 import { CategoryPage } from "@/components/CategoryPage";
 import type { FilterGroup, Product } from "@/components/CategoryPage";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import type { ProductDetail } from "@/lib/products";
 import { getSeoMetadata } from "@/lib/seo";
 
@@ -78,7 +78,7 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   let databaseProducts: ProductDetail[] = [];
   try {
-    const rows = await getProductsByCategory({ data: { category: CATEGORY } });
+    const rows = await getPublicProductsByCategory(CATEGORY);
     databaseProducts = (rows ?? []) as unknown as ProductDetail[];
   } catch (error) {
     console.error("Failed to load engineered wood products from database", error);
