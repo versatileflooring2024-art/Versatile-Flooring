@@ -18,6 +18,7 @@ function parseArray<T>(value: string | null | undefined): T[] {
 
 function deserializeProduct(
   row: typeof schema.products.$inferSelect,
+  includeColourGroups = true,
 ): ProductDetail {
   const specs = parseArray<ProductSpec>(row.specs);
   return {
@@ -27,25 +28,33 @@ function deserializeProduct(
     images: parseArray<string>(row.images),
     features: parseArray<string>(row.features),
     specs,
-    colourGroups: detectColourGroups({
-      name: row.name,
-      collection: row.collection,
-      specs,
-    }),
+    ...(includeColourGroups
+      ? {
+          colourGroups: detectColourGroups({
+            name: row.name,
+            collection: row.collection,
+            specs,
+          }),
+        }
+      : {}),
     variants: parseArray<{ label: string; price: number }>(row.variants),
     relatedSlugs: parseArray<string>(row.relatedSlugs),
   };
 }
 
 
-export async function getPublicCatalogueProducts(): Promise<ProductDetail[]> {
+export async function getPublicCatalogueProducts(
+  includeColourGroups = false,
+): Promise<ProductDetail[]> {
   try {
     const rows = await db
       .select()
       .from(schema.products)
       .orderBy(schema.products.createdAt)
       .all();
-    if (rows.length > 0) return rows.map(deserializeProduct);
+    if (rows.length > 0) {
+      return rows.map((row) => deserializeProduct(row, includeColourGroups));
+    }
   } catch {
     // Use the full bundled catalogue when the database is unavailable.
   }
