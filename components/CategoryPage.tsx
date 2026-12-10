@@ -483,6 +483,9 @@ function CategoryPageContent(props: CategoryPageProps) {
   const searchParams = useSearchParams();
   const search = searchParams.toString();
   const [dbProducts, setDbProducts] = useState<Product[]>([]);
+  // Defer expensive filter-count aggregation until after hydration so it does not run during Worker SSR.
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => setHasMounted(true), []);
 
   useEffect(() => {
     if (!category) return;
@@ -636,6 +639,8 @@ function CategoryPageContent(props: CategoryPageProps) {
       .includes(tag.toLowerCase());
 
   const filterCounts = useMemo(() => {
+    // Filter counts are display enhancements; compute them in the browser, not during Worker SSR.
+    if (!hasMounted) return {};
     const counts: Record<string, number> = {};
     for (const group of filters) {
       for (const option of group.options) {
@@ -646,7 +651,7 @@ function CategoryPageContent(props: CategoryPageProps) {
       }
     }
     return counts;
-  }, [filters, products]);
+  }, [filters, products, hasMounted]);
 
   const filtered =
     Object.keys(selectedFilters).length > 0
