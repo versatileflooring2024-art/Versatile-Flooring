@@ -229,6 +229,9 @@ const menuCategories: Record<string, string[]> = {
   "Solid Wood": ["Solid Wood"],
 };
 
+// Keep the mega-menu structure static; avoid scanning the full product catalogue during module initialization.
+const dynamicMenus: Record<string, MegaMenu> = megaMenus;
+
 const navItems: { label: string; to?: string }[] = [
   { label: "Engineered Wood Flooring", to: "/engineered-wood" },
   { label: "Vinyl (LVT)", to: "/vinyl" },
