@@ -1447,25 +1447,38 @@ const products: ProductDetail[] = [
   ...toscaEngineeredProducts,
 ];
 
-const productsWithColourGroups = products.map((product) => ({
-  ...product,
-  colourGroups: detectColourGroups(product),
-}));
-
 const productMap = new Map<string, ProductDetail>(
-  productsWithColourGroups.map((product) => [product.slug, product]),
+  products.map((product) => [product.slug, product]),
 );
 
+const productsWithColourGroups = new Map<string, ProductDetail>();
+
+function withColourGroups(product: ProductDetail): ProductDetail {
+  const cached = productsWithColourGroups.get(product.slug);
+  if (cached) return cached;
+
+  const enriched = {
+    ...product,
+    colourGroups: product.colourGroups ?? detectColourGroups(product),
+  };
+  productsWithColourGroups.set(product.slug, enriched);
+  return enriched;
+}
+
 export function getProductBySlug(slug: string): ProductDetail | undefined {
-  return productMap.get(slug);
+  const product = productMap.get(slug);
+  return product ? withColourGroups(product) : undefined;
 }
 
 export function getAllProducts(): ProductDetail[] {
-  return productsWithColourGroups;
+  return products.map(withColourGroups);
 }
 
 export function getRelatedProducts(slugs: string[]): ProductDetail[] {
-  return slugs.map((s) => productMap.get(s)).filter((p): p is ProductDetail => p !== undefined);
+  return slugs
+    .map((slug) => productMap.get(slug))
+    .filter((product): product is ProductDetail => product !== undefined)
+    .map(withColourGroups);
 }
 
 export function productToCard(p: ProductDetail): Product {
