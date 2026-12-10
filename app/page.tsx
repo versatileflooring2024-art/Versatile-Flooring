@@ -933,18 +933,18 @@ function Index() {
               className="size-16 shrink-0 md:size-20"
             />
             <div>
-              <h5 className="font-serif text-xl font-semibold">Fast, Flexible Delivery</h5>
+              <h5 className="font-serif text-xl font-semibold">Local Delivery Options</h5>
               <p className="mt-1 text-sm text-foreground/70">
-                We deliver across the UK, including Northern Ireland, with next-day and standard
-                delivery options (up to 4 working days).
+                We serve Oakville, Burlington and surrounding communities. Contact our team to
+                confirm delivery availability, timing and charges for your address.
               </p>
             </div>
           </div>
           <a
-            href="#"
+            href="/delivery"
             className="border border-black bg-black px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-black/80 hover:border-black max-md:w-full max-md:text-center"
           >
-            Learn More
+            Delivery Details
           </a>
         </div>
       </section>
