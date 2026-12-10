@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { listProducts } from "@/lib/api/products.functions";
-import { getAllProducts, type ProductDetail } from "@/lib/products";
+import { getPublicCatalogueProducts } from "@/lib/products/public-data";
+import type { ProductDetail } from "@/lib/products";
 
 const SITE_URL = "https://versatileflooring.ca";
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -41,10 +41,11 @@ function publicProduct(product: ProductDetail) {
 }
 
 async function buildPayload() {
-  const [availableProducts, catalogueProducts] = await Promise.all([
-    listProducts(),
-    Promise.resolve(getAllProducts()),
+  const [{ getAllProducts }, availableProducts] = await Promise.all([
+    import("@/lib/products"),
+    getPublicCatalogueProducts(),
   ]);
+  const catalogueProducts = getAllProducts();
 
   const uniqueProducts = new Map<string, ProductDetail>();
 
