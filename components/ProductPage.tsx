@@ -7,7 +7,6 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { getColorSwatch } from "@/lib/colors";
 import type { ProductDetail } from "@/lib/products";
-import { productToCard, getRelatedProducts, getAllProducts } from "@/lib/products";
 const catVinyl = "/images/cat-vinyl.jpg";
 const catEngineered = "/images/cat-engineered.jpg";
 const catParquet = "/images/cat-parquet.jpg";
@@ -337,40 +336,21 @@ export function ProductPage({
     .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
     .filter(Boolean);
   const suggestedProducts = useMemo(() => {
-    const related =
-      relatedProducts && relatedProducts.length > 0
-        ? relatedProducts
-        : product.relatedSlugs
-          ? getRelatedProducts(product.relatedSlugs)
-          : [];
-    const allProducts = getAllProducts();
-    const fallbackSource =
-      collectionProductsProp && collectionProductsProp.length > 0
-        ? collectionProductsProp
-        : allProducts;
-    const sameCollection = fallbackSource.filter(
-      (p) => p.collection === product.collection && p.slug !== product.slug,
-    );
     const seen = new Set<string>([product.slug]);
-    return [...related, ...sameCollection, ...allProducts]
-      .filter((p) => {
-        if (seen.has(p.slug)) return false;
-        seen.add(p.slug);
+    return [...(relatedProducts ?? []), ...(collectionProductsProp ?? [])]
+      .filter((item) => {
+        if (seen.has(item.slug)) return false;
+        seen.add(item.slug);
         return true;
       })
       .slice(0, 15);
   }, [product, relatedProducts, collectionProductsProp]);
 
   const collectionProducts = useMemo(() => {
-    const source =
-      collectionProductsProp && collectionProductsProp.length > 0
-        ? collectionProductsProp
-        : getAllProducts();
-    const all = source.filter((p) => p.collection && p.collection === product.collection);
-    const current = all.find((p) => p.slug === product.slug) || product;
-    const others = all.filter((p) => p.slug !== product.slug).slice(0, 4);
-    const items = current ? [current, ...others] : others.slice(0, 5);
-    return items.slice(0, 5);
+    const others = (collectionProductsProp ?? [])
+      .filter((item) => item.collection === product.collection && item.slug !== product.slug)
+      .slice(0, 4);
+    return [product, ...others].slice(0, 5);
   }, [product, collectionProductsProp]);
 
   const [relatedEmblaRef, relatedEmblaApi] = useEmblaCarousel({
@@ -1727,7 +1707,7 @@ export function ProductPage({
               <div className="overflow-hidden" ref={relatedEmblaRef}>
                 <div className="flex gap-8">
                   {suggestedProducts.map((r) => {
-                    const card = productToCard(r);
+                    const card = { img: r.images?.[0] || catEngineered, name: r.name, badge: r.badge };
                     const salesMessage = salesMessageFor(r.slug);
                     const width = r.specs?.find((s) => s.label === "Width")?.value;
                     const thickness = r.specs?.find((s) => s.label === "Thickness")?.value;

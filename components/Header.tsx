@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { ShoppingBag } from "lucide-react";
 import { COLOUR_GROUPS, getColorSwatch } from "@/lib/colors";
-import { getAllProducts } from "@/lib/products";
 import { searchProducts } from "@/lib/api/products.functions";
 import { useCart } from "./CartProvider";
 const megaEngineered = "/images/engineered/woden-vermont-woodland-room.jpg";
@@ -230,6 +229,9 @@ const menuCategories: Record<string, string[]> = {
   "Solid Wood": ["Solid Wood"],
 };
 
+// Keep the mega-menu structure static; avoid scanning the full product catalogue during module initialization.
+const dynamicMenus: Record<string, MegaMenu> = megaMenus;
+
 const navItems: { label: string; to?: string }[] = [
   { label: "Engineered Wood Flooring", to: "/engineered-wood" },
   { label: "Vinyl (LVT)", to: "/vinyl" },
@@ -283,45 +285,11 @@ function inspirationHref(label: string) {
 }
 
 function vinylThicknessOptions(): string[] {
-  const values = new Set<string>();
-  for (const product of getAllProducts()) {
-    if (product.category !== "Luxury Vinyl (LVT)") continue;
-    const raw = product.specs?.find((spec) => /^thickness$/i.test(spec.label))?.value;
-    const match = raw?.match(/(\d+(?:\.\d+)?)\s*mm/i);
-    if (!match) continue;
-    const number = Number(match[1]);
-    if (!Number.isFinite(number) || number < 2 || number > 8) continue;
-    values.add(`${Number.isInteger(number) ? number : number.toFixed(1)}mm`);
-  }
-  return [...values].sort((a, b) => parseFloat(a) - parseFloat(b));
+  return ["2mm", "4.4mm", "4.5mm", "5mm", "5.5mm", "7mm", "8mm"];
 }
 
 function vinylLvtTypeOptions(): string[] {
-  const found = new Set<string>();
-  for (const product of getAllProducts()) {
-    if (product.category !== "Luxury Vinyl (LVT)") continue;
-    const text = [
-      ...(product.specs ?? []).flatMap((spec) => [spec.label, spec.value]),
-      ...(product.features ?? []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    if (/glue[ -]?down|direct glue/.test(text)) found.add("Glue-Down");
-    if (/dryback/.test(text)) found.add("Dryback");
-    if (/loose[ -]?lay/.test(text)) found.add("Loose Lay");
-    if (/click[ -]?lock|vinyl click|unilin|drop buckle/.test(text)) found.add("Click Lock");
-    if (/rigid core/.test(text)) found.add("Rigid Core");
-    if (/spc|stone plastic composite/.test(text)) found.add("SPC");
-    if (/wspc/.test(text)) found.add("WSPC Vinyl");
-    if (/spc|rigid core|click[ -]?lock|vinyl click/.test(text)) found.add("Vinyl Click (SPC)");
-    if (
-      /attached (?:underlay|underlayment|pad)|underlayment:\s*attached|engineered pad/.test(text)
-    ) {
-      found.add("Underlay Attached");
-    }
-    if (/\bfloating\b/.test(text)) found.add("Floating");
-  }
-  const order = [
+  return [
     "Glue-Down",
     "Dryback",
     "Loose Lay",
@@ -333,44 +301,11 @@ function vinylLvtTypeOptions(): string[] {
     "Underlay Attached",
     "Floating",
   ];
-  const options = order.filter((label) => found.has(label));
-  return options.length ? options : ["Glue-Down", "Loose Lay", "Click Lock", "Underlay Attached"];
 }
 
 function colourOptions(categories?: string[]): string[] {
-  if (!categories?.length) return [];
-  const found = new Set<string>();
-  for (const product of getAllProducts()) {
-    if (!categories.includes(product.category)) continue;
-    for (const group of product.colourGroups ?? []) found.add(group);
-  }
-  return COLOUR_GROUPS.filter((group) => found.has(group));
+  return categories?.length ? [...COLOUR_GROUPS] : [];
 }
-
-const dynamicMenus: Record<string, MegaMenu> = Object.fromEntries(
-  Object.entries(megaMenus).map(([menu, value]) => {
-    const categories = menuCategories[menu];
-    return [
-      menu,
-      {
-        ...value,
-        cols: value.cols.map((col) => {
-          if (col.title === "Colour" || col.title === "Shop by Colour") {
-            const options = colourOptions(categories);
-            return options.length ? { ...col, links: options } : col;
-          }
-          if (menu === "Vinyl (LVT)" && col.title === "Thickness") {
-            return { ...col, links: vinylThicknessOptions() };
-          }
-          if (menu === "Vinyl (LVT)" && col.title === "LVT Type") {
-            return { ...col, links: vinylLvtTypeOptions() };
-          }
-          return col;
-        }),
-      },
-    ];
-  }),
-);
 
 function shopAllHref(menu: string) {
   return categoryPath(menu);
@@ -419,7 +354,6 @@ export function Header() {
     setMobileMegaOpen(null);
   };
   const searchRef = useRef<HTMLDivElement>(null);
-  const allProducts = getAllProducts();
 
   useEffect(() => {
     if (!query.trim()) {
@@ -432,17 +366,7 @@ export function Header() {
       .catch(() => {});
   }, [query]);
 
-  const staticResults = query.trim()
-    ? allProducts.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.collection?.toLowerCase().includes(query.toLowerCase()),
-      )
-    : [];
-
-  const seen = new Set(staticResults.map((p) => p.slug));
-  const combined = [...staticResults, ...dbResults.filter((p) => !seen.has(p.slug))].slice(0, 6);
-  const results = combined;
+  const results = dbResults.slice(0, 6);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
