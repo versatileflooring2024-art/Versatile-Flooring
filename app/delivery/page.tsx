@@ -93,19 +93,19 @@ const FAQS = [
     items: [
       {
         q: "What happens if my goods arrive damaged?",
-        a: "We make sure to quality-check all orders when they're picked in the warehouse, and then again before they're dispatched so that everything arrives safe and sound. But in the rare event that your order gets damaged in transit, there's no need to worry. All you need to do is accept the delivery, snap some photos and sign for it as damaged. If the damages are found within the packs themselves then you can let us know once you spot them. Either way, just send us some pictures of the damaged items. Our helpful team will be in touch to resolve the issue as quickly as possible.",
+        a: "Please inspect your flooring and packaging when your order arrives. If anything appears damaged, take photos where possible and contact our team promptly at (289) 242-0798 or sales@versatileflooring.ca. We'll review the details with you and explain the next steps.",
       },
       {
         q: "What happens if I receive the wrong goods?",
-        a: "All orders are quality-checked when picked and again before dispatch so that the correct order will be delivered to you. But if you do have any concerns about the order you've received, then we're here to help. Simply accept the delivery and then send us a picture of the order you're concerned about. One of our helpful team will be in touch to resolve the issue as quickly as possible.",
+        a: "Please compare the items received with your order confirmation. If anything is incorrect, contact our team promptly with your order details and photos where possible so we can review and help resolve the issue.",
       },
       {
         q: "What should I do if I haven't received enough packs?",
-        a: "If you don't receive as many packs as expected there's no need to worry. Our pack sizes vary so sometimes that means you won't get the exact amount as shown on your order, but you will always get enough to cover your area. If in doubt, contact our customer service team who can advise on the pack sizes and confirm how many packs you should have received.",
+        a: "Please check the quantities against your order confirmation. If anything appears to be missing, contact our team promptly with your order details so we can check the shipment and advise on the next steps.",
       },
       {
         q: "What happens if I need to return my order?",
-        a: "If you do need to return some of, or all of, your order, we have a 30-day return period for you to send items back to us for a refund. This starts from the date you receive your order.",
+        a: "Return eligibility, time limits, product condition requirements and any applicable charges depend on the order and our current returns terms. Please contact our team before sending anything back so we can confirm the applicable process.",
       },
     ],
   },
@@ -166,7 +166,7 @@ function DeliveryPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
           <div>
             <h1 className="font-serif text-4xl font-semibold md:text-5xl">
-              Fast, Flexible Delivery
+              Local Flooring Delivery
             </h1>
             <strong className="mt-5 block text-lg leading-snug">
               We offer delivery arrangements for customers in Oakville, Burlington and surrounding
