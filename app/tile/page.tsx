@@ -1,5 +1,5 @@
 import { CategoryPage } from "@/components/CategoryPage";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import type { Product } from "@/components/CategoryPage";
 import { getSeoMetadata } from "@/lib/seo";
 
@@ -32,7 +32,7 @@ type TileRow = {
 export default async function Page() {
   let products: Product[] = [];
   try {
-    const rows = (await getProductsByCategory({ data: { category: "Tile" } })) as TileRow[];
+    const rows = (await getPublicProductsByCategory("Tile")) as TileRow[];
     products = [...rows].reverse().map((row) => ({
       slug: row.slug,
       name: row.name,
