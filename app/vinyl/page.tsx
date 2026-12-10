@@ -1,6 +1,5 @@
 import { CategoryPage } from "@/components/CategoryPage";
 import type { FilterGroup, Product } from "@/components/CategoryPage";
-import { getAllProducts } from "@/lib/products";
 import type { ProductDetail } from "@/lib/products";
 import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import { getSeoMetadata } from "@/lib/seo";
@@ -131,8 +130,6 @@ export async function generateMetadata() {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const staticProducts = getAllProducts().filter((product) => product.category === CATEGORY);
-
   let databaseProducts: ProductDetail[] = [];
   try {
     const rows = await getPublicProductsByCategory(CATEGORY);
@@ -154,10 +151,11 @@ export default async function Page() {
     .sort((a, b) => b[1] - a[1])
     .forEach(([collection], index) => collectionRank.set(collection, index));
 
-  const fallbackProducts = databaseProducts.length === 0 ? staticProducts : [];
-  const ordered = [
-    ...fallbackProducts,
-    ...[...databaseProducts].sort((a, b) => {
+  const hasDatabaseProducts = databaseProducts.some(
+    (product) => typeof (product as ProductDetail & { id?: number }).id === "number",
+  );
+  const ordered = hasDatabaseProducts
+    ? [...databaseProducts].sort((a, b) => {
       const priceSort = Number(b.price > 0) - Number(a.price > 0);
       if (priceSort !== 0) return priceSort;
       const rankSort =
@@ -168,8 +166,8 @@ export default async function Page() {
         ((a as ProductDetail & { id?: number }).id ?? 0) -
         ((b as ProductDetail & { id?: number }).id ?? 0)
       );
-    }),
-  ];
+    })
+    : databaseProducts;
 
   const seenSlugs = new Set<string>();
   const products: Product[] = [];
