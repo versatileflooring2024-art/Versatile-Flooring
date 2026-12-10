@@ -1474,6 +1474,10 @@ export function getAllProducts(): ProductDetail[] {
   return products.map(withColourGroups);
 }
 
+export function getAllProductsRaw(): ProductDetail[] {
+  return products;
+}
+
 export function getRelatedProducts(slugs: string[]): ProductDetail[] {
   return slugs
     .map((slug) => productMap.get(slug))
