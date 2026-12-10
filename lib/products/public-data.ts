@@ -37,6 +37,23 @@ function deserializeProduct(
   };
 }
 
+
+export async function getPublicCatalogueProducts(): Promise<ProductDetail[]> {
+  try {
+    const rows = await db
+      .select()
+      .from(schema.products)
+      .orderBy(schema.products.createdAt)
+      .all();
+    if (rows.length > 0) return rows.map(deserializeProduct);
+  } catch {
+    // Use the full bundled catalogue when the database is unavailable.
+  }
+
+  const { listProducts } = await import("@/lib/api/products.functions");
+  return (await listProducts()) as ProductDetail[];
+}
+
 export async function getPublicProduct(
   slug: string,
 ): Promise<ProductDetail | null> {
