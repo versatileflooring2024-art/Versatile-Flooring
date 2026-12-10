@@ -15,13 +15,13 @@ const STEPS = [
     img: "/images/delivery-step-2-timeslot.webp",
     alt: "Choose your delivery date",
     title: "Choose Your Delivery Date",
-    text: "Pick a convenient day to receive your order.",
+    text: "Our team will confirm the available delivery arrangements for your location.",
   },
   {
     img: "/images/delivery-step-3-track.webp",
     alt: "Stay in the know",
     title: "Stay in the Know",
-    text: "Get a text and email with your two-hour delivery window.",
+    text: "We'll keep you informed about your order and its delivery arrangements.",
   },
 ];
 
@@ -31,27 +31,27 @@ const FAQS = [
     items: [
       {
         q: "When will I find out my delivery date?",
-        a: "Your delivery date will be the date you selected at checkout, unless for some reason we're unable to deliver on that day. If this happens, we'll contact you to arrange an alternative delivery date.",
+        a: "Our team will confirm the expected delivery timing with you before your order is finalized. If arrangements need to change, we'll contact you directly.",
       },
       {
         q: "Will I get tracking updates from the delivery company?",
-        a: "You'll receive a text and email once your order has been dispatched from our warehouse. This notification will include a two-hour window for your delivery.",
+        a: "Our team will provide delivery updates using the contact details supplied with your order. Please contact us if you need an update.",
       },
       {
         q: "Will I get an Estimated Time of Arrival?",
-        a: "On the day of delivery, you'll get a text message and email with a two-hour window for your delivery. Our deliveries take place throughout the day from 8am to 6pm, so please be prepared to be home during these hours until you receive your delivery time slot.",
+        a: "The delivery timing and any appointment details will be confirmed with you by our team. Please make sure someone is available to receive the flooring at the agreed time.",
       },
       {
         q: "What if my driver's running late?",
-        a: "Our delivery partners will always do their best to arrive within the two-hour window they provide. But if something does go wrong and they're running behind, you'll receive a text and email to let you know.",
+        a: "If your delivery is delayed, please contact us at (289) 242-0798 or sales@versatileflooring.ca and we'll help with an update.",
       },
       {
         q: "Can I order next-day delivery?",
-        a: "Yes, we offer a next-day delivery service to most areas. Place your order before 12 pm to qualify for next working day delivery. Next-day delivery is not available to remote locations or the territories. Please allow up to 7 working days for delivery.",
+        a: "Delivery timing depends on your location, the flooring selected and stock availability. Contact us before ordering and we'll confirm the earliest available delivery date.",
       },
       {
         q: "Which areas do you deliver to?",
-        a: "We deliver to most areas of Canada. Unfortunately, we're not able to deliver to certain remote or offshore addresses.",
+        a: "We serve Oakville, Burlington and surrounding communities. If you're outside this area, contact us with your city or postal code and we'll confirm whether delivery can be arranged.",
       },
       {
         q: "What happens if I want to amend my order?",
@@ -63,7 +63,7 @@ const FAQS = [
       },
       {
         q: "I live in a rural location. How will my delivery driver find me?",
-        a: "If you think your address could be tricky to find, please add delivery instructions or a what3words code in the order comment box at checkout. Already checked out? Simply speak to a member of our helpful team who will ensure your instructions are passed on to your driver.",
+        a: "Please share any access details, parking restrictions or delivery instructions with our team when arranging your order so we can confirm a suitable delivery plan.",
       },
     ],
   },
@@ -72,19 +72,19 @@ const FAQS = [
     items: [
       {
         q: "How will my order be delivered?",
-        a: "Depending on the size of your order, your flooring will either be placed on pallets and delivered by a Heavy Goods Vehicle, or each pack will be bubble wrapped and sent with a courier in a van. Please read and reply to the questions detailed on your order confirmation or contact us in advance if you have restricted access which limits the size of the vehicle we can send. This will help us plan accordingly to prevent any delivery delays.",
+        a: "The delivery method depends on the size and type of your flooring order. Please tell us about narrow driveways, stairs, limited parking or other access restrictions before delivery so we can plan with you.",
       },
       {
         q: "Where will it be delivered?",
-        a: "Palletised deliveries are delivered to the kerbside, which means that the driver will get the pallet as close as possible to the property, but any hazards or obstacles may affect this.",
+        a: "The delivery location and whether assistance beyond curbside drop-off is available will be confirmed when your order is arranged. Please ask our team if you need help bringing flooring inside.",
       },
       {
         q: "Will my order arrive in separate deliveries?",
-        a: "We always try our hardest to make sure that your order arrives in one delivery. However, in some cases your order could arrive from two different couriers. This might be because of irregular-shaped goods or orders coming from two separate warehouses. If this happens, we'll let you know once your order is dispatched.",
+        a: "We will confirm whether your flooring and any accessories are expected together or separately when we arrange your order.",
       },
       {
         q: "What happens if I miss my delivery?",
-        a: "If you miss your delivery window, we'll get in touch to arrange a new delivery date. You may be subject to any redelivery charges we incur from our delivery partners.",
+        a: "If no one is available at the agreed delivery time, contact us as soon as possible. Any re-delivery arrangements or charges will be explained before a new delivery is booked.",
       },
     ],
   },
@@ -231,44 +231,30 @@ function DeliveryPage() {
         </div>
       </div>
 
-      {/* Costs & services */}
+      {/* Delivery availability & arrangements */}
       <section className="border-b border-border bg-background">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-[280px_1fr]">
-          <h2 className="font-serif text-3xl font-semibold">Delivery Costs &amp; Services</h2>
+          <h2 className="font-serif text-3xl font-semibold">Delivery Availability &amp; Costs</h2>
           <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
-            <p>We deliver to Canadian addresses.</p>
             <p>
-              We offer next-day delivery*, standard delivery and a bespoke delivery service for
-              properties with restricted access. Both standard and bespoke delivery can take up to 4
-              working days depending on your location.
+              Versatile Flooring serves customers in Oakville, Burlington and surrounding communities.
+              Delivery availability for other locations can be confirmed by our team.
             </p>
             <p>
-              As is standard in the industry, all deliveries are made to the kerbside. Our delivery
-              partners can't bring your flooring into your property, so you may need to ask someone
-              to help you.
+              Delivery options, timing and charges depend on your location, the products ordered and
+              stock availability. We will confirm the details with you before your order is finalized.
             </p>
             <p>
-              <strong className="text-foreground">Standard delivery</strong> — $39.95.
+              If your property has limited parking, a narrow driveway, stairs or other access
+              restrictions, please tell us in advance so we can discuss a suitable delivery plan.
             </p>
             <p>
-              <strong className="text-foreground">Bespoke delivery</strong> — $39.95. Choose this
-              option if a vehicle the size of a fire engine will have problems parking on and/or
-              accessing your road. If you're unsure if bespoke delivery is right for you, please
-              contact our customer support team on{" "}
-              <a href="tel:+12892420798" className="text-brand hover:underline">
-                (289) 242-0798
-              </a>
-              .
-            </p>
-            <p>
-              <strong className="text-foreground">Looking for next-day delivery?</strong> Orders
-              must be placed before 12 pm to make delivery on the next working day possible. Any
-              orders placed over the weekend or on statutory holidays will be processed on the first
-              working day of the following week for delivery the following working day.
-            </p>
-            <p className="text-xs italic">
-              *Next-day delivery is not available to remote locations, the territories or offshore
-              areas. Please allow up to 7 working days for delivery.
+              To confirm delivery to your address, contact our team at{" "}
+              <a href="tel:+12892420798" className="text-brand hover:underline">(289) 242-0798</a>
+              {" "}or{" "}
+              <a href="mailto:sales@versatileflooring.ca" className="text-brand hover:underline">
+                sales@versatileflooring.ca
+              </a>.
             </p>
           </div>
         </div>
