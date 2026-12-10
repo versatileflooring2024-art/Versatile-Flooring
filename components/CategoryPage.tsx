@@ -497,12 +497,17 @@ function CategoryPageContent(props: CategoryPageProps) {
   }, [category]);
 
   const staticSlugs = new Set(staticProducts.map((p) => p.slug));
+  const hasInitialColourFilter = searchParams
+    .getAll("filter")
+    .some((filter) => /^(colour|color):/i.test(filter));
   const merged = [...staticProducts, ...dbProducts.filter((p) => !staticSlugs.has(p.slug))].map(
     (product) => ({
       ...product,
       colourGroups:
         product.colourGroups ??
-        detectColourGroups({ name: product.name, collection: product.collection }),
+        (hasMounted || hasInitialColourFilter
+          ? detectColourGroups({ name: product.name, collection: product.collection })
+          : []),
     }),
   );
   const products = showAllProducts
