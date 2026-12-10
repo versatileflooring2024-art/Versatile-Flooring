@@ -3,7 +3,7 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { detectColourGroups } from "@/lib/colors";
-import { getProductBySlug, type ProductDetail } from "@/lib/products";
+import type { ProductDetail } from "@/lib/products";
 
 type ProductSpec = { label: string; value: string };
 
@@ -55,6 +55,7 @@ export async function getPublicProduct(
     const { getProduct } = await import("@/lib/api/products.functions");
     return (await getProduct({ data: { slug } })) as ProductDetail;
   } catch {
+    const { getProductBySlug } = await import("@/lib/products");
     return getProductBySlug(slug) ?? null;
   }
 }
