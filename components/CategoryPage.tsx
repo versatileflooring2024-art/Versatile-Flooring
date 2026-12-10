@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { detectColourGroups, getColorSwatch } from "@/lib/colors";
 import { BlackFridayBadge } from "./BlackFridayBadge";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 const SHOWCASE_COLLECTIONS = new Set([
   "Egger Pro",
   "1867 Floors",
@@ -489,7 +489,7 @@ function CategoryPageContent(props: CategoryPageProps) {
 
   useEffect(() => {
     if (!category) return;
-    getProductsByCategory({ data: { category } })
+    getPublicProductsByCategory(category)
       .then((rows) => {
         if (Array.isArray(rows)) setDbProducts(rows.map(productToCard));
       })
