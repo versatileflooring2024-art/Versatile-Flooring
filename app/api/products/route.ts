@@ -41,11 +41,11 @@ function publicProduct(product: ProductDetail) {
 }
 
 async function buildPayload() {
-  const [{ getAllProducts }, availableProducts] = await Promise.all([
+  const [{ getAllProductsRaw }, availableProducts] = await Promise.all([
     import("@/lib/products"),
     getPublicCatalogueProducts(),
   ]);
-  const catalogueProducts = getAllProducts();
+  const catalogueProducts = getAllProductsRaw();
 
   const uniqueProducts = new Map<string, ProductDetail>();
 
