@@ -166,9 +166,7 @@ function productToCard(p: ProductDetailLike): Product {
     badge: p.badge ?? undefined,
     keywords: (p.specs ?? []).map((spec) => `${spec.label} ${spec.value}`).join(" "),
     specs: p.specs ?? [],
-    colourGroups:
-      p.colourGroups ??
-      detectColourGroups({ name: p.name, collection: p.collection, specs: p.specs }),
+    colourGroups: p.colourGroups,
   };
 }
 
@@ -500,13 +498,20 @@ function CategoryPageContent(props: CategoryPageProps) {
   const hasInitialColourFilter = searchParams
     .getAll("filter")
     .some((filter) => /^(colour|color):/i.test(filter));
+  const needsColourGroups =
+    filters.some((group) => group.label === "Colour" || group.label === "Color") &&
+    (hasMounted || hasInitialColourFilter);
   const merged = [...staticProducts, ...dbProducts.filter((p) => !staticSlugs.has(p.slug))].map(
     (product) => ({
       ...product,
       colourGroups:
         product.colourGroups ??
-        (hasMounted || hasInitialColourFilter
-          ? detectColourGroups({ name: product.name, collection: product.collection })
+        (needsColourGroups
+          ? detectColourGroups({
+              name: product.name,
+              collection: product.collection,
+              specs: product.specs,
+            })
           : []),
     }),
   );
