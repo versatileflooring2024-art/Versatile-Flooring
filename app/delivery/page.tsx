@@ -169,12 +169,12 @@ function DeliveryPage() {
               Fast, Flexible Delivery
             </h1>
             <strong className="mt-5 block text-lg leading-snug">
-              Start your flooring transformation as soon as you're ready, thanks to our speedy
-              delivery service.
+              We offer delivery arrangements for customers in Oakville, Burlington and surrounding
+              communities, with options confirmed before your order is finalized.
             </strong>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              We know you won't want to rearrange your diary to wait for your new floor to arrive,
-              which is why we let you pick a delivery date that suits your schedule.
+              Delivery timing and availability depend on your address, the products ordered and stock.
+              Our team will discuss the available arrangements with you before confirming your order.
             </p>
             <Link
               href="/order-free-samples"
@@ -266,8 +266,8 @@ function DeliveryPage() {
           <div className="max-w-3xl">
             <h2 className="font-serif text-3xl font-semibold">Your Delivery Checklist</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              There are a few important things to bear in mind when it comes to your delivery.
-              Follow this handy checklist to make sure you're all set for the big day.
+              A little preparation helps us plan a smooth delivery. Please review these points and
+              share any special access requirements with our team when arranging your order.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -276,33 +276,32 @@ function DeliveryPage() {
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
                 <div>
                   <strong className="text-foreground">
-                    Choose the best delivery service for you
+                    Share your access requirements
                   </strong>
                   <p className="mt-1">
-                    To help us make sure your delivery runs smoothly, please consider the following
-                    question:
+                    Please tell us about any access, parking or unloading restrictions at your property
+                    before delivery is arranged.
                   </p>
                   <p className="mt-2 font-semibold text-foreground">
-                    Would a vehicle the size of a fire engine have problems parking on and/or
-                    accessing your road or driveway?
+                    For example, let us know if your driveway is narrow, parking is limited, there are
+                    stairs, or a large delivery vehicle may have difficulty reaching your property.
                   </p>
                   <p className="mt-2">
-                    If your answer is "Yes", just select "Bespoke Delivery" at checkout and we'll
-                    plan ahead so we can deliver your beautiful new flooring.
+                    Our team can then discuss the available delivery arrangements and confirm a suitable
+                    plan for your order.
                   </p>
                   <p className="mt-2">
-                    Please note, if access to your property is restricted and you don't select
-                    bespoke delivery at checkout, the delivery may fail. If this happens, a
-                    redelivery fee will apply.
+                    Any special handling requirements or additional charges will be explained and agreed
+                    with you before the delivery is booked.
                   </p>
                 </div>
                 <div>
                   <strong className="text-foreground">
-                    Give instructions if your address is tricky to find
+                    Provide clear delivery instructions
                   </strong>
                   <p className="mt-1">
-                    Avoid any delays by providing delivery instructions in the order comment box at
-                    checkout.
+                    Please share useful directions, building access details and the best contact number
+                    with our team when confirming your delivery.
                   </p>
                 </div>
               </div>
@@ -314,21 +313,20 @@ function DeliveryPage() {
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
                 <div>
                   <strong className="text-foreground">
-                    Have a helping hand nearby, if you need one
+                    Plan to receive your flooring
                   </strong>
                   <p className="mt-1">
-                    As is standard in the industry, your flooring will be delivered to the kerbside.
-                    Our delivery partners can't bring the flooring into your property, so please
-                    make sure you have someone nearby to help, if you won't be able to move it
-                    yourself.
+                    Please ask our team where the flooring will be unloaded and whether any help
+                    moving it inside can be arranged. The delivery location and any assistance
+                    available will depend on your order and property.
                   </p>
                 </div>
                 <div>
-                  <strong className="text-foreground">Don't miss your delivery!</strong>
+                  <strong className="text-foreground">Be available at the agreed time</strong>
                   <p className="mt-1">
-                    Keep an eye out for your two-hour delivery window notification and make sure
-                    you're in to accept your flooring. If you're not in when your driver arrives
-                    with your order, you may be charged a redelivery fee.
+                    Please make sure someone is available to receive the order at the agreed time.
+                    If your plans change, contact us as soon as possible so we can discuss
+                    the next steps and any applicable re-delivery arrangements.
                   </p>
                 </div>
               </div>
@@ -339,8 +337,9 @@ function DeliveryPage() {
                 <div>
                   <strong className="text-foreground">Check the packs</strong>
                   <p className="mt-1">
-                    Make sure you're happy with the order and that everything is in tip-top
-                    condition.
+                    Please check the products and packaging when your order arrives. If anything
+                    appears damaged, missing or incorrect, contact our team promptly and
+                    include photos where possible so we can help resolve the issue.
                   </p>
                 </div>
               </div>
