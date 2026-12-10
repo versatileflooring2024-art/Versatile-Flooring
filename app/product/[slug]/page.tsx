@@ -1,10 +1,11 @@
-﻿import { notFound } from "next/navigation";
-import { getProductBySlug, type ProductDetail } from "@/lib/products";
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import type { ProductDetail } from "@/lib/products";
 import {
-  getProduct,
-  getProductsByCollection,
-  getProductsBySlugs,
-} from "@/lib/api/products.functions";
+  getPublicCollectionProducts,
+  getPublicProduct,
+  getPublicProductsBySlugs,
+} from "@/lib/products/public-data";
 import { checkAuth } from "@/lib/api/auth.functions";
 import { getSeoMetadata } from "@/lib/seo";
 import { ProductJsonLd } from "@/components/ProductJsonLd";
@@ -12,14 +13,10 @@ import ProductClientPage from "./ProductClientPage";
 
 type Props = { params: Promise<{ slug: string }> };
 
-async function resolveProduct(slug: string): Promise<ProductDetail | null> {
-  try {
-    return await getProduct({ data: { slug } });
-  } catch (error) {
-    void error;
-    return getProductBySlug(slug) ?? null;
-  }
-}
+const resolveProduct = cache(
+  async (slug: string): Promise<ProductDetail | null> =>
+    getPublicProduct(slug),
+);
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -39,7 +36,9 @@ export async function generateMetadata({ params }: Props) {
   return getSeoMetadata({
     path: `/product/${slug}`,
     title: product?.name ?? "Product",
-    description: product?.description ?? "Explore flooring products from Versatile Flooring.",
+    description:
+      product?.description ??
+      "Explore flooring products from Versatile Flooring.",
     keywords,
     image: product?.images?.[0],
   });
@@ -50,26 +49,19 @@ export default async function Page({ params }: Props) {
   const product = await resolveProduct(slug);
   if (!product) notFound();
 
-  const { authenticated } = await checkAuth();
-  let collectionProducts: ProductDetail[] = [];
-  try {
-    if (product.collection) {
-      collectionProducts = await getProductsByCollection({
-        data: { collection: product.collection, excludeSlug: slug, limit: 5 },
-      });
-    }
-  } catch (error) {
-    void error;
-  }
-
-  let relatedProducts: ProductDetail[] = [];
-  try {
-    if (product.relatedSlugs?.length) {
-      relatedProducts = await getProductsBySlugs({ data: { slugs: product.relatedSlugs } });
-    }
-  } catch (error) {
-    void error;
-  }
+  const [auth, collectionProducts, relatedProducts] = await Promise.all([
+    checkAuth(),
+    product.collection
+      ? getPublicCollectionProducts({
+          collection: product.collection,
+          excludeSlug: slug,
+          limit: 5,
+        })
+      : Promise.resolve([]),
+    product.relatedSlugs?.length
+      ? getPublicProductsBySlugs(product.relatedSlugs)
+      : Promise.resolve([]),
+  ]);
 
   return (
     <>
@@ -77,7 +69,7 @@ export default async function Page({ params }: Props) {
       <ProductClientPage
         product={product}
         slug={slug}
-        isAdmin={authenticated}
+        isAdmin={auth.authenticated}
         collectionProducts={collectionProducts}
         relatedProducts={relatedProducts}
       />
