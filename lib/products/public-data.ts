@@ -1,3 +1,5 @@
+"use server";
+
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { detectColourGroups } from "@/lib/colors";
@@ -55,6 +57,24 @@ export async function getPublicProduct(
   }
 
   return getProductBySlug(slug) ?? null;
+}
+
+
+export async function getPublicProductsByCategory(
+  category: string,
+): Promise<ProductDetail[]> {
+  try {
+    const rows = await db
+      .select()
+      .from(schema.products)
+      .where(eq(schema.products.category, category))
+      .all();
+    if (rows.length > 0) return rows.map(deserializeProduct);
+  } catch {
+    // Use the bundled catalogue when the database is unavailable.
+  }
+
+  return getAllProducts().filter((product) => product.category === category);
 }
 
 export async function getPublicCollectionProducts(args: {
