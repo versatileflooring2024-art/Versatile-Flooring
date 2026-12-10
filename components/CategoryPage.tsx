@@ -526,32 +526,6 @@ function CategoryPageContent(props: CategoryPageProps) {
     setVisibleCount(PAGE_SIZE);
   }, [search, PAGE_SIZE]);
 
-  const productRating = useMemo(() => {
-    const ratings: Record<string, { stars: number; count: number }> = {};
-    const seen = new Set<string>();
-    for (const p of products) {
-      if (seen.has(p.slug)) continue;
-      seen.add(p.slug);
-      const h = hashString(p.slug);
-      ratings[p.slug] = {
-        stars: 3.5 + (h % 15) / 10,
-        count: 39 + (h % 52),
-      };
-    }
-    return ratings;
-  }, [products]);
-
-  const salesMessages = useMemo(() => {
-    const messages: Record<string, SalesMessage> = {};
-    const seen = new Set<string>();
-    for (const p of products) {
-      if (seen.has(p.slug)) continue;
-      seen.add(p.slug);
-      messages[p.slug] = salesMessageFor(p.slug);
-    }
-    return messages;
-  }, [products]);
-
   const updateUrl = (nextFilters: Record<string, string[]>, nextTags: string[]) => {
     const params = new URLSearchParams();
     for (const [label, options] of Object.entries(nextFilters)) {
@@ -673,6 +647,19 @@ function CategoryPageContent(props: CategoryPageProps) {
   const visibleProducts = sorted.slice(0, visibleCount);
   const hasMore = visibleCount < sorted.length;
   const totalCount = sorted.length;
+
+  // Only cards in the initial/current viewport need their decorative rating and sales badges.
+  // Avoid iterating over the entire catalogue during every server render.
+  const productRating: Record<string, { stars: number; count: number }> = {};
+  const salesMessages: Record<string, SalesMessage> = {};
+  for (const product of visibleProducts) {
+    const h = hashString(product.slug);
+    productRating[product.slug] = {
+      stars: 3.5 + (h % 15) / 10,
+      count: 39 + (h % 52),
+    };
+    salesMessages[product.slug] = salesMessageFor(product.slug);
+  }
 
   return (
     <div className="bg-white text-foreground">
