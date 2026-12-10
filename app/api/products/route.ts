@@ -41,21 +41,11 @@ function publicProduct(product: ProductDetail) {
 }
 
 async function buildPayload() {
-  const [{ getAllProductsRaw }, availableProducts] = await Promise.all([
-    import("@/lib/products"),
-    getPublicCatalogueProducts(),
-  ]);
-  const catalogueProducts = getAllProductsRaw();
-
-  const uniqueProducts = new Map<string, ProductDetail>();
-
-  for (const product of [...availableProducts, ...catalogueProducts]) {
-    if (product?.slug && !uniqueProducts.has(product.slug)) {
-      uniqueProducts.set(product.slug, product);
-    }
-  }
-
-  const products = [...uniqueProducts.values()].map(publicProduct);
+  // getPublicCatalogueProducts already returns the complete bundled catalogue
+  // when the Worker database is unavailable. Avoid loading and merging the
+  // base product list a second time on the cold-cache path.
+  const availableProducts = await getPublicCatalogueProducts();
+  const products = availableProducts.map(publicProduct);
   return JSON.stringify({
     success: true,
     count: products.length,
