@@ -1,0 +1,123 @@
+import { and, eq, inArray, ne } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
+import { detectColourGroups } from "@/lib/colors";
+import {
+  getAllProducts,
+  getProductBySlug,
+  getRelatedProducts,
+  type ProductDetail,
+} from "@/lib/products";
+
+type ProductSpec = { label: string; value: string };
+
+function parseArray<T>(value: string | null | undefined): T[] {
+  try {
+    const parsed: unknown = JSON.parse(value || "[]");
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function deserializeProduct(
+  row: typeof schema.products.$inferSelect,
+): ProductDetail {
+  const specs = parseArray<ProductSpec>(row.specs);
+  return {
+    ...row,
+    was: row.was ?? undefined,
+    badge: row.badge ?? undefined,
+    images: parseArray<string>(row.images),
+    features: parseArray<string>(row.features),
+    specs,
+    colourGroups: detectColourGroups({
+      name: row.name,
+      collection: row.collection,
+      specs,
+    }),
+    variants: parseArray<{ label: string; price: number }>(row.variants),
+    relatedSlugs: parseArray<string>(row.relatedSlugs),
+  };
+}
+
+export async function getPublicProduct(
+  slug: string,
+): Promise<ProductDetail | null> {
+  try {
+    const row = await db
+      .select()
+      .from(schema.products)
+      .where(eq(schema.products.slug, slug))
+      .get();
+    if (row) return deserializeProduct(row);
+  } catch {
+    // Use the bundled catalogue when the database is unavailable.
+  }
+
+  return getProductBySlug(slug) ?? null;
+}
+
+export async function getPublicCollectionProducts(args: {
+  collection: string;
+  excludeSlug?: string;
+  limit?: number;
+}): Promise<ProductDetail[]> {
+  const { collection, excludeSlug, limit } = args;
+  try {
+    const whereClause = excludeSlug
+      ? and(
+          eq(schema.products.collection, collection),
+          ne(schema.products.slug, excludeSlug),
+        )
+      : eq(schema.products.collection, collection);
+    const query = db
+      .select()
+      .from(schema.products)
+      .where(whereClause);
+    const rows = await (limit ? query.limit(limit).all() : query.all());
+    if (rows.length > 0) {
+      const items = rows.map(deserializeProduct);
+      return limit ? items.slice(0, limit) : items;
+    }
+  } catch {
+    // Use the bundled catalogue when the database is unavailable.
+  }
+
+  const fallback = getAllProducts().filter(
+    (product) =>
+      product.collection === collection &&
+      (!excludeSlug || product.slug !== excludeSlug),
+  );
+  return limit ? fallback.slice(0, limit) : fallback;
+}
+
+export async function getPublicProductsBySlugs(
+  slugs: string[],
+): Promise<ProductDetail[]> {
+  if (slugs.length === 0) return [];
+
+  try {
+    const rows = await db
+      .select()
+      .from(schema.products)
+      .where(inArray(schema.products.slug, slugs))
+      .all();
+    if (rows.length > 0) {
+      const bySlug = new Map(
+        rows.map(deserializeProduct).map((product) => [product.slug, product]),
+      );
+      return slugs
+        .map((slug) => bySlug.get(slug))
+        .filter((product): product is ProductDetail => product !== undefined);
+    }
+  } catch {
+    // Use the bundled catalogue when the database is unavailable.
+  }
+
+  const bySlug = new Map(
+    getRelatedProducts(slugs).map((product) => [product.slug, product]),
+  );
+  return slugs
+    .map((slug) => bySlug.get(slug))
+    .filter((product): product is ProductDetail => product !== undefined);
+}
