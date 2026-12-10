@@ -163,6 +163,7 @@ export async function getPublicProductsBySlugs(
     const { getProductsBySlugs } = await import("@/lib/api/products.functions");
     return (await getProductsBySlugs({ data: { slugs } })) as ProductDetail[];
   } catch {
+    const { getProductBySlug } = await import("@/lib/products");
     return slugs
       .map((slug) => getProductBySlug(slug))
       .filter((product): product is ProductDetail => product !== undefined);
