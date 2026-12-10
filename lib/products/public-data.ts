@@ -3,12 +3,7 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { detectColourGroups } from "@/lib/colors";
-import {
-  getAllProducts,
-  getProductBySlug,
-  getRelatedProducts,
-  type ProductDetail,
-} from "@/lib/products";
+import { getProductBySlug, type ProductDetail } from "@/lib/products";
 
 type ProductSpec = { label: string; value: string };
 
@@ -56,7 +51,12 @@ export async function getPublicProduct(
     // Use the bundled catalogue when the database is unavailable.
   }
 
-  return getProductBySlug(slug) ?? null;
+  try {
+    const { getProduct } = await import("@/lib/api/products.functions");
+    return (await getProduct({ data: { slug } })) as ProductDetail;
+  } catch {
+    return getProductBySlug(slug) ?? null;
+  }
 }
 
 
@@ -74,7 +74,12 @@ export async function getPublicProductsByCategory(
     // Use the bundled catalogue when the database is unavailable.
   }
 
-  return getAllProducts().filter((product) => product.category === category);
+  try {
+    const { getProductsByCategory } = await import("@/lib/api/products.functions");
+    return (await getProductsByCategory({ data: { category } })) as ProductDetail[];
+  } catch {
+    return [];
+  }
 }
 
 export async function getPublicCollectionProducts(args: {
@@ -103,12 +108,14 @@ export async function getPublicCollectionProducts(args: {
     // Use the bundled catalogue when the database is unavailable.
   }
 
-  const fallback = getAllProducts().filter(
-    (product) =>
-      product.collection === collection &&
-      (!excludeSlug || product.slug !== excludeSlug),
-  );
-  return limit ? fallback.slice(0, limit) : fallback;
+  try {
+    const { getProductsByCollection } = await import("@/lib/api/products.functions");
+    return (await getProductsByCollection({
+      data: { collection, excludeSlug, limit },
+    })) as ProductDetail[];
+  } catch {
+    return [];
+  }
 }
 
 export async function getPublicProductsBySlugs(
@@ -134,10 +141,12 @@ export async function getPublicProductsBySlugs(
     // Use the bundled catalogue when the database is unavailable.
   }
 
-  const bySlug = new Map<string, ProductDetail>(
-    getRelatedProducts(slugs).map((product) => [product.slug, product]),
-  );
-  return slugs
-    .map((slug) => bySlug.get(slug))
-    .filter((product): product is ProductDetail => product !== undefined);
+  try {
+    const { getProductsBySlugs } = await import("@/lib/api/products.functions");
+    return (await getProductsBySlugs({ data: { slugs } })) as ProductDetail[];
+  } catch {
+    return slugs
+      .map((slug) => getProductBySlug(slug))
+      .filter((product): product is ProductDetail => product !== undefined);
+  }
 }
