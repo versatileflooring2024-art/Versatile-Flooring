@@ -72,7 +72,7 @@ export async function getPublicProduct(
       .from(schema.products)
       .where(eq(schema.products.slug, slug))
       .get();
-    if (row) return deserializeProduct(row);
+    if (row) return deserializeProduct(row, false);
   } catch {
     // Use the bundled catalogue when the database is unavailable.
   }
@@ -96,7 +96,7 @@ export async function getPublicProductsByCategory(
       .from(schema.products)
       .where(eq(schema.products.category, category))
       .all();
-    if (rows.length > 0) return rows.map(deserializeProduct);
+    if (rows.length > 0) return rows.map((row) => deserializeProduct(row, false));
   } catch {
     // Use the bundled catalogue when the database is unavailable.
   }
@@ -128,7 +128,7 @@ export async function getPublicCollectionProducts(args: {
       .where(whereClause);
     const rows = await (limit ? query.limit(limit).all() : query.all());
     if (rows.length > 0) {
-      const items = rows.map(deserializeProduct);
+      const items = rows.map((row) => deserializeProduct(row, false));
       return limit ? items.slice(0, limit) : items;
     }
   } catch {
@@ -158,7 +158,7 @@ export async function getPublicProductsBySlugs(
       .all();
     if (rows.length > 0) {
       const bySlug = new Map<string, ProductDetail>(
-        rows.map(deserializeProduct).map((product) => [product.slug, product]),
+        rows.map((row) => deserializeProduct(row, false)).map((product) => [product.slug, product]),
       );
       return slugs
         .map((slug) => bySlug.get(slug))
