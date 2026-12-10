@@ -1451,17 +1451,17 @@ const productMap = new Map<string, ProductDetail>(
   products.map((product) => [product.slug, product]),
 );
 
-const productsWithColourGroups = new Map<string, ProductDetail>();
+const productsWithColourGroups = new WeakMap<ProductDetail, ProductDetail>();
 
 function withColourGroups(product: ProductDetail): ProductDetail {
-  const cached = productsWithColourGroups.get(product.slug);
+  const cached = productsWithColourGroups.get(product);
   if (cached) return cached;
 
   const enriched = {
     ...product,
     colourGroups: product.colourGroups ?? detectColourGroups(product),
   };
-  productsWithColourGroups.set(product.slug, enriched);
+  productsWithColourGroups.set(product, enriched);
   return enriched;
 }
 
