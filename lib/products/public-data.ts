@@ -123,7 +123,7 @@ export async function getPublicProductsBySlugs(
       .where(inArray(schema.products.slug, slugs))
       .all();
     if (rows.length > 0) {
-      const bySlug = new Map(
+      const bySlug = new Map<string, ProductDetail>(
         rows.map(deserializeProduct).map((product) => [product.slug, product]),
       );
       return slugs
@@ -134,7 +134,7 @@ export async function getPublicProductsBySlugs(
     // Use the bundled catalogue when the database is unavailable.
   }
 
-  const bySlug = new Map(
+  const bySlug = new Map<string, ProductDetail>(
     getRelatedProducts(slugs).map((product) => [product.slug, product]),
   );
   return slugs
