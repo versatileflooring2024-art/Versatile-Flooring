@@ -2,7 +2,7 @@ import { CategoryPage } from "@/components/CategoryPage";
 import type { FilterGroup, Product } from "@/components/CategoryPage";
 import { getAllProducts } from "@/lib/products";
 import type { ProductDetail } from "@/lib/products";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import { getSeoMetadata } from "@/lib/seo";
 
 const CATEGORY = "Luxury Vinyl (LVT)";
@@ -135,7 +135,7 @@ export default async function Page() {
 
   let databaseProducts: ProductDetail[] = [];
   try {
-    const rows = await getProductsByCategory({ data: { category: CATEGORY } });
+    const rows = await getPublicProductsByCategory(CATEGORY);
     databaseProducts = (rows ?? []) as unknown as ProductDetail[];
   } catch (error) {
     console.error("Failed to load vinyl products from database", error);
