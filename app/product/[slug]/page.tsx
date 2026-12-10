@@ -55,7 +55,7 @@ export default async function Page({ params }: Props) {
       ? getPublicCollectionProducts({
           collection: product.collection,
           excludeSlug: slug,
-          limit: 5,
+          limit: 12,
         })
       : Promise.resolve([]),
     product.relatedSlugs?.length
