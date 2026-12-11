@@ -330,7 +330,38 @@ export function ProductPage({
   }, [paused, product.images.length]);
 
   // Prices hidden site-wide: use request-quote flow.
-  const specGroups = groupSpecs(product.specs ?? []);
+  // Golden Hour specifications are verified against Toucan Flooring SKU TFSPC511-F.
+  const goldenHourSpecs: ProductSpec[] = [
+    { label: "Product Code", value: "TFSPC511-F" },
+    { label: "Product Type", value: "SP5 luxury vinyl plank (SPC)" },
+    { label: "Length", value: "1520 mm (59.85 in.)" },
+    { label: "Width", value: "230 mm (9.06 in.)" },
+    { label: "Thickness", value: "6 mm (0.30 in.)" },
+    { label: "Wear Layer", value: "20 mil" },
+    { label: "Pack Coverage", value: "2.7968 m²" },
+    { label: "SQFT Per Box", value: "30.11 sq. ft." },
+    { label: "Pieces per Carton", value: "8 planks" },
+    { label: "Pack Weight", value: "18.3 kg (40.35 lb)" },
+    { label: "Cartons per Pallet", value: "44 boxes" },
+    { label: "Waterproof", value: "100% waterproof" },
+    { label: "Residential Warranty", value: "30 years" },
+    { label: "Commercial Warranty", value: "10 years" },
+    { label: "Certifications", value: "FloorScore certified; low VOC" },
+    { label: "Surface", value: "Real Antique Wood Texture" },
+    { label: "Shade", value: "Light" },
+    { label: "Tone", value: "Warm" },
+    { label: "Colour", value: "Beige & Tan" },
+    { label: "Joining Method", value: "Drop-lock click system" },
+    { label: "Underlayment", value: "1.5 mm pre-attached pad" },
+    { label: "Installation Method", value: "Floating click-lock installation" },
+    { label: "Room Suitability", value: "Residential and light commercial spaces" },
+  ];
+  const goldenHourLabels = new Set(goldenHourSpecs.map((spec) => normalizeSpecLabel(spec.label).toLowerCase()));
+  const displaySpecs =
+    product.slug === "versatile-golden-hour"
+      ? [...(product.specs ?? []).filter((spec) => !goldenHourLabels.has(normalizeSpecLabel(spec.label).toLowerCase())), ...goldenHourSpecs]
+      : product.specs ?? [];
+  const specGroups = groupSpecs(displaySpecs);
   const descriptionParagraphs = (product.longDescription?.trim() || product.description || "")
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
@@ -378,7 +409,7 @@ export function ProductPage({
   const scrollRelatedNext = useCallback(() => relatedEmblaApi?.scrollNext(), [relatedEmblaApi]);
 
   const packCoverage = parseFloat(
-    product.specs?.find((s) => s.label.toLowerCase().includes("pack coverage"))?.value ?? "2.0",
+    displaySpecs.find((s) => s.label.toLowerCase().includes("pack coverage"))?.value ?? "2.0",
   );
   const sqmWithWastage = includeWastage ? sqmInput * 1.1 : sqmInput;
   const packsNeeded = sqmInput > 0 ? Math.ceil(sqmWithWastage / packCoverage) : 0;
@@ -1607,6 +1638,19 @@ export function ProductPage({
                 </div>
               </div>
             </div>
+            {product.slug === "versatile-golden-hour" && (
+              <div className="mt-8 border-t border-border pt-5 text-sm">
+                <span className="font-semibold">Manufacturer product resources: </span>
+                <a
+                  href="https://www.toucanflooring.com/products/tfspc511-f"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#435d41] underline underline-offset-2 hover:text-[#364a34]"
+                >
+                  View Toucan Flooring specifications (TFSPC511-F)
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
