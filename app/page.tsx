@@ -73,7 +73,8 @@ function Index() {
                   src={p.img}
                   alt={p.handle}
                   className="aspect-[3/4] w-full object-cover"
-                  loading="eager"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "low"}
                   width={768}
                   height={1024}
                 />
