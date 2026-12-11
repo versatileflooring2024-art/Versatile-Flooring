@@ -14,6 +14,7 @@ import oakelCitySixInch from "@/scripts/oakel-city-6-inch.json";
 import tilesJson from "@/scripts/tiles.json";
 import weissEngineered from "@/scripts/weiss-engineered.json";
 import wodenEngineered from "@/scripts/woden-engineered.json";
+import generatedProductsData from "@/lib/generated-products.json";
 
 type Spec = { label: string; value: string };
 
@@ -299,7 +300,10 @@ const tileProducts = tileSources.map((tile, index) => {
   );
 });
 
+const generatedProducts = generatedProductsData as unknown as StaticProductInput[];
+
 const staticProductSources: StaticProductInput[] = [
+  ...generatedProducts,
   ...getAllProducts(),
   ...(canadianStandardEngineered as unknown as StaticProductInput[]),
   ...(northernestEngineered as unknown as StaticProductInput[]),
