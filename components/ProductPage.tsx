@@ -357,10 +357,26 @@ export function ProductPage({
     { label: "Room Suitability", value: "Residential and light commercial spaces" },
   ];
   const goldenHourLabels = new Set(goldenHourSpecs.map((spec) => normalizeSpecLabel(spec.label).toLowerCase()));
+  // Oak Mocha details verified against the RenoShop product listing.
+  const oakMochaSpecs: ProductSpec[] = [
+    { label: "Product Type", value: "Engineered hardwood flooring" },
+    { label: "Wood Species", value: "Oak" },
+    { label: "Length", value: "1210 mm (48 in.)" },
+    { label: "Width", value: "165 mm (6.5 in.)" },
+    { label: "Thickness", value: "19.05 mm (3/4 in.)" },
+    { label: "Pack Coverage", value: "Approximately 21.49 sq. ft. per box" },
+    { label: "SQFT Per Box", value: "21.49 sq. ft." },
+    { label: "Finish", value: "UV lacquer" },
+    { label: "Surface", value: "Wire brushed" },
+    { label: "Colour", value: "Mocha" },
+  ];
+  const oakMochaLabels = new Set(oakMochaSpecs.map((spec) => normalizeSpecLabel(spec.label).toLowerCase()));
   const displaySpecs =
     product.slug === "versatile-golden-hour"
       ? [...(product.specs ?? []).filter((spec) => !goldenHourLabels.has(normalizeSpecLabel(spec.label).toLowerCase())), ...goldenHourSpecs]
-      : product.specs ?? [];
+      : product.slug === "versatile-oak-mocha"
+        ? [...(product.specs ?? []).filter((spec) => !oakMochaLabels.has(normalizeSpecLabel(spec.label).toLowerCase())), ...oakMochaSpecs]
+        : product.specs ?? [];
   const specGroups = groupSpecs(displaySpecs);
   const descriptionParagraphs = (product.longDescription?.trim() || product.description || "")
     .split(/\n\s*\n/)
