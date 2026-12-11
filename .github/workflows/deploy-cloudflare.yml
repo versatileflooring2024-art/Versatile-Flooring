@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Export complete product catalogue from SQLite
+        run: node scripts/export-products.mjs
+
       - name: Build OpenNext Worker
         run: npx @opennextjs/cloudflare build
 
