@@ -274,7 +274,7 @@ export function OrderFreeSamplesCatalog({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((product) => (
                 <ProductCard key={product.slug} product={product} />
               ))}
@@ -532,44 +532,51 @@ function ProductCard({ product }: { product: SampleProduct }) {
   };
 
   return (
-    <div className="group min-w-0">
-      <Link href={`/product/${product.slug}`} className="block min-w-0">
-        <div className="relative aspect-[4/3] w-full max-w-full overflow-hidden bg-cream">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="size-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
-          />
-          {product.badge && (
-            <span className="absolute left-2 top-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-foreground shadow-sm">
-              {product.badge}
-            </span>
-          )}
-          <BlackFridayBadge seed={product.slug} />
-        </div>
-        <div className="mt-3">
-          <h3 className="break-words text-sm font-medium leading-tight tracking-[0.02em] text-foreground/90 transition-colors group-hover:text-brand">
+    <article className="group flex min-w-0 flex-col">
+      <Link href={`/product/${product.slug}`} className="relative block w-full min-w-0 overflow-hidden bg-cream">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+        />
+        {product.badge && (
+          <span className="absolute left-3 top-3 rounded-sm bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground shadow-sm">
+            {product.badge}
+          </span>
+        )}
+        <BlackFridayBadge seed={product.slug} />
+      </Link>
+
+      <div className="mt-4 flex flex-1 flex-col text-left">
+        <Link href={`/product/${product.slug}`} className="block min-w-0">
+          <div className="break-words text-xs uppercase tracking-wider text-muted-foreground">
+            {product.collection}
+          </div>
+          <h3 className="mt-1 break-words font-sans text-[19px] font-normal leading-[26px] tracking-normal text-[#202020] transition-colors group-hover:text-brand">
             {product.name}
           </h3>
-          {product.specs.length > 0 && (
-            <div className="mt-1 flex flex-wrap gap-x-2 break-words text-[11px] text-muted-foreground">
-              {product.specs.map((spec) => (
-                <span key={spec.label} className="break-words">
-                  {spec.label}: {spec.value}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </Link>
-      <button
-        type="button"
-        onClick={addSample}
-        className="mt-3 w-full bg-brand px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-brand/90"
-      >
-        Order Free Sample
-      </button>
-    </div>
+        </Link>
+
+        {product.specs.length > 0 && (
+          <div className="mt-3 flex min-w-0 flex-wrap gap-x-4 gap-y-1 border-y border-border py-2.5 text-[13px] leading-[19px] text-gray-700">
+            {product.specs.map((spec) => (
+              <div key={spec.label} className="min-w-0 break-words">
+                <span className="font-medium">{spec.label}:</span> {spec.value}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={addSample}
+          className="mt-4 w-full border border-[#435d41] bg-[#435d41] px-6 py-3.5 text-center text-sm font-normal uppercase tracking-wider text-white transition hover:border-[#364a34] hover:bg-[#364a34]"
+          style={{ fontFamily: "'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+        >
+          Get Your Flooring Sample
+        </button>
+      </div>
+    </article>
   );
 }
