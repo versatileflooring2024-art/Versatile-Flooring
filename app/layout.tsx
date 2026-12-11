@@ -41,6 +41,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/floor-bg.webp"
+          fetchPriority="high"
+        />
+      </head>
       <body>
         <SeoJsonLd />
         <Providers>{children}</Providers>
