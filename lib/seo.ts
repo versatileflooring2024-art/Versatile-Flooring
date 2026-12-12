@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSeoSetting } from "@/lib/api/seo.functions";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://versatileflooring.ca").replace(
   /\/$/,
   "",
 );
@@ -9,9 +9,9 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 export const siteName = "Versatile Flooring";
 
 export const ROOT_SEO = {
-  title: "Versatile Flooring — Premium Wood & Vinyl Flooring",
+  title: "Vinyl, Hardwood & Laminate Flooring Oakville | Versatile Flooring",
   description:
-    "Award-winning engineered wood, LVT, laminate and solid wood floors. Free XL samples next day, price-match promise, reserve and store for free.",
+    "Shop vinyl, hardwood and laminate flooring in Oakville and Burlington. Explore quality floors, request free samples and get expert flooring installation advice.",
   image: "/images/floor-bg.jpg",
 };
 

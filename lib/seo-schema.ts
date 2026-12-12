@@ -106,7 +106,6 @@ export function localBusinessSchema() {
     url: siteUrl,
     image: absoluteUrl("/images/f_about-img01.jpg"),
     telephone: "+12892420798",
-    priceRange: "££",
     address: {
       "@type": "PostalAddress",
       streetAddress: "1144 Speers Rd Unit 2",
@@ -168,7 +167,7 @@ export function productSchema(product: ProductSchemaInput) {
         ? {
             "@type": "Offer",
             url: productUrl,
-            priceCurrency: "GBP",
+            priceCurrency: "CAD",
             price: product.price.toFixed(2),
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
