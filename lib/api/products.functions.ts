@@ -15,6 +15,7 @@ import tilesJson from "@/scripts/tiles.json";
 import weissEngineered from "@/scripts/weiss-engineered.json";
 import wodenEngineered from "@/scripts/woden-engineered.json";
 import generatedProductsData from "@/lib/generated-products.json";
+import { melangeProducts } from "@/lib/melange-products";
 
 type Spec = { label: string; value: string };
 
@@ -314,6 +315,7 @@ const staticProductSources: StaticProductInput[] = [
   ...wodenProducts,
   ...eggerProducts,
   ...tileProducts,
+  ...melangeProducts,
 ];
 
 const staticProductsBySlug = new Map<string, ProductDetail>();
@@ -398,7 +400,13 @@ export async function listProducts() {
     rows.length > 0
       ? rows.map(deserialize)
       : (staticProducts as unknown as ProductDetail[]);
-  return products.map(withVerifiedProductContent);
+  // Keep newly added Melange catalogue items visible even when D1 already
+  // contains the rest of the product catalogue.
+  const productsBySlug = new Map(products.map((product) => [product.slug, product]));
+  for (const product of melangeProducts) {
+    if (!productsBySlug.has(product.slug)) productsBySlug.set(product.slug, product);
+  }
+  return [...productsBySlug.values()].map(withVerifiedProductContent);
 }
 
 export async function getProduct(args: { data: { slug: string } }) {
