@@ -7,7 +7,8 @@ import {
   type QuickFilter,
   type SampleProduct,
 } from "@/components/OrderFreeSamplesCatalog";
-import { getAllProducts, type ProductDetail } from "@/lib/products";
+import { getPublicCatalogueProducts } from "@/lib/products/public-data";
+import type { ProductDetail } from "@/lib/products";
 import { getSeoMetadata } from "@/lib/seo";
 
 type PageProps = {
@@ -78,7 +79,7 @@ function toSampleProduct(product: ProductDetail): SampleProduct {
 
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams;
-  const allProducts = getAllProducts();
+  const allProducts = await getPublicCatalogueProducts();
 
   const requestedFilters: Filters = {
     type: valuesOf(params.type),

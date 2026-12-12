@@ -7,7 +7,6 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { getColorSwatch } from "@/lib/colors";
 import type { ProductDetail } from "@/lib/products";
-import { productToCard, getRelatedProducts, getAllProducts } from "@/lib/products";
 const catVinyl = "/images/cat-vinyl.jpg";
 const catEngineered = "/images/cat-engineered.jpg";
 const catParquet = "/images/cat-parquet.jpg";
@@ -331,46 +330,74 @@ export function ProductPage({
   }, [paused, product.images.length]);
 
   // Prices hidden site-wide: use request-quote flow.
-  const specGroups = groupSpecs(product.specs ?? []);
+  // Golden Hour specifications are verified against Toucan Flooring SKU TFSPC511-F.
+  const goldenHourSpecs: ProductSpec[] = [
+    { label: "Product Code", value: "TFSPC511-F" },
+    { label: "Product Type", value: "SP5 luxury vinyl plank (SPC)" },
+    { label: "Length", value: "1520 mm (59.85 in.)" },
+    { label: "Width", value: "230 mm (9.06 in.)" },
+    { label: "Thickness", value: "6 mm (0.30 in.)" },
+    { label: "Wear Layer", value: "20 mil" },
+    { label: "Pack Coverage", value: "2.7968 m²" },
+    { label: "SQFT Per Box", value: "30.11 sq. ft." },
+    { label: "Pieces per Carton", value: "8 planks" },
+    { label: "Pack Weight", value: "18.3 kg (40.35 lb)" },
+    { label: "Cartons per Pallet", value: "44 boxes" },
+    { label: "Waterproof", value: "100% waterproof" },
+    { label: "Residential Warranty", value: "30 years" },
+    { label: "Commercial Warranty", value: "10 years" },
+    { label: "Certifications", value: "FloorScore certified; low VOC" },
+    { label: "Surface", value: "Real Antique Wood Texture" },
+    { label: "Shade", value: "Light" },
+    { label: "Tone", value: "Warm" },
+    { label: "Colour", value: "Beige & Tan" },
+    { label: "Joining Method", value: "Drop-lock click system" },
+    { label: "Underlayment", value: "1.5 mm pre-attached pad" },
+    { label: "Installation Method", value: "Floating click-lock installation" },
+    { label: "Room Suitability", value: "Residential and light commercial spaces" },
+  ];
+  const goldenHourLabels = new Set(goldenHourSpecs.map((spec) => normalizeSpecLabel(spec.label).toLowerCase()));
+  // Oak Mocha details verified against the RenoShop product listing.
+  const oakMochaSpecs: ProductSpec[] = [
+    { label: "Product Type", value: "Engineered hardwood flooring" },
+    { label: "Wood Species", value: "Oak" },
+    { label: "Length", value: "1210 mm (48 in.)" },
+    { label: "Width", value: "165 mm (6.5 in.)" },
+    { label: "Thickness", value: "19.05 mm (3/4 in.)" },
+    { label: "Pack Coverage", value: "Approximately 21.49 sq. ft. per box" },
+    { label: "SQFT Per Box", value: "21.49 sq. ft." },
+    { label: "Finish", value: "UV lacquer" },
+    { label: "Surface", value: "Wire brushed" },
+    { label: "Colour", value: "Mocha" },
+  ];
+  const oakMochaLabels = new Set(oakMochaSpecs.map((spec) => normalizeSpecLabel(spec.label).toLowerCase()));
+  const displaySpecs =
+    product.slug === "versatile-golden-hour"
+      ? [...(product.specs ?? []).filter((spec) => !goldenHourLabels.has(normalizeSpecLabel(spec.label).toLowerCase())), ...goldenHourSpecs]
+      : product.slug === "versatile-oak-mocha"
+        ? [...(product.specs ?? []).filter((spec) => !oakMochaLabels.has(normalizeSpecLabel(spec.label).toLowerCase())), ...oakMochaSpecs]
+        : product.specs ?? [];
+  const specGroups = groupSpecs(displaySpecs);
   const descriptionParagraphs = (product.longDescription?.trim() || product.description || "")
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
     .filter(Boolean);
   const suggestedProducts = useMemo(() => {
-    const related =
-      relatedProducts && relatedProducts.length > 0
-        ? relatedProducts
-        : product.relatedSlugs
-          ? getRelatedProducts(product.relatedSlugs)
-          : [];
-    const allProducts = getAllProducts();
-    const fallbackSource =
-      collectionProductsProp && collectionProductsProp.length > 0
-        ? collectionProductsProp
-        : allProducts;
-    const sameCollection = fallbackSource.filter(
-      (p) => p.collection === product.collection && p.slug !== product.slug,
-    );
     const seen = new Set<string>([product.slug]);
-    return [...related, ...sameCollection, ...allProducts]
-      .filter((p) => {
-        if (seen.has(p.slug)) return false;
-        seen.add(p.slug);
+    return [...(relatedProducts ?? []), ...(collectionProductsProp ?? [])]
+      .filter((item) => {
+        if (seen.has(item.slug)) return false;
+        seen.add(item.slug);
         return true;
       })
       .slice(0, 15);
   }, [product, relatedProducts, collectionProductsProp]);
 
   const collectionProducts = useMemo(() => {
-    const source =
-      collectionProductsProp && collectionProductsProp.length > 0
-        ? collectionProductsProp
-        : getAllProducts();
-    const all = source.filter((p) => p.collection && p.collection === product.collection);
-    const current = all.find((p) => p.slug === product.slug) || product;
-    const others = all.filter((p) => p.slug !== product.slug).slice(0, 4);
-    const items = current ? [current, ...others] : others.slice(0, 5);
-    return items.slice(0, 5);
+    const others = (collectionProductsProp ?? [])
+      .filter((item) => item.collection === product.collection && item.slug !== product.slug)
+      .slice(0, 4);
+    return [product, ...others].slice(0, 5);
   }, [product, collectionProductsProp]);
 
   const [relatedEmblaRef, relatedEmblaApi] = useEmblaCarousel({
@@ -398,7 +425,7 @@ export function ProductPage({
   const scrollRelatedNext = useCallback(() => relatedEmblaApi?.scrollNext(), [relatedEmblaApi]);
 
   const packCoverage = parseFloat(
-    product.specs?.find((s) => s.label.toLowerCase().includes("pack coverage"))?.value ?? "2.0",
+    displaySpecs.find((s) => s.label.toLowerCase().includes("pack coverage"))?.value ?? "2.0",
   );
   const sqmWithWastage = includeWastage ? sqmInput * 1.1 : sqmInput;
   const packsNeeded = sqmInput > 0 ? Math.ceil(sqmWithWastage / packCoverage) : 0;
@@ -761,7 +788,7 @@ export function ProductPage({
                 </div>
                 <div className="del_info">
                   <p>
-                    Delivery available from <b>Tuesday, 9 June</b>
+                    Delivery available from <b>Tuesday, 17 March</b>
                   </p>
                 </div>
               </div>
@@ -1627,6 +1654,19 @@ export function ProductPage({
                 </div>
               </div>
             </div>
+            {product.slug === "versatile-golden-hour" && (
+              <div className="mt-8 border-t border-border pt-5 text-sm">
+                <span className="font-semibold">Manufacturer product resources: </span>
+                <a
+                  href="https://www.toucanflooring.com/products/tfspc511-f"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#435d41] underline underline-offset-2 hover:text-[#364a34]"
+                >
+                  View Toucan Flooring specifications (TFSPC511-F)
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -1727,7 +1767,7 @@ export function ProductPage({
               <div className="overflow-hidden" ref={relatedEmblaRef}>
                 <div className="flex gap-8">
                   {suggestedProducts.map((r) => {
-                    const card = productToCard(r);
+                    const card = { img: r.images?.[0] || catEngineered, name: r.name, badge: r.badge };
                     const salesMessage = salesMessageFor(r.slug);
                     const width = r.specs?.find((s) => s.label === "Width")?.value;
                     const thickness = r.specs?.find((s) => s.label === "Thickness")?.value;
@@ -1783,7 +1823,7 @@ export function ProductPage({
                               </h3>
                             </Link>
                             <div className="mt-2">
-                              <span className="text-sm font-medium text-muted-foreground">
+                              <span className="inline-flex items-center rounded-md bg-[#435d41] px-3 py-1.5 text-sm font-semibold text-white shadow-sm">
                                 Price on request
                               </span>
                             </div>

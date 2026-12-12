@@ -229,8 +229,8 @@ export function Footer() {
                     </g>
                   </svg>
                 ),
-                title: "Fast, Flexible Delivery",
-                desc: "We'll deliver when it suits you best - even the very next day!",
+                title: "Local Delivery Options",
+                desc: "Delivery availability and timing confirmed for your location before your order is finalized.",
                 href: "/delivery",
               },
               {

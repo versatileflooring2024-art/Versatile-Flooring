@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { detectColourGroups, getColorSwatch } from "@/lib/colors";
 import { BlackFridayBadge } from "./BlackFridayBadge";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 const SHOWCASE_COLLECTIONS = new Set([
   "Egger Pro",
   "1867 Floors",
@@ -166,9 +166,7 @@ function productToCard(p: ProductDetailLike): Product {
     badge: p.badge ?? undefined,
     keywords: (p.specs ?? []).map((spec) => `${spec.label} ${spec.value}`).join(" "),
     specs: p.specs ?? [],
-    colourGroups:
-      p.colourGroups ??
-      detectColourGroups({ name: p.name, collection: p.collection, specs: p.specs }),
+    colourGroups: p.colourGroups,
   };
 }
 
@@ -483,10 +481,13 @@ function CategoryPageContent(props: CategoryPageProps) {
   const searchParams = useSearchParams();
   const search = searchParams.toString();
   const [dbProducts, setDbProducts] = useState<Product[]>([]);
+  // Defer expensive filter-count aggregation until after hydration so it does not run during Worker SSR.
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => setHasMounted(true), []);
 
   useEffect(() => {
     if (!category) return;
-    getProductsByCategory({ data: { category } })
+    getPublicProductsByCategory(category)
       .then((rows) => {
         if (Array.isArray(rows)) setDbProducts(rows.map(productToCard));
       })
@@ -494,12 +495,24 @@ function CategoryPageContent(props: CategoryPageProps) {
   }, [category]);
 
   const staticSlugs = new Set(staticProducts.map((p) => p.slug));
+  const hasInitialColourFilter = searchParams
+    .getAll("filter")
+    .some((filter) => /^(colour|color):/i.test(filter));
+  const needsColourGroups =
+    filters.some((group) => group.label === "Colour" || group.label === "Color") &&
+    (hasMounted || hasInitialColourFilter);
   const merged = [...staticProducts, ...dbProducts.filter((p) => !staticSlugs.has(p.slug))].map(
     (product) => ({
       ...product,
       colourGroups:
         product.colourGroups ??
-        detectColourGroups({ name: product.name, collection: product.collection }),
+        (needsColourGroups
+          ? detectColourGroups({
+              name: product.name,
+              collection: product.collection,
+              specs: product.specs,
+            })
+          : []),
     }),
   );
   const products = showAllProducts
@@ -522,32 +535,6 @@ function CategoryPageContent(props: CategoryPageProps) {
     setActiveTags(tagsFromSearchParams(params));
     setVisibleCount(PAGE_SIZE);
   }, [search, PAGE_SIZE]);
-
-  const productRating = useMemo(() => {
-    const ratings: Record<string, { stars: number; count: number }> = {};
-    const seen = new Set<string>();
-    for (const p of products) {
-      if (seen.has(p.slug)) continue;
-      seen.add(p.slug);
-      const h = hashString(p.slug);
-      ratings[p.slug] = {
-        stars: 3.5 + (h % 15) / 10,
-        count: 39 + (h % 52),
-      };
-    }
-    return ratings;
-  }, [products]);
-
-  const salesMessages = useMemo(() => {
-    const messages: Record<string, SalesMessage> = {};
-    const seen = new Set<string>();
-    for (const p of products) {
-      if (seen.has(p.slug)) continue;
-      seen.add(p.slug);
-      messages[p.slug] = salesMessageFor(p.slug);
-    }
-    return messages;
-  }, [products]);
 
   const updateUrl = (nextFilters: Record<string, string[]>, nextTags: string[]) => {
     const params = new URLSearchParams();
@@ -636,6 +623,8 @@ function CategoryPageContent(props: CategoryPageProps) {
       .includes(tag.toLowerCase());
 
   const filterCounts = useMemo(() => {
+    // Filter counts are display enhancements; compute them in the browser, not during Worker SSR.
+    if (!hasMounted) return {};
     const counts: Record<string, number> = {};
     for (const group of filters) {
       for (const option of group.options) {
@@ -646,7 +635,7 @@ function CategoryPageContent(props: CategoryPageProps) {
       }
     }
     return counts;
-  }, [filters, products]);
+  }, [filters, products, hasMounted]);
 
   const filtered =
     Object.keys(selectedFilters).length > 0
@@ -668,6 +657,19 @@ function CategoryPageContent(props: CategoryPageProps) {
   const visibleProducts = sorted.slice(0, visibleCount);
   const hasMore = visibleCount < sorted.length;
   const totalCount = sorted.length;
+
+  // Only cards in the initial/current viewport need their decorative rating and sales badges.
+  // Avoid iterating over the entire catalogue during every server render.
+  const productRating: Record<string, { stars: number; count: number }> = {};
+  const salesMessages: Record<string, SalesMessage> = {};
+  for (const product of visibleProducts) {
+    const h = hashString(product.slug);
+    productRating[product.slug] = {
+      stars: 3.5 + (h % 15) / 10,
+      count: 39 + (h % 52),
+    };
+    salesMessages[product.slug] = salesMessageFor(product.slug);
+  }
 
   return (
     <div className="bg-white text-foreground">

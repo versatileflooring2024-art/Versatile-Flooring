@@ -1,8 +1,7 @@
 import { CategoryPage } from "@/components/CategoryPage";
 import type { FilterGroup, Product } from "@/components/CategoryPage";
-import { getAllProducts } from "@/lib/products";
 import type { ProductDetail } from "@/lib/products";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import { getSeoMetadata } from "@/lib/seo";
 
 const CATEGORY = "Luxury Vinyl (LVT)";
@@ -120,10 +119,10 @@ function toCard(product: ProductDetail, name: string): Product {
 export async function generateMetadata() {
   return getSeoMetadata({
     path: "/vinyl",
-    title: "Luxury Vinyl Flooring",
+    title: "Vinyl Flooring in Oakville & Burlington",
     description:
-      "Shop waterproof SPC, glue-down and click LVT flooring. Compare wood and stone effects, order free samples and find the right luxury vinyl floor for your home.",
-    keywords: ["luxury vinyl flooring", "LVT flooring", "waterproof flooring", "SPC flooring"],
+      "Shop vinyl flooring in Oakville and Burlington at Versatile Flooring. Explore waterproof luxury vinyl, SPC and glue-down options, compare styles and get expert advice on flooring and installation.",
+    keywords: ["vinyl flooring Oakville", "vinyl flooring Burlington", "luxury vinyl flooring", "LVT flooring", "SPC flooring"],
     image: FALLBACK_IMAGE,
   });
 }
@@ -131,11 +130,9 @@ export async function generateMetadata() {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const staticProducts = getAllProducts().filter((product) => product.category === CATEGORY);
-
   let databaseProducts: ProductDetail[] = [];
   try {
-    const rows = await getProductsByCategory({ data: { category: CATEGORY } });
+    const rows = await getPublicProductsByCategory(CATEGORY);
     databaseProducts = (rows ?? []) as unknown as ProductDetail[];
   } catch (error) {
     console.error("Failed to load vinyl products from database", error);
@@ -154,10 +151,11 @@ export default async function Page() {
     .sort((a, b) => b[1] - a[1])
     .forEach(([collection], index) => collectionRank.set(collection, index));
 
-  const fallbackProducts = databaseProducts.length === 0 ? staticProducts : [];
-  const ordered = [
-    ...fallbackProducts,
-    ...[...databaseProducts].sort((a, b) => {
+  const hasDatabaseProducts = databaseProducts.some(
+    (product) => typeof (product as ProductDetail & { id?: number }).id === "number",
+  );
+  const ordered = hasDatabaseProducts
+    ? [...databaseProducts].sort((a, b) => {
       const priceSort = Number(b.price > 0) - Number(a.price > 0);
       if (priceSort !== 0) return priceSort;
       const rankSort =
@@ -168,8 +166,8 @@ export default async function Page() {
         ((a as ProductDetail & { id?: number }).id ?? 0) -
         ((b as ProductDetail & { id?: number }).id ?? 0)
       );
-    }),
-  ];
+    })
+    : databaseProducts;
 
   const seenSlugs = new Set<string>();
   const products: Product[] = [];

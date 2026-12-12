@@ -7,7 +7,7 @@ function priorityFor(path: string) {
   if (path === "/") return 1;
   if (path.startsWith("/product/")) return 0.7;
   if (
-    ["/engineered-wood", "/vinyl", "/vinyl-flooring", "/laminate", "/solid-wood", "/tile"].includes(
+    ["/engineered-wood", "/vinyl", "/laminate", "/solid-wood", "/tile"].includes(
       path,
     )
   ) {
@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const paths = new Map<string, (typeof productEntries)[number]>();
   for (const path of SEO_PATH_OPTIONS) {
+    if (path === "/vinyl-flooring") continue;
     paths.set(path, { path, modified: new Date(), images: [] });
   }
   for (const entry of productEntries) {

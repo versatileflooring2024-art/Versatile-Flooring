@@ -1,8 +1,7 @@
 import { CategoryPage } from "@/components/CategoryPage";
 import type { FilterGroup, Product } from "@/components/CategoryPage";
-import { getAllProducts } from "@/lib/products";
 import type { ProductDetail } from "@/lib/products";
-import { getProductsByCategory } from "@/lib/api/products.functions";
+import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import { getSeoMetadata } from "@/lib/seo";
 
 const CATEGORY = "Solid Wood";
@@ -49,18 +48,15 @@ export async function generateMetadata() {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const staticProducts = getAllProducts().filter((product) => product.category === CATEGORY);
-
   let databaseProducts: ProductDetail[] = [];
   try {
-    const rows = await getProductsByCategory({ data: { category: CATEGORY } });
+    const rows = await getPublicProductsByCategory(CATEGORY);
     databaseProducts = (rows ?? []) as unknown as ProductDetail[];
   } catch (error) {
     console.error("Failed to load solid wood products from database", error);
   }
 
-  const source = databaseProducts.length > 0 ? databaseProducts : staticProducts;
-  const products = source.map(toCard);
+  const products = databaseProducts.map(toCard);
 
   return (
     <CategoryPage

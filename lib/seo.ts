@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSeoSetting } from "@/lib/api/seo.functions";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://versatileflooring.ca").replace(
   /\/$/,
   "",
 );
@@ -9,9 +9,9 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 export const siteName = "Versatile Flooring";
 
 export const ROOT_SEO = {
-  title: "Versatile Flooring — Premium Wood & Vinyl Flooring",
+  title: "Flooring Sales & Installation in Oakville and Burlington",
   description:
-    "Award-winning engineered wood, LVT, laminate and solid wood floors. Free XL samples next day, price-match promise, reserve and store for free.",
+    "Shop vinyl, laminate and hardwood flooring with professional advice and installation from Versatile Flooring in Oakville and Burlington.",
   image: "/images/floor-bg.jpg",
 };
 
@@ -36,18 +36,19 @@ const pageSeo: Record<string, Omit<SeoMetadataInput, "path">> = {
     section: "Engineered Wood",
   },
   "/vinyl": {
-    title: "Luxury Vinyl Flooring",
+    title: "Vinyl Flooring in Oakville & Burlington",
     description:
-      "Explore waterproof luxury vinyl flooring with click and glue-down options in leading brands. Browse LVT styles, compare specs and order free samples next day.",
+      "Explore vinyl flooring in Oakville and Burlington at Versatile Flooring. Compare waterproof luxury vinyl, SPC and glue-down options, browse styles and get expert advice on flooring and installation.",
     image: "/images/Vinyl-img01.jpg",
     section: "Luxury Vinyl",
   },
   "/vinyl-flooring": {
-    title: "Vinyl Flooring Canada",
+    title: "Vinyl Flooring Landing Page",
     description:
-      "Discover premium vinyl flooring for Canadian homes and businesses. Waterproof, durable and easy to maintain, with expert advice and free sample delivery.",
+      "Explore flooring options and services from Versatile Flooring.",
     image: "/images/Vinyl-img02.jpg",
     section: "Luxury Vinyl",
+    robots: "noindex,follow",
   },
   "/laminate": {
     title: "Laminate Flooring",
@@ -341,7 +342,10 @@ export async function getSeoMetadata(input: SeoMetadataInput): Promise<Metadata>
   const canonical = absoluteUrl(resolve(setting?.canonical, path));
   const ogTitle = resolve(setting?.ogTitle, title);
   const ogDescription = resolve(setting?.ogDescription, description);
-  const robotsValue = setting?.robots?.trim() || input.robots || "index,follow";
+  const robotsValue =
+    path === "/vinyl-flooring"
+      ? "noindex,follow"
+      : setting?.robots?.trim() || input.robots || "index,follow";
   const twitterSite = process.env.NEXT_PUBLIC_TWITTER_HANDLE?.replace(/^@/, "");
 
   return {
@@ -358,7 +362,7 @@ export async function getSeoMetadata(input: SeoMetadataInput): Promise<Metadata>
       url: canonical,
       title: ogTitle,
       description: ogDescription,
-      locale: "en_GB",
+      locale: "en_CA",
       images: image ? [{ url: absoluteUrl(image), alt: ogTitle }] : undefined,
       ...(input.publishedTime ? { publishedTime: input.publishedTime } : {}),
     },
