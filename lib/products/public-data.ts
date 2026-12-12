@@ -4,6 +4,7 @@ import { and, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { detectColourGroups } from "@/lib/colors";
 import type { ProductDetail } from "@/lib/products";
+import { melangeProducts } from "@/lib/melange-products";
 
 type ProductSpec = { label: string; value: string };
 
@@ -53,7 +54,12 @@ export async function getPublicCatalogueProducts(
       .orderBy(schema.products.createdAt)
       .all();
     if (rows.length > 0) {
-      return rows.map((row) => deserializeProduct(row, includeColourGroups));
+      const products = rows.map((row) => deserializeProduct(row, includeColourGroups));
+      const bySlug = new Map(products.map((product) => [product.slug, product]));
+      for (const product of melangeProducts) {
+        if (!bySlug.has(product.slug)) bySlug.set(product.slug, product);
+      }
+      return [...bySlug.values()];
     }
   } catch {
     // Use the full bundled catalogue when the database is unavailable.
@@ -96,7 +102,16 @@ export async function getPublicProductsByCategory(
       .from(schema.products)
       .where(eq(schema.products.category, category))
       .all();
-    if (rows.length > 0) return rows.map((row) => deserializeProduct(row, false));
+    if (rows.length > 0) {
+      const products = rows.map((row) => deserializeProduct(row, false));
+      const bySlug = new Map(products.map((product) => [product.slug, product]));
+      for (const product of melangeProducts) {
+        if (product.category === category && !bySlug.has(product.slug)) {
+          bySlug.set(product.slug, product);
+        }
+      }
+      return [...bySlug.values()];
+    }
   } catch {
     // Use the bundled catalogue when the database is unavailable.
   }
@@ -129,7 +144,18 @@ export async function getPublicCollectionProducts(args: {
     const rows = await (limit ? query.limit(limit).all() : query.all());
     if (rows.length > 0) {
       const items = rows.map((row) => deserializeProduct(row, false));
-      return limit ? items.slice(0, limit) : items;
+      const bySlug = new Map(items.map((product) => [product.slug, product]));
+      for (const product of melangeProducts) {
+        if (
+          product.collection === collection &&
+          product.slug !== excludeSlug &&
+          !bySlug.has(product.slug)
+        ) {
+          bySlug.set(product.slug, product);
+        }
+      }
+      const merged = [...bySlug.values()];
+      return limit ? merged.slice(0, limit) : merged;
     }
   } catch {
     // Use the bundled catalogue when the database is unavailable.
@@ -160,6 +186,11 @@ export async function getPublicProductsBySlugs(
       const bySlug = new Map<string, ProductDetail>(
         rows.map((row) => deserializeProduct(row, false)).map((product) => [product.slug, product]),
       );
+      for (const product of melangeProducts) {
+        if (slugs.includes(product.slug) && !bySlug.has(product.slug)) {
+          bySlug.set(product.slug, product);
+        }
+      }
       return slugs
         .map((slug) => bySlug.get(slug))
         .filter((product): product is ProductDetail => product !== undefined);
