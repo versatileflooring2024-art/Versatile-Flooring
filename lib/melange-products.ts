@@ -16,7 +16,7 @@ const sharedSpecs = [
 const products: Array<Omit<ProductDetail, "colourGroups">> = [
   {
     slug: "melange-harbour-bay", name: "Harbour Bay", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-harbour-bay.webp"], rating: 4.5, reviewCount: 0,
     description: "Harbour Bay is a warm-toned SPC vinyl plank with a waterproof rigid core and a stain-, UV- and skid-resistant surface.",
     longDescription: "Harbour Bay by Melange Floors is a rigid SPC vinyl plank designed for residential and medium-commercial interiors. Its micro-bevelled edges define each plank, while the treated surface helps resist stains, UV fading and slipping. The manufacturer reports successful castor-chair testing after 25,000 cycles and a Bfl-s1 fire classification.",
     features: ["Waterproof SPC rigid core", "Stain-, UV- and skid-resistant surface", "Micro-bevelled plank edges", "25,000-cycle castor-chair test: no visible damage", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -25,7 +25,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-cayo", name: "Cayo", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-cayo.webp"], rating: 4.5, reviewCount: 0,
     description: "Cayo is a waterproof SPC vinyl plank with a rigid stone-composite core and a natural, tranquil look.",
     longDescription: "Cayo by Melange Floors combines a rigid SPC core with a micro-bevelled plank profile. Its technical results include passing electrical-behaviour, flexibility, thermal-resistance, chemical-resistance and abrasion tests. The manufacturer also reports no visible damage after 25,000 castor-chair cycles.",
     features: ["Waterproof SPC construction", "Micro-bevelled edges", "Stain-, UV- and skid-resistant surface", "25,000-cycle castor-chair test passed", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -34,7 +34,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-river", name: "River", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-river.webp"], rating: 4.5, reviewCount: 0,
     description: "River is a quiet, classic SPC vinyl plank with a waterproof core and a stain- and UV-resistant surface.",
     longDescription: "River by Melange Floors uses a rigid stone-composite core for waterproof performance and dimensional stability. Its surface treatment is designed to resist stains, UV exposure and slipping. The manufacturer reports no visible damage after 25,000 cycles in castor-chair testing.",
     features: ["Waterproof SPC rigid core", "Stain-, UV- and skid-resistant surface", "Micro-bevelled edges", "25,000-cycle castor-chair test: no visible damage", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -43,7 +43,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-arroyo", name: "Arroyo", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-arroyo.webp"], rating: 4.5, reviewCount: 0,
     description: "Arroyo is a light-toned waterproof SPC plank with a micro-bevelled edge and a durable treated surface.",
     longDescription: "Arroyo by Melange Floors is a rigid, waterproof stone-composite plank suited to damp rooms and below-grade spaces. Its published test results include EN 13893 Class DS slip resistance, a Bfl-s1 fire rating and an EN 71-3 toxic-element pass.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "EN 13893 Class DS slip resistance", "Bfl-s1 fire rating", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -52,7 +52,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-matira", name: "Matira", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-matira.webp"], rating: 4.5, reviewCount: 0,
     description: "Matira is a fresh, contemporary waterproof SPC vinyl plank with a rigid stone-composite core.",
     longDescription: "Matira by Melange Floors features a micro-bevelled profile and a 0.5 mm wear layer over its rigid SPC construction. The manufacturer reports an EN 71-3 toxic-element test result with no heavy metals, formaldehyde or phthalates.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "0.5 mm wear layer", "EN 71-3 toxic-element test passed", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -61,7 +61,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-angel-reef", name: "Angel Reef", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-angel-reef.webp"], rating: 4.5, reviewCount: 0,
     description: "Angel Reef is a nature-inspired SPC vinyl plank with a waterproof core and a sound-absorbing pad test result.",
     longDescription: "Angel Reef by Melange Floors is a micro-bevelled SPC plank with a 1 mm IXPE padding test noted by the supplier. Slip resistance is reported as EN 13893 Class DS and BS 7976-2 at 72/70; the toxic-element test reports no heavy metals, formaldehyde or phthalates.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "1 mm IXPE padding effect noted as passed", "EN 13893 Class DS slip resistance", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -70,7 +70,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-danube", name: "Danube", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-danube.webp"], rating: 4.5, reviewCount: 0,
     description: "Danube is a modern waterproof SPC vinyl plank with a micro-bevelled profile and treated wear surface.",
     longDescription: "Danube from the Melange Floors Wave SPC series has a rigid waterproof core and a surface treated for stain resistance, UV protection and skid resistance. The manufacturer reports no visible damage after 25,000 castor-chair cycles and an EN 12664 thermal-resistance pass.",
     features: ["Waterproof SPC rigid core", "Stain-, UV- and skid-resistant surface", "Micro-bevelled edges", "25,000-cycle castor-chair test passed", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -79,7 +79,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-cape", name: "Cape", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-cape.webp"], rating: 4.5, reviewCount: 0,
     description: "Cape is a rigid waterproof SPC floor with a micro-bevelled profile and a refined vintage-inspired colour.",
     longDescription: "Cape by Melange Floors is a rigid SPC plank with a 2,100 kg/m³ core density. The manufacturer reports residual indentation of 0.06 mm, with squareness at 0.18 mm and straightness at 0.07 mm. Its surface is treated to resist stains, UV exposure and slipping.",
     features: ["Waterproof SPC rigid core", "Stain-, UV- and skid-resistant surface", "Micro-bevelled edges", "Residual indentation reported at 0.06 mm", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -88,7 +88,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-isla", name: "Isla", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-isla.webp"], rating: 4.5, reviewCount: 0,
     description: "Isla is an uplifting waterproof SPC plank for modern and traditional interiors.",
     longDescription: "Isla by Melange Floors uses a rigid stone-composite core and a micro-bevelled edge. Its published results include Class DS slip resistance, a Bfl-s1 fire classification, smoke density below 450 and dimensional stability of 0.03% under KSM 3802 at 80°C for six hours.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "Class DS slip resistance", "Bfl-s1 fire classification", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -97,7 +97,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-shore", name: "Shore", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-shore.webp"], rating: 4.5, reviewCount: 0,
     description: "Shore is a waterproof SPC vinyl plank with a subtle sound-reduction test result and a micro-bevelled edge.",
     longDescription: "Shore by Melange Floors has a rigid stone-composite core, a 0.5 mm wear layer and a micro-bevelled profile. The technical sheet reports 2 dB sound reduction under EN ISO 717-2, Bfl-s1 fire behaviour and no visible surface damage after 25,000 castor-chair cycles.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "2 dB sound reduction result", "Bfl-s1 fire classification", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -106,7 +106,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-talia", name: "Talia", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-talia.webp"], rating: 4.5, reviewCount: 0,
     description: "Talia is a classic, warm-toned SPC plank with a skid-resistant surface and waterproof rigid core.",
     longDescription: "Talia by Melange Floors has a micro-bevelled SPC construction with stain- and UV-resistant surface treatment. The technical description reports EN 13893 Class DS slip resistance and colour fastness of 6 or better under ISO 105-B02.",
     features: ["Waterproof SPC rigid core", "Stain-, UV- and skid-resistant surface", "Micro-bevelled edges", "EN 13893 Class DS slip resistance", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -115,7 +115,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-cove", name: "Cove", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-cove.webp"], rating: 4.5, reviewCount: 0,
     description: "Cove is a delicate, natural-toned SPC plank with waterproof construction and a micro-bevelled edge.",
     longDescription: "Cove by Melange Floors is a waterproof stone-composite vinyl plank with a 2,100 kg/m³ core and 0.5 mm wear layer. The technical sheet reports colour fastness of at least grade 6, passing heat-stability, chemical-resistance and castor-chair tests, plus tight plank geometry.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "Colour fastness grade 6 or higher", "Heat stability, chemical resistance and castor-chair stability tests passed", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -124,7 +124,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-aaron-oak", name: "Aaron Oak", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-aaron-oak.webp"], rating: 4.5, reviewCount: 0,
     description: "Aaron Oak is a traditional wood-look SPC plank with a waterproof core and micro-bevelled edges.",
     longDescription: "Aaron Oak from the Melange Wave SPC line features a 2,100 kg/m³ core, 0.5 mm wear layer and 7.0 mm total thickness. The published results include dimensional stability within 0.25%, 2 dB sound reduction and passing flexibility and colour-fastness tests.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "Stain-, UV- and skid-resistant surface", "2 dB sound reduction result", "30-year residential / 10-year medium-commercial limited wear warranty"],
@@ -133,7 +133,7 @@ const products: Array<Omit<ProductDetail, "colourGroups">> = [
   },
   {
     slug: "melange-zale", name: "Zale", collection: "Melange Floors", category: "Vinyl",
-    price: 0, images: [], rating: 4.5, reviewCount: 0,
+    price: 0, images: ["/images/products/melange-zale.webp"], rating: 4.5, reviewCount: 0,
     description: "Zale is a richly patterned SPC vinyl plank with a rigid waterproof core and micro-bevelled profile.",
     longDescription: "Zale by Melange Floors is a rigid SPC plank with a 2,100 kg/m³ core and a 0.5 mm wear layer. Its technical results include EN 433 indentation of 0.1 or less and 2 dB sound reduction. The manufacturer notes that a 1 mm IXPE pad adds sound absorption and noise reduction.",
     features: ["Waterproof SPC rigid core", "Micro-bevelled edges", "EN 433 residual indentation ≤0.1", "2 dB sound reduction result", "30-year residential / 10-year medium-commercial limited wear warranty"],
