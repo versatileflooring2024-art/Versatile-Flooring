@@ -119,10 +119,10 @@ function toCard(product: ProductDetail, name: string): Product {
 export async function generateMetadata() {
   return getSeoMetadata({
     path: "/vinyl",
-    title: "Luxury Vinyl Flooring",
+    title: "Vinyl Flooring in Oakville & Burlington",
     description:
-      "Shop waterproof SPC, glue-down and click LVT flooring. Compare wood and stone effects, order free samples and find the right luxury vinyl floor for your home.",
-    keywords: ["luxury vinyl flooring", "LVT flooring", "waterproof flooring", "SPC flooring"],
+      "Shop vinyl flooring in Oakville and Burlington at Versatile Flooring. Explore waterproof luxury vinyl, SPC and glue-down options, compare styles and get expert advice on flooring and installation.",
+    keywords: ["vinyl flooring Oakville", "vinyl flooring Burlington", "luxury vinyl flooring", "LVT flooring", "SPC flooring"],
     image: FALLBACK_IMAGE,
   });
 }
