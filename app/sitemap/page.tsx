@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { getSeoMetadata } from "@/lib/seo";
+import { listProducts } from "@/lib/api/products.functions";
+import { getAllProducts, type ProductDetail } from "@/lib/products";
 
 export async function generateMetadata() {
   return getSeoMetadata({
     path: "/sitemap",
     title: "Website Sitemap",
     description:
-      "Browse Versatile Flooring's flooring collections, installation services, customer resources, and Oakville showroom information.",
-    keywords: ["Versatile Flooring sitemap", "flooring Oakville", "flooring products"],
+      "Browse every flooring product, collection, installation service, customer resource, and Oakville showroom page at Versatile Flooring.",
+    keywords: ["Versatile Flooring sitemap", "flooring products", "flooring Oakville"],
   });
 }
 
@@ -57,7 +59,43 @@ const SECTIONS = [
   },
 ];
 
-export default function SitemapPage() {
+async function getSitemapProducts(): Promise<ProductDetail[]> {
+  const catalogueProducts = getAllProducts();
+  let availableProducts: ProductDetail[] = [];
+
+  try {
+    availableProducts = await listProducts();
+  } catch (error) {
+    console.error("Unable to load database products for HTML sitemap:", error);
+  }
+
+  const uniqueProducts = new Map<string, ProductDetail>();
+  for (const product of [...availableProducts, ...catalogueProducts]) {
+    if (product?.slug && product?.name && !uniqueProducts.has(product.slug)) {
+      uniqueProducts.set(product.slug, product);
+    }
+  }
+
+  return [...uniqueProducts.values()].sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
+}
+
+export default async function SitemapPage() {
+  const products = await getSitemapProducts();
+  const productsByCategory = new Map<string, ProductDetail[]>();
+
+  for (const product of products) {
+    const category = product.category?.trim() || product.collection?.trim() || "Other products";
+    const items = productsByCategory.get(category) ?? [];
+    items.push(product);
+    productsByCategory.set(category, items);
+  }
+
+  const productGroups = [...productsByCategory.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  );
+
   return (
     <main className="bg-white text-foreground">
       <div className="border-b border-border bg-cream">
@@ -77,8 +115,8 @@ export default function SitemapPage() {
             Website Sitemap
           </h1>
           <p className="mt-4 leading-7 text-muted-foreground">
-            Find flooring collections, installation information, customer resources, and ways to
-            contact Versatile Flooring in Oakville.
+            Find our flooring collections, every listed product, installation information,
+            customer resources, and ways to contact Versatile Flooring in Oakville.
           </p>
         </div>
 
@@ -106,6 +144,48 @@ export default function SitemapPage() {
             </section>
           ))}
         </div>
+
+        <section className="mt-14" aria-labelledby="all-products">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
+            <div>
+              <h2 id="all-products" className="font-serif text-2xl font-semibold">
+                All Flooring Products
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Browse every product currently available in our catalogue.
+              </p>
+            </div>
+            <p className="text-sm font-medium text-muted-foreground">
+              {products.length} products
+            </p>
+          </div>
+
+          {productGroups.length > 0 ? (
+            <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {productGroups.map(([category, items]) => (
+                <section key={category} aria-label={category}>
+                  <h3 className="font-semibold">{category}</h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {items.map((product) => (
+                      <li key={product.slug}>
+                        <Link
+                          href={`/product/${encodeURIComponent(product.slug)}`}
+                          className="text-sm leading-6 text-muted-foreground underline-offset-4 transition-colors hover:text-brand hover:underline"
+                        >
+                          {product.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-6 text-sm text-muted-foreground">
+              Product links are temporarily unavailable. Please browse our flooring collections.
+            </p>
+          )}
+        </section>
       </section>
     </main>
   );
