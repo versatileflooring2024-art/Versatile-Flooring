@@ -394,6 +394,8 @@ export function Footer() {
           </div>
           <div className="mt-12 border-t border-background/20 pt-6 text-xs text-background/60">
             &copy; {new Date().getFullYear()} Versatile Flooring. All rights reserved.
+            <span className="mx-2">·</span>
+            <a href="/sitemap" className="hover:text-background">Sitemap</a>
           </div>
         </div>
       </div>
