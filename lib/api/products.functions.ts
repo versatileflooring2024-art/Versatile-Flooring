@@ -77,9 +77,12 @@ export async function getProduct(args: { data: { slug: string } }) {
       .get(),
   );
   if (!row) {
-    const { staticProductsBySlug } = await import("./static-products");
-    const fallback = staticProductsBySlug.get(slug);
+    const { getProductBySlug } = await import("@/lib/products");
+    const fallback = getProductBySlug(slug);
     if (fallback) return fallback;
+    const { staticProductsBySlug } = await import("./static-products");
+    const supplementalFallback = staticProductsBySlug.get(slug);
+    if (supplementalFallback) return supplementalFallback;
     throw new Error("Product not found");
   }
   return deserialize(row);
@@ -101,10 +104,17 @@ export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
     rows.map(deserialize).map((p) => [p.slug, p as ProductDetail]),
   );
   if (bySlug.size === 0) {
-    const { staticProductsBySlug } = await import("./static-products");
+    const { getProductBySlug } = await import("@/lib/products");
     for (const slug of slugs) {
-      const fallback = staticProductsBySlug.get(slug);
+      const fallback = getProductBySlug(slug);
       if (fallback) bySlug.set(slug, fallback);
+    }
+    if (bySlug.size === 0) {
+      const { staticProductsBySlug } = await import("./static-products");
+      for (const slug of slugs) {
+        const fallback = staticProductsBySlug.get(slug);
+        if (fallback) bySlug.set(slug, fallback);
+      }
     }
   }
   return slugs
@@ -245,11 +255,18 @@ export async function getProductsByCollection(args: {
   let items: ProductDetail[] =
     rows.length > 0
       ? (rows.map(deserialize) as ProductDetail[])
-      : (await import("./static-products")).staticProducts.filter(
-          (product) =>
-            product.collection === collection &&
-            (!excludeSlug || product.slug !== excludeSlug),
-        );
+      : await (async () => {
+          const { getAllProductsRaw, getProductBySlug } = await import("@/lib/products");
+          return getAllProductsRaw()
+            .filter(
+              (product) =>
+                product.collection === collection &&
+                (!excludeSlug || product.slug !== excludeSlug),
+            )
+            .slice(0, limit ?? undefined)
+            .map((product) => getProductBySlug(product.slug)!)
+            .filter(Boolean);
+        })();
   if (limit) items = items.slice(0, limit);
   return items;
 }
