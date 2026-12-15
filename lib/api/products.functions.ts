@@ -31,6 +31,14 @@ async function safeRow<T>(query: () => Promise<T | undefined>) {
   }
 }
 
+async function applyVerifiedProductContent(products: ProductDetail[]) {
+  if (!products.some((product) =>
+    product.slug === "versatile-belize" || product.slug === "versatile-arizona"
+  )) return products;
+  const { withVerifiedProductContent } = await import("./static-products");
+  return products.map(withVerifiedProductContent);
+}
+
 const productSchema = z.object({
   slug: z.string().min(1).max(300),
   name: z.string().min(1).max(300),
@@ -62,7 +70,7 @@ export async function listProducts() {
   const rows = await safeRows(() =>
     db.select().from(schema.products).orderBy(schema.products.createdAt).all(),
   );
-  if (rows.length > 0) return rows.map(deserialize);
+  if (rows.length > 0) return applyVerifiedProductContent(rows.map(deserialize));
   const { staticProducts } = await import("./static-products");
   return staticProducts as unknown as ProductDetail[];
 }
@@ -85,7 +93,7 @@ export async function getProduct(args: { data: { slug: string } }) {
     if (supplementalFallback) return supplementalFallback;
     throw new Error("Product not found");
   }
-  return deserialize(row);
+  return (await applyVerifiedProductContent([deserialize(row)]))[0];
 }
 
 export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
@@ -117,9 +125,9 @@ export async function getProductsBySlugs(args: { data: { slugs: string[] } }) {
       }
     }
   }
-  return slugs
+  return applyVerifiedProductContent(slugs
     .map((slug) => bySlug.get(slug))
-    .filter((p): p is ProductDetail => p !== undefined);
+    .filter((p): p is ProductDetail => p !== undefined));
 }
 
 export async function createProduct(args: {
@@ -206,7 +214,7 @@ export async function searchProducts(args: { data: { q: string } }) {
       .limit(10)
       .all(),
   );
-  if (rows.length > 0) return rows.map(deserialize);
+  if (rows.length > 0) return applyVerifiedProductContent(rows.map(deserialize));
   const { staticProducts } = await import("./static-products");
   return staticProducts
     .filter((product) => matchesSearch(product, q))
@@ -224,7 +232,7 @@ export async function getProductsByCategory(args: {
       .where(eq(schema.products.category, category))
       .all(),
   );
-  if (rows.length > 0) return rows.map(deserialize);
+  if (rows.length > 0) return applyVerifiedProductContent(rows.map(deserialize));
   const { staticProducts } = await import("./static-products");
   return staticProducts.filter((product) => product.category === category);
 }
@@ -254,7 +262,7 @@ export async function getProductsByCollection(args: {
   });
   let items: ProductDetail[] =
     rows.length > 0
-      ? (rows.map(deserialize) as ProductDetail[])
+      ? await applyVerifiedProductContent(rows.map(deserialize) as ProductDetail[])
       : await (async () => {
           const { getAllProductsRaw, getProductBySlug } = await import("@/lib/products");
           return getAllProductsRaw()
