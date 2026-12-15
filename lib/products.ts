@@ -1453,25 +1453,38 @@ const products: ProductDetail[] = [
   ...toscaEngineeredProducts,
 ];
 
-const productsWithColourGroups = products.map((product) => ({
-  ...product,
-  colourGroups: detectColourGroups(product),
-}));
-
+// Build the slug index without cloning every product or computing colour groups
+// during Worker startup. Product detail pages only enrich the records they render.
 const productMap = new Map<string, ProductDetail>(
-  productsWithColourGroups.map((product) => [product.slug, product]),
+  products.map((product) => [product.slug, product]),
 );
 
+function withColourGroups(product: ProductDetail): ProductDetail {
+  return product.colourGroups?.length
+    ? product
+    : { ...product, colourGroups: detectColourGroups(product) };
+}
+
 export function getProductBySlug(slug: string): ProductDetail | undefined {
-  return productMap.get(slug);
+  const product = productMap.get(slug);
+  return product ? withColourGroups(product) : undefined;
 }
 
 export function getAllProducts(): ProductDetail[] {
-  return productsWithColourGroups;
+  return products.map(withColourGroups);
+}
+
+// Internal callers can filter the source records first, then enrich only the
+// small subset they actually return.
+export function getAllProductsRaw(): ProductDetail[] {
+  return products;
 }
 
 export function getRelatedProducts(slugs: string[]): ProductDetail[] {
-  return slugs.map((s) => productMap.get(s)).filter((p): p is ProductDetail => p !== undefined);
+  return slugs
+    .map((slug) => productMap.get(slug))
+    .filter((product): product is ProductDetail => product !== undefined)
+    .map(withColourGroups);
 }
 
 export function productToCard(p: ProductDetail): Product {
