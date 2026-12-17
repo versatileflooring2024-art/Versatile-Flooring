@@ -1,1 +1,5 @@
-export default function Page(){return <main className="min-h-[40vh] bg-white px-4 py-16"><div className="mx-auto max-w-4xl"><h1 className="font-serif text-4xl font-semibold">Black Friday</h1><p className="mt-4 text-muted-foreground">Content coming soon.</p></div></main>;}
+import { redirect } from "next/navigation";
+
+export default function BlackFridayPage() {
+  redirect("/sale");
+}
