@@ -264,16 +264,8 @@ export async function getProductsByCollection(args: {
     rows.length > 0
       ? await applyVerifiedProductContent(rows.map(deserialize) as ProductDetail[])
       : await (async () => {
-          const { getAllProductsRaw, getProductBySlug } = await import("@/lib/products");
-          return getAllProductsRaw()
-            .filter(
-              (product) =>
-                product.collection === collection &&
-                (!excludeSlug || product.slug !== excludeSlug),
-            )
-            .slice(0, limit ?? undefined)
-            .map((product) => getProductBySlug(product.slug)!)
-            .filter(Boolean);
+          const { getProductsByCollectionRaw } = await import("@/lib/products");
+          return getProductsByCollectionRaw(collection, excludeSlug, limit);
         })();
   if (limit) items = items.slice(0, limit);
   return items;

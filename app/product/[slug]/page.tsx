@@ -50,26 +50,23 @@ export default async function Page({ params }: Props) {
   const product = await resolveProduct(slug);
   if (!product) notFound();
 
-  const { authenticated } = await checkAuth();
-  let collectionProducts: ProductDetail[] = [];
-  try {
-    if (product.collection) {
-      collectionProducts = await getProductsByCollection({
-        data: { collection: product.collection, excludeSlug: slug, limit: 5 },
-      });
-    }
-  } catch (error) {
-    void error;
-  }
-
-  let relatedProducts: ProductDetail[] = [];
-  try {
-    if (product.relatedSlugs?.length) {
-      relatedProducts = await getProductsBySlugs({ data: { slugs: product.relatedSlugs } });
-    }
-  } catch (error) {
-    void error;
-  }
+  const [authResult, collectionResult, relatedResult] = await Promise.allSettled([
+    checkAuth(),
+    product.collection
+      ? getProductsByCollection({
+          data: { collection: product.collection, excludeSlug: slug, limit: 5 },
+        })
+      : Promise.resolve([] as ProductDetail[]),
+    product.relatedSlugs?.length
+      ? getProductsBySlugs({ data: { slugs: product.relatedSlugs } })
+      : Promise.resolve([] as ProductDetail[]),
+  ]);
+  const authenticated =
+    authResult.status === "fulfilled" && authResult.value.authenticated;
+  const collectionProducts =
+    collectionResult.status === "fulfilled" ? collectionResult.value : [];
+  const relatedProducts =
+    relatedResult.status === "fulfilled" ? relatedResult.value : [];
 
   return (
     <>

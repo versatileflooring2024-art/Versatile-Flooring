@@ -1459,6 +1459,15 @@ const productMap = new Map<string, ProductDetail>(
   products.map((product) => [product.slug, product]),
 );
 
+// Build a collection index once per Worker isolate. Product detail requests can
+// then retrieve a small related set without scanning the full catalogue each time.
+const productsByCollection = new Map<string, ProductDetail[]>();
+for (const product of products) {
+  const collectionProducts = productsByCollection.get(product.collection);
+  if (collectionProducts) collectionProducts.push(product);
+  else productsByCollection.set(product.collection, [product]);
+}
+
 function withColourGroups(product: ProductDetail): ProductDetail {
   return product.colourGroups?.length
     ? product
@@ -1478,6 +1487,21 @@ export function getAllProducts(): ProductDetail[] {
 // small subset they actually return.
 export function getAllProductsRaw(): ProductDetail[] {
   return products;
+}
+
+export function getProductsByCollectionRaw(
+  collection: string,
+  excludeSlug?: string,
+  limit?: number,
+): ProductDetail[] {
+  const collectionProducts = productsByCollection.get(collection) ?? [];
+  const matches: ProductDetail[] = [];
+  for (const product of collectionProducts) {
+    if (product.slug === excludeSlug) continue;
+    matches.push(withColourGroups(product));
+    if (limit !== undefined && matches.length >= limit) break;
+  }
+  return matches;
 }
 
 export function getRelatedProducts(slugs: string[]): ProductDetail[] {
