@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { HomeFlooringGuide } from "@/components/HomeFlooringGuide";
-import { BlackFridayBadge } from "@/components/BlackFridayBadge";
+import { SaleBadge } from "@/components/SaleBadge";
 
 const categories = [
   {
@@ -171,31 +171,24 @@ function Index() {
       <section className="border-b border-border bg-white py-10">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-stretch">
-            {/* Sale Card */}
-            <div className="flex w-full flex-col items-center border border-[#C8A461] bg-black px-8 py-8 text-center lg:w-auto lg:min-w-[320px]">
-              <div className="mb-4">
-                <img
-                  src="/images/roundel_BF_specials_26_1.png"
-                  alt="Black Friday Sale"
-                  width="120"
-                  height="120"
-                  className="mx-auto h-auto max-w-[120px]"
-                />
+            {/* End of Season Sale */}
+            <div className="flex w-full flex-col items-center justify-center border border-[#C8A461] bg-[#F4F0E8] px-8 py-10 text-center lg:w-auto lg:min-w-[320px]">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#8A6A3E]">
+                Limited-time flooring offers
+              </p>
+              <div className="font-serif text-3xl font-bold leading-tight tracking-wide text-[#24211D]">
+                END OF SEASON
               </div>
-              <div className="mb-4">
-                <div className="font-serif text-2xl font-bold tracking-wider text-white">
-                  BLACK FRIDAY SALE
-                </div>
-                <p className="mt-1 text-sm uppercase tracking-[0.2em] text-[#C8A461]">
-                  SAVE UP TO 70% ON SELECTED LINES
-                </p>
+              <div className="font-serif text-5xl font-semibold leading-none text-[#24211D]">
+                SALE
               </div>
-              <div className="mb-6 text-xs uppercase tracking-[0.15em] text-white/70">
-                Black Friday Event
+              <div className="mt-4 bg-[#8A6A3E] px-5 py-3 text-white">
+                <div className="font-serif text-xl font-bold">SAVE UP TO 70%</div>
+                <div className="text-[10px] uppercase tracking-[0.25em]">on selected lines</div>
               </div>
               <a
                 href="/sale"
-                className="mt-auto inline-block bg-[#C8A461] px-10 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-white"
+                className="mt-6 inline-block bg-[#24211D] px-10 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#8A6A3E]"
               >
                 Shop now
               </a>
@@ -440,7 +433,7 @@ function Index() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <BlackFridayBadge seed={p.name} />
+                    <SaleBadge seed={p.name} />
                   </div>
                 </a>
                 <div className="mt-2 flex gap-3 text-xs text-muted-foreground">
@@ -544,7 +537,7 @@ function Index() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <BlackFridayBadge seed={p.name} />
+                    <SaleBadge seed={p.name} />
                   </div>
                 </a>
                 <div className="mt-3 flex gap-3 text-xs text-muted-foreground">
