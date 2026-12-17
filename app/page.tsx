@@ -50,61 +50,45 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Hero */}
-      <section
-        className="relative overflow-hidden border-b border-border"
-        style={{
-          backgroundImage: `url("/images/floor-bg.webp")`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-cream/40 via-cream/10 to-cream/60" />
-        <div className="relative mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-2 lg:py-10">
-          {/* Polaroids */}
-          <div className="relative flex items-center justify-center gap-2 sm:gap-4">
-            {polaroids.map((p, i) => (
-              <div
-                key={i}
-                className={`group relative w-[calc((100%_-_1rem)/3)] shrink-0 bg-white p-2 pb-12 shadow-2xl transition-transform hover:!rotate-0 hover:scale-105 sm:w-44 sm:p-3 sm:pb-14 md:w-52 lg:w-[calc((100%_-_2rem)/3)] ${p.offset}`}
-                style={{ transform: `rotate(${p.rotate})` }}
+      {/* Full-width End of Season Sale hero */}
+      <section className="relative isolate flex min-h-[420px] items-center overflow-hidden border-b border-border bg-[#2b241d] sm:min-h-[500px] lg:min-h-[560px]">
+        <img
+          src="/images/floor-bg.webp"
+          alt="Beautiful wood flooring in a modern home"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          fetchPriority="high"
+          width={1920}
+          height={1080}
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#17130f]/85 via-[#17130f]/65 to-[#17130f]/15" />
+        <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="max-w-2xl text-left text-white">
+            <p className="mb-4 inline-flex border border-[#d8bd8a]/70 bg-[#8a6a3e]/90 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white sm:text-xs">
+              Limited-time flooring offers
+            </p>
+            <p className="font-serif text-3xl font-semibold uppercase leading-tight tracking-[0.12em] text-white sm:text-4xl lg:text-5xl">
+              End of Season Sale
+            </p>
+            <h1 className="mt-3 font-serif text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+              Save up to 70%
+            </h1>
+            <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+              On selected flooring lines. Discover beautiful floors at exceptional prices.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/sale"
+                className="inline-flex min-h-12 items-center justify-center bg-[#c8a461] px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-[#211b14] transition-colors hover:bg-white"
               >
-                <img
-                  src={p.img}
-                  alt={p.handle}
-                  className="aspect-[3/4] w-full object-cover"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "low"}
-                  width={768}
-                  height={1024}
-                />
-                <span
-                  className={`absolute bottom-2 left-0 right-0 px-1 text-center font-script text-foreground/70 sm:bottom-3 sm:px-0 ${p.smallText ? "text-[10px] sm:text-base" : "text-xs sm:text-lg"}`}
-                >
-                  {p.handle}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Sale block */}
-          <div className="relative flex flex-col items-center justify-center text-center">
-            <div className="font-serif text-4xl font-bold tracking-[0.2em] text-foreground/80">
-              END OF SEASON
+                Shop the sale
+              </a>
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85 sm:text-sm">
+                Free samples · Professional installation
+              </span>
             </div>
-            <div className="font-serif text-5xl font-semibold leading-none tracking-tight text-foreground">
-              SALE
-            </div>
-            <div className="mt-2 w-full max-w-52 bg-sale px-3 py-2 text-background shadow-lg">
-              <div className="font-serif text-sm font-semibold">SAVE UP TO 70%</div>
-              <div className="text-[10px] uppercase tracking-[0.3em] opacity-90">
-                on selected lines
-              </div>
-            </div>
-            <div className="mt-6 text-xs uppercase tracking-[0.2em] text-foreground/70">Limited-time offers on selected flooring</div>
-            <a href="/sale" className="mt-6 inline-block bg-foreground px-10 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand">
-              Shop now
-            </a>
+            <p className="mt-6 text-xs uppercase tracking-[0.16em] text-white/75">
+              Serving Oakville &amp; Burlington
+            </p>
           </div>
         </div>
       </section>
