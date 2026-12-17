@@ -101,10 +101,7 @@ function Index() {
                 on selected lines
               </div>
             </div>
-            <div className="mt-6 text-xs uppercase tracking-[0.3em] text-foreground/70">
-              Hurry! Offer ends:
-            </div>
-            <Countdown />
+            <div className="mt-6 text-xs uppercase tracking-[0.2em] text-foreground/70">Limited-time offers on selected flooring</div>
             <a href="/sale" className="mt-6 inline-block bg-foreground px-10 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand">
               Shop now
             </a>
@@ -975,52 +972,5 @@ function Index() {
   );
 }
 
-type TimeLeft = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-};
-
-const SALE_END_TIME = new Date("2026-11-30T23:59:00").getTime();
-
-function getTimeLeft(): TimeLeft {
-  const difference = Math.max(0, SALE_END_TIME - Date.now());
-
-  return {
-    days: Math.floor(difference / 86400000),
-    hours: Math.floor((difference % 86400000) / 3600000),
-    minutes: Math.floor((difference % 3600000) / 60000),
-    seconds: Math.floor((difference % 60000) / 1000),
-  };
-}
-
-function Countdown() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
-
-  useEffect(() => {
-    setTimeLeft(getTimeLeft());
-    const interval = window.setInterval(() => setTimeLeft(getTimeLeft()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const blocks = [
-    { v: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--", l: "Days" },
-    { v: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--", l: "Hrs" },
-    { v: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--", l: "Mins" },
-    { v: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--", l: "Sec" },
-  ];
-
-  return (
-    <div className="mt-3 flex gap-2">
-      {blocks.map((b) => (
-        <div key={b.l} className="flex w-14 flex-col items-center bg-background py-2 shadow">
-          <span className="font-serif text-2xl font-semibold">{b.v}</span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{b.l}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default Index;
