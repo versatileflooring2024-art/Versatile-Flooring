@@ -105,9 +105,9 @@ function Index() {
               Hurry! Offer ends:
             </div>
             <Countdown />
-            <button className="mt-6 bg-foreground px-10 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand">
+            <a href="/sale" className="mt-6 inline-block bg-foreground px-10 py-3 text-sm font-semibold uppercase tracking-wider text-background transition-colors hover:bg-brand">
               Shop now
-            </button>
+            </a>
           </div>
         </div>
       </section>
