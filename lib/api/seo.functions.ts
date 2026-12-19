@@ -29,6 +29,19 @@ function normalizePath(value: string) {
 let seoTableReady: Promise<void> | null = null;
 
 function ensureSeoTable() {
+  // Public Cloudflare Workers without a configured Turso database use the
+  // empty read-only fallback client. Do not repeatedly attempt DDL there:
+  // it can fail on every request and waste the Worker's 10ms CPU budget.
+  const isCloudflareWorkerWithoutDatabase =
+    typeof navigator !== "undefined" &&
+    navigator.userAgent === "Cloudflare-Workers" &&
+    !process.env.TURSO_DATABASE_URL;
+
+  if (isCloudflareWorkerWithoutDatabase) {
+    seoTableReady ??= Promise.resolve();
+    return seoTableReady;
+  }
+
   if (!seoTableReady) {
     seoTableReady = Promise.resolve(
       db.run(sql`
