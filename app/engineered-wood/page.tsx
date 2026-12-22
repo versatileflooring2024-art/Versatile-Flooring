@@ -4,6 +4,7 @@ import { getPublicProductsByCategory } from "@/lib/products/public-data";
 import type { ProductDetail } from "@/lib/products";
 import { getSeoMetadata } from "@/lib/seo";
 
+// Keep this URL on its original full engineered-wood product catalogue.
 const CATEGORY = "Engineered Wood";
 const catEngineered = "/images/cat-engineered.jpg";
 const floorBg = "/images/floor-bg.jpg";
