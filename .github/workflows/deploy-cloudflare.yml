@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - fix/cloudflare-cpu-mainline
+      - fix/engineered-wood-baseline
   workflow_dispatch:
 
 concurrency:
